@@ -65,9 +65,12 @@ up *args:
       and (docker compose --profile cuda up -d {{ args }}; true) \
       or (docker compose --profile cpu up -d {{ args }}; true)
 
-lfs:
+lfs-addonly:
     dvc add {{ fakeassets }}/*.csv
     dvc add {{ migrationassets }}/*.sql
+
+lfs:
+    @just lfs-addonly
     dvc push
 
 dev *args:
@@ -578,3 +581,16 @@ purge:
     dotnet restore
 
     @just clean
+
+# NOTE: this is mainly utility func that removes isexec
+# flag from dvc track pointers since on WSL they track isexecutable
+# on migration and csv files
+remove-isexec:
+    (glob "{{ migrationassets }}/*.sql.dvc" | \
+    append (glob "{{ fakeassets }}/*.csv.dvc") | flatten) \
+    | par-each { |f| \
+      let content = (open $f | lines \
+      | where ($it | str contains "isexec") == false | str join (char nl)) \
+      + (char nl); \
+      ($content) | save -f $f; \
+    }
