@@ -9,6 +9,8 @@ public class OzdsUsersOptions
   public bool WithAuth { get; set; } = true;
 
   public bool MigrateOnStartup { get; set; } = false;
+
+  public bool SeedOnStartup { get; set; } = true;
 }
 
 public class ConfigureOzdsUsersOptions(IConfiguration configuration)

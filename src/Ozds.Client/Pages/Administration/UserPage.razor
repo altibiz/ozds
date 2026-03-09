@@ -1,6 +1,6 @@
 @namespace Ozds.Client.Pages
 
-@page "/administration/user/{id}"
+@page "/administration/user/{id?}"
 @using Microsoft.AspNetCore.Components.Forms
 @using MudBlazor
 @using Ozds.Business.Models
@@ -17,6 +17,8 @@
   T="MaybeRepresentingUserModel"
   TMapped="UserModel"
   LoadAsync="OnUserLoadAsync"
+  NewAsync="OnNewAsync"
+  CreateAsync="OnUserCreateAsync"
   UpdateAsync="OnUserUpdateAsync"
   DeleteAsync="OnUserDeleteAsync"
   Map="@(model => model.User)"
@@ -35,6 +37,13 @@
     <PrefixedEdit Model="@context.Model" Prefix="@(x => x.User)"/>
 
     <PrefixedEdit Model="@context.Model" Prefix="@(x => x.Representative)"/>
+
+    @if (context.Created)
+    {
+      <PrefixedEdit
+        Model="@context.Model"
+        Prefix="@(x => x.NewPassword)"/>
+    }
   </Edit>
   <Footer>
     @if (!context.Created)

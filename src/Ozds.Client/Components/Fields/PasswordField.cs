@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using Microsoft.AspNetCore.Components;
 using MudBlazor;
 
@@ -21,6 +22,9 @@ public partial class PasswordField
 
   [Parameter]
   public EventCallback<string> ValueChanged { get; set; }
+
+  [Parameter]
+  public Expression<Func<string?>>? For { get; set; }
 
   private void OnVisibilityClick()
   {

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Identity;
 using Ozds.Business.Activation;
 using Ozds.Business.Models;
 using Ozds.Business.Models.Complex;
@@ -5,6 +6,8 @@ using Ozds.Business.Models.Enums;
 using Ozds.Business.Models.Joins;
 using Ozds.Business.Mutations;
 using Ozds.Server.Test.Containers;
+using Ozds.Users.Entities;
+using Ozds.Users.Extensions.Conversions;
 
 namespace Ozds.Server.Test.Fixtures;
 
@@ -61,22 +64,27 @@ public class TestUserFixture(ServiceComposition composition)
 
     var activator = scope.ServiceProvider.GetRequiredService<ModelActivator>();
 
-    var user = activator.Activate<UserModel>();
-    TestUserToUserModel(testUser, user);
-
-    var password = activator.Activate<PasswordModel>();
-    TestUserToPasswordModel(testUser, password);
-
     var representative = activator.Activate<RepresentativeModel>();
     TestUserToRepresentativeModel(testUser, representative);
 
-    var userMutations =
-      scope.ServiceProvider.GetRequiredService<UserMutations>();
-    await userMutations.Create(user, cancellationToken);
-
-    var passwordMutations =
-      scope.ServiceProvider.GetRequiredService<PasswordMutations>();
-    await passwordMutations.Update(password, cancellationToken);
+    var userManager = scope.ServiceProvider.GetRequiredService<
+      UserManager<OzdsUser>
+    >();
+    var userEntity = new UserEntity
+    {
+      Id = testUser.Id,
+      Name = testUser.Name,
+      Email = testUser.Email,
+    };
+    var ozdsUser = userEntity.ToOzdsUser();
+    var result = await userManager.CreateAsync(ozdsUser, testUser.Password);
+    if (!result.Succeeded)
+    {
+      var errors = string.Join(", ", result.Errors.Select(e => e.Description));
+      throw new InvalidOperationException(
+        $"Failed to create test user '{testUser.Id}': {errors}"
+      );
+    }
 
     var trackableMutations =
       scope.ServiceProvider.GetRequiredService<TrackableMutations>();
@@ -176,17 +184,12 @@ public class TestUserFixture(ServiceComposition composition)
 
   public async Task LoginOnLoginPage(TestUser @as, CancellationToken _)
   {
+    await composition.Playwright.Page.FillAsync("input[id=username]", @as.Name);
     await composition.Playwright.Page.FillAsync(
-      "input[id=username-textfield]",
-      @as.Name
-    );
-    await composition.Playwright.Page.FillAsync(
-      "input[id=password-textfield]",
+      "input[id=password]",
       @as.Password
     );
-    await composition.Playwright.Page.ClickAsync("button[id=sign-in-button]");
-    await composition.Playwright.Page.ClickAsync(
-      "button[id=openid-consent-accept]"
-    );
+    await composition.Playwright.Page.ClickAsync("button[id=submit-btn]");
+    await composition.Playwright.Page.WaitForURLAsync("**/app/_");
   }
 }

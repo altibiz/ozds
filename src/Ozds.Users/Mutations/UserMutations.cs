@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using Ozds.Users.Entities;
+using Ozds.Users.Extensions.Conversions;
 using Ozds.Users.Mutations.Abstractions;
 
 namespace Ozds.Users.Mutations;
@@ -24,13 +25,7 @@ public class UserMutations(
         );
       }
 
-      var user = new OzdsUser
-      {
-        Id = entity.Id,
-        UserName = entity.Id,
-        Email = entity.Email,
-        DisplayName = entity.Name,
-      };
+      var user = entity.ToOzdsUser();
 
       var result = await userManager.CreateAsync(user);
       if (!result.Succeeded)
@@ -39,14 +34,39 @@ public class UserMutations(
           ", ",
           result.Errors.Select(e => e.Description)
         );
-        throw new InvalidOperationException(
-          $"Failed to create user: {errors}"
-        );
+        throw new InvalidOperationException($"Failed to create user: {errors}");
       }
     }
     catch (Exception ex)
     {
       logger.LogError(ex, "Error during user creation");
+    }
+  }
+
+  public async Task Create(
+    UserEntity entity,
+    string password,
+    CancellationToken cancellationToken
+  )
+  {
+    var existingUser = await userManager.FindByIdAsync(entity.Id);
+    if (existingUser is not null)
+    {
+      throw new InvalidOperationException(
+        $"User with id '{entity.Id}' already exists"
+      );
+    }
+
+    var user = entity.ToOzdsUser();
+
+    var result = await userManager.CreateAsync(user, password);
+    if (!result.Succeeded)
+    {
+      var errors = string.Join(
+        ", ",
+        result.Errors.Select(e => e.Description)
+      );
+      throw new InvalidOperationException($"Failed to create user: {errors}");
     }
   }
 
@@ -75,9 +95,7 @@ public class UserMutations(
           ", ",
           result.Errors.Select(e => e.Description)
         );
-        throw new InvalidOperationException(
-          $"Failed to update user: {errors}"
-        );
+        throw new InvalidOperationException($"Failed to update user: {errors}");
       }
     }
     catch (Exception ex)
@@ -93,9 +111,7 @@ public class UserMutations(
       var user = await userManager.FindByIdAsync(id);
       if (user is null)
       {
-        throw new InvalidOperationException(
-          $"User with id '{id}' not found"
-        );
+        throw new InvalidOperationException($"User with id '{id}' not found");
       }
 
       var result = await userManager.DeleteAsync(user);
@@ -105,9 +121,7 @@ public class UserMutations(
           ", ",
           result.Errors.Select(e => e.Description)
         );
-        throw new InvalidOperationException(
-          $"Failed to delete user: {errors}"
-        );
+        throw new InvalidOperationException($"Failed to delete user: {errors}");
       }
     }
     catch (Exception ex)

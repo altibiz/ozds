@@ -9,6 +9,7 @@ using Ozds.Business.Queries;
 using Ozds.Business.Queries.Abstractions;
 using Ozds.Client.Components.Dialogs;
 using Ozds.Client.Components.Models.Base;
+using Ozds.Client.Components.Streaming;
 using Ozds.Client.State;
 
 namespace Ozds.Client.Pages;
@@ -47,6 +48,57 @@ public partial class UserPage
       password = activator.Activate<PasswordModel>();
       password.UserId = Id;
     }
+  }
+
+  private Task<MaybeRepresentingUserModel> OnNewAsync()
+  {
+    var activator = ScopedServices.GetRequiredService<ModelActivator>();
+    var user = activator.Activate<UserModel>();
+    var representative = activator.Activate<RepresentativeModel>();
+    var newPassword = activator.Activate<NewPasswordModel>();
+
+    var model = new MaybeRepresentingUserModel
+    {
+      User = user,
+      Representative = representative,
+      NewPassword = newPassword,
+    };
+
+    return Task.FromResult(model);
+  }
+
+  private async Task OnUserCreateAsync(MaybeRepresentingUserModel model)
+  {
+    if (model.NewPassword is null)
+    {
+      throw new InvalidOperationException(
+        "Provided password model cannot be null."
+      );
+    }
+
+    if (model.Representative is null)
+    {
+      throw new InvalidOperationException(
+        "Provided representative model cannot be null."
+      );
+    }
+
+    var userMutations = ScopedServices.GetRequiredService<UserMutations>();
+    await userMutations.Create(
+      model.User,
+      model.NewPassword.NewPassword,
+      CancellationToken
+    );
+
+    model.Representative.Id = model.User.Id;
+
+    var representativeMutations =
+      ScopedServices.GetRequiredService<TrackableMutations>();
+
+    await representativeMutations.Create(
+      model.Representative,
+      CancellationToken
+    );
   }
 
   private async Task<MaybeRepresentingUserModel?> OnUserLoadAsync()
@@ -145,9 +197,11 @@ public partial class UserPage
         {
           {
             nameof(MutatingResult.Body),
-            message
+            Fragment.String(
+              message
               + "\n"
               + Translate("You will be logged out when this dialog is closed.")
+            )
           },
           {
             nameof(MutatingResult.NavigationBehavior),
@@ -163,7 +217,7 @@ public partial class UserPage
         Translate("Success"),
         new DialogParameters
         {
-          { nameof(MutatingResult.Body), message },
+          { nameof(MutatingResult.Body), Fragment.String(message) },
           { nameof(MutatingResult.NavigationBehavior), null },
         },
         new DialogOptions { CloseOnEscapeKey = true }

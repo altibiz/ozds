@@ -1,7 +1,9 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Ozds.Users.Entities;
+using Ozds.Users.Extensions.Conversions;
 using Ozds.Users.Queries.Abstractions;
 
 namespace Ozds.Users.Queries;
@@ -12,13 +14,7 @@ public class UserQueries(
   UserManager<OzdsUser> userManager
 ) : IQueries
 {
-  public string LoginHref
-  {
-    get { return "/app/auth/login"; }
-  }
-
-#pragma warning disable CS1998 // Async method lacks 'await' operators and will run synchronously
-  public async Task<UserEntity?> ReadUserByClaimsPrincipal(
+  public UserEntity? ReadUserByClaimsPrincipal(
     ClaimsPrincipal principal,
     CancellationToken cancellationToken
   )
@@ -28,9 +24,8 @@ public class UserQueries(
       return null;
     }
 
-    return CreateUserEntityFromClaims(principal);
+    return principal.ToUserEntity();
   }
-#pragma warning restore CS1998 // Async method lacks 'await' operators and will run synchronously
 
   public async Task<UserEntity?> ReadUserById(
     string id,
@@ -45,7 +40,7 @@ public class UserQueries(
         return null;
       }
 
-      return CreateUserEntityFromOzdsUser(user);
+      return user.ToUserEntity();
     }
     catch (Exception ex)
     {
@@ -69,28 +64,20 @@ public class UserQueries(
       {
         var searchLower = search.ToLowerInvariant();
         query = query.Where(u =>
-          (u.UserName != null
-            && u.UserName.ToLower().Contains(searchLower))
+          (u.UserName != null && u.UserName.ToLower().Contains(searchLower))
           || (u.Email != null && u.Email.ToLower().Contains(searchLower))
           || u.DisplayName.ToLower().Contains(searchLower)
         );
       }
 
-      var totalCount = query.Count();
+      var totalCount = await query.CountAsync(cancellationToken);
 
-      var users = query
+      var users = await query
         .OrderBy(u => u.UserName)
         .Skip(pageNumber * pageSize)
         .Take(pageSize)
-        .Select(u => new UserEntity
-        {
-          Id = u.Id,
-          Email = u.Email ?? string.Empty,
-          Name = u.DisplayName.Length > 0
-            ? u.DisplayName
-            : u.UserName ?? u.Email ?? u.Id,
-        })
-        .ToList();
+        .Select(u => u.ToUserEntity())
+        .ToListAsync(cancellationToken);
 
       return (users, totalCount);
     }
@@ -130,10 +117,8 @@ public class UserQueries(
       user is not null
       && user.Identity?.IsAuthenticated == true
       && user
-          .Claims.FirstOrDefault(x =>
-            x.Type == ClaimTypes.NameIdentifier
-          )
-          ?.Value
+        .Claims.FirstOrDefault(x => x.Type == ClaimTypes.NameIdentifier)
+        ?.Value
         is { } id
     )
     {
@@ -141,41 +126,5 @@ public class UserQueries(
     }
 
     return null;
-  }
-
-  private static UserEntity CreateUserEntityFromClaims(
-    ClaimsPrincipal principal
-  )
-  {
-    var id = principal
-      .Claims.FirstOrDefault(claim =>
-        claim.Type == ClaimTypes.NameIdentifier
-      )
-      ?.Value;
-    var email = principal
-      .Claims.FirstOrDefault(claim => claim.Type == ClaimTypes.Email)
-      ?.Value;
-    var name = principal
-      .Claims.FirstOrDefault(claim => claim.Type == ClaimTypes.Name)
-      ?.Value;
-
-    return new UserEntity
-    {
-      Id = id ?? string.Empty,
-      Email = email ?? string.Empty,
-      Name = name ?? email ?? id ?? string.Empty,
-    };
-  }
-
-  private static UserEntity CreateUserEntityFromOzdsUser(OzdsUser user)
-  {
-    return new UserEntity
-    {
-      Id = user.Id,
-      Email = user.Email ?? string.Empty,
-      Name = user.DisplayName.Length > 0
-        ? user.DisplayName
-        : user.UserName ?? user.Email ?? user.Id,
-    };
   }
 }

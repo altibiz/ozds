@@ -7,7 +7,6 @@ namespace Ozds.Server.Test.Containers;
 
 public sealed class OzdsServer : IComposableService<OzdsServer>
 {
-
   private const string OzdsNetworkUserInvoiceStateQueue =
     "ozds-network-user-invoice-state";
 
@@ -162,6 +161,7 @@ public sealed class OzdsServer : IComposableService<OzdsServer>
             composition.Postgres.HostConnectionString
           },
           { "Ozds:Users:MigrateOnStartup", "true" },
+          { "Ozds:Users:SeedOnStartup", "false" },
           { "Ozds:Fake:Client:BaseUrl", HttpBaseUrl },
           { "Ozds:Sdk:BaseUrl", HttpBaseUrl },
         };

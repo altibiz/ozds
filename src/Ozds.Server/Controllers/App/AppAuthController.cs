@@ -6,9 +6,8 @@ using Ozds.Users.Entities;
 namespace Ozds.Server.Controllers.App;
 
 [Route("app/auth")]
-public class AppAuthController(
-  SignInManager<OzdsUser> signInManager
-) : Controller
+public class AppAuthController(SignInManager<OzdsUser> signInManager)
+  : Controller
 {
   [HttpGet]
   [Route("login")]
@@ -30,6 +29,7 @@ public class AppAuthController(
 
   [HttpPost]
   [Route("login")]
+  [ValidateAntiForgeryToken]
   public async Task<IActionResult> Login(
     [FromForm] string username,
     [FromForm] string password,
@@ -70,9 +70,8 @@ public class AppAuthController(
   [HttpPost]
   [Route("logout")]
   [Authorize]
-  public async Task<IActionResult> Logout(
-    [FromQuery] string returnUrl = "/"
-  )
+  [ValidateAntiForgeryToken]
+  public async Task<IActionResult> Logout([FromQuery] string returnUrl = "/")
   {
     if (!Url.IsLocalUrl(returnUrl))
     {

@@ -4,6 +4,8 @@
 @typeparam TModel where TModel : Ozds.Business.Models.UserModel
 @inherits Ozds.Client.Components.Models.Base.OzdsEditComponentBase<TPrefix, TModel>
 
+@Field(x => x.Id)
+
 @Field(x => x.Name)
 
 @Field(x => x.Email)

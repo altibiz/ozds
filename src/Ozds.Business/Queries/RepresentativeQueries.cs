@@ -15,20 +15,15 @@ public class RepresentativeQueries(
   DataTrackableQueries dataTrackableQueries,
   ModelEntityConverter modelEntityConverter,
   ModelUserEntityConverter modelUserEntityConverter,
-  UserUserQueries userUserQueries
+  UserUserQueries userQueries
 ) : IQueries
 {
-  public string LoginHref
-  {
-    get { return userUserQueries.LoginHref; }
-  }
-
   public async Task<MaybeRepresentingUserModel?> ReadMaybeRepresentingUserByUserId(
     string id,
     CancellationToken cancellationToken
   )
   {
-    var user = await userUserQueries.ReadUserById(id, cancellationToken);
+    var user = await userQueries.ReadUserById(id, cancellationToken);
     if (user is null)
     {
       return null;
@@ -67,7 +62,7 @@ public class RepresentativeQueries(
     string? search = null
   )
   {
-    var users = await userUserQueries.ReadUsers(
+    var users = await userQueries.ReadUsers(
       pageNumber,
       pageCount,
       cancellationToken,
@@ -98,7 +93,7 @@ public class RepresentativeQueries(
     CancellationToken cancellationToken
   )
   {
-    var user = await userUserQueries.ReadUserByClaimsPrincipal(
+    var user = userQueries.ReadUserByClaimsPrincipal(
       claimsPrincipal,
       cancellationToken
     );
@@ -134,7 +129,7 @@ public class RepresentativeQueries(
     CancellationToken cancellationToken
   )
   {
-    var user = await userUserQueries.ReadUserByClaimsPrincipal(
+    var user = userQueries.ReadUserByClaimsPrincipal(
       claimsPrincipal,
       cancellationToken
     );
@@ -148,7 +143,7 @@ public class RepresentativeQueries(
     CancellationToken cancellationToken
   )
   {
-    var user = await userUserQueries.ReadUserById(id, cancellationToken);
+    var user = await userQueries.ReadUserById(id, cancellationToken);
     return user is null
       ? null
       : modelUserEntityConverter.ToModel<UserModel>(user);
@@ -174,7 +169,7 @@ public class RepresentativeQueries(
     CancellationToken cancellationToken
   )
   {
-    var id = await userUserQueries.ReadAuthenticatedUserId(cancellationToken);
+    var id = await userQueries.ReadAuthenticatedUserId(cancellationToken);
 
     return id;
   }

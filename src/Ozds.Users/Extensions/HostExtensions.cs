@@ -8,26 +8,32 @@ using Ozds.Users.Entities;
 using Ozds.Users.Mutations.Abstractions;
 using Ozds.Users.Options;
 using Ozds.Users.Queries.Abstractions;
+using Ozds.Users.Services;
 
 namespace Ozds.Users.Extensions;
 
 public static class HostExtensions
 {
-  public const string AuthenticationScheme =
-    CookieAuthenticationDefaults.AuthenticationScheme;
+
+  public static readonly string AuthenticationScheme
+    = IdentityConstants.ApplicationScheme;
 
   public static IHostApplicationBuilder AddOzdsUsers(
     this IHostApplicationBuilder builder
   )
   {
     builder.AddOptions();
-    builder.AddQueries();
-    builder.AddMutations();
+    builder.AddMigrations();
     builder.AddHttp();
     builder.AddDatabase();
+    builder.AddIdentityServices();
+    builder.AddQueries();
+    builder.AddMutations();
+
     if (ConfigureOzdsUsersOptions.WithAuth(builder.Configuration))
     {
-      builder.AddIdentity();
+      builder.AddAuthenticationSchemes();
+      builder.AddSeeding();
     }
 
     return builder;
@@ -67,7 +73,7 @@ public static class HostExtensions
 
   private static void AddDatabase(this IHostApplicationBuilder builder)
   {
-    builder.Services.AddDbContext<UsersDbContext>(
+    builder.Services.AddPooledDbContextFactory<UsersDbContext>(
       (services, options) =>
       {
         var usersOptions = services
@@ -88,9 +94,14 @@ public static class HostExtensions
           .UseSnakeCaseNamingConvention();
       }
     );
+
+    builder.Services.AddScoped(sp =>
+      sp.GetRequiredService<IDbContextFactory<UsersDbContext>>()
+        .CreateDbContext()
+    );
   }
 
-  private static IHostApplicationBuilder AddIdentity(
+  private static IHostApplicationBuilder AddIdentityServices(
     this IHostApplicationBuilder builder
   )
   {
@@ -116,6 +127,13 @@ public static class HostExtensions
       .AddEntityFrameworkStores<UsersDbContext>()
       .AddDefaultTokenProviders();
 
+    return builder;
+  }
+
+  private static IHostApplicationBuilder AddAuthenticationSchemes(
+    this IHostApplicationBuilder builder
+  )
+  {
     builder.Services.ConfigureApplicationCookie(options =>
     {
       options.Cookie.Name = ".Ozds.Auth";
@@ -133,8 +151,7 @@ public static class HostExtensions
       {
         if (context.Request.Path.StartsWithSegments("/api"))
         {
-          context.Response.StatusCode =
-            StatusCodes.Status401Unauthorized;
+          context.Response.StatusCode = StatusCodes.Status401Unauthorized;
           return Task.CompletedTask;
         }
 
@@ -148,8 +165,8 @@ public static class HostExtensions
     var configuration = builder.Configuration;
 
     if (
-      configuration["Ozds:Users:Authentication:Google:ClientId"]
-        is { Length: > 0 } googleId
+      configuration["Ozds:Users:Authentication:Google:ClientId"] is
+      { Length: > 0 } googleId
     )
     {
       builder
@@ -164,8 +181,8 @@ public static class HostExtensions
     }
 
     if (
-      configuration["Ozds:Users:Authentication:Facebook:AppId"]
-        is { Length: > 0 } facebookId
+      configuration["Ozds:Users:Authentication:Facebook:AppId"] is
+      { Length: > 0 } facebookId
     )
     {
       builder
@@ -180,8 +197,8 @@ public static class HostExtensions
     }
 
     if (
-      configuration["Ozds:Users:Authentication:Microsoft:ClientId"]
-        is { Length: > 0 } microsoftId
+      configuration["Ozds:Users:Authentication:Microsoft:ClientId"] is
+      { Length: > 0 } microsoftId
     )
     {
       builder
@@ -195,6 +212,22 @@ public static class HostExtensions
         });
     }
 
+    return builder;
+  }
+
+  private static IHostApplicationBuilder AddSeeding(
+    this IHostApplicationBuilder builder
+  )
+  {
+    builder.Services.AddHostedService<SeedService>();
+    return builder;
+  }
+
+  private static IHostApplicationBuilder AddMigrations(
+    this IHostApplicationBuilder builder
+  )
+  {
+    builder.Services.AddHostedService<MigrationService>();
     return builder;
   }
 }

@@ -21,6 +21,17 @@ public class UserMutations(
     return entity.Id;
   }
 
+  public async Task<string> Create(
+    UserModel model,
+    string password,
+    CancellationToken cancellationToken
+  )
+  {
+    var entity = converter.ToEntity<UserEntity>(model);
+    await mutations.Create(entity, password, cancellationToken);
+    return entity.Id;
+  }
+
   public async Task Update(
     UserModel userModel,
     CancellationToken cancellationToken
