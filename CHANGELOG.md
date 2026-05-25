@@ -41,9 +41,17 @@ and adheres to [Semantic Versioning](https://semver.org/).
 - New KONČAR HELB logo, favicon and user avatar
 - `remove-isexec` just recipe that strips WSL `isexec` flags from `.dvc` files
 - `AGENTS.md` and `CLAUDE.md` with instructions for coding agents
+- `ScrollablePreField<T>` helper on `OzdsDetailsComponentBase`, a wrapper around
+  `DetailsField` + `MudPaper` that renders preformatted content (notification
+  bodies, event JSON payloads) inside a fixed-height, vertically-scrollable,
+  horizontally-resizable card
+- `MaxWidth` parameter on `DetailsField` (defaults to `36rem`) so callers can
+  opt into a wider layout
 
 ### Changed
 
+- `NotificationDetails` now renders `Content` via the new `ScrollablePreField`
+- `EventDetails` now renders `Content` via `ScrollablePreField`
 - Replaced Authelia and lldap (OIDC + LDAP) with ASP.NET Core Identity and
   cookie authentication
 - Sign-in page is now an MVC view with a shared `_AuthLayout`
