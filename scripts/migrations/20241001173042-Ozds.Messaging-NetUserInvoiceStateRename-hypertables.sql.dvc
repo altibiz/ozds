@@ -3,3 +3,4 @@ outs:
   size: 367216
   hash: md5
   path: 20241001173042-Ozds.Messaging-NetUserInvoiceStateRename-hypertables.sql
+  isexec: true

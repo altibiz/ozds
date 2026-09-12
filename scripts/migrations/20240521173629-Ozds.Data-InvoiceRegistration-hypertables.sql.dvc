@@ -3,3 +3,4 @@ outs:
   size: 367148
   hash: md5
   path: 20240521173629-Ozds.Data-InvoiceRegistration-hypertables.sql
+  isexec: true

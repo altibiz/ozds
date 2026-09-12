@@ -3,3 +3,4 @@ outs:
   size: 22502
   hash: md5
   path: 20240711173244-Ozds.Data-KiloCalculations.sql
+  isexec: true

@@ -3,3 +3,4 @@ outs:
   size: 5252055
   hash: md5
   path: schneider-iEM3xxx-measurements.csv
+  isexec: true

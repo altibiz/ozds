@@ -3,3 +3,4 @@ outs:
   size: 40849
   hash: md5
   path: 20250130094300-Ozds.Data-NetworkUserCatalogueMeterFee.sql
+  isexec: true

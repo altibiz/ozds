@@ -3,3 +3,4 @@ outs:
   size: 113485
   hash: md5
   path: 20251203191642-Ozds.Data-MeteredNetworkUserCalculationEntity.sql
+  isexec: true

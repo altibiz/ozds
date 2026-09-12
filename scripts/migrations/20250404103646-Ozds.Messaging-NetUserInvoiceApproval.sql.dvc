@@ -3,3 +3,4 @@ outs:
   size: 100015
   hash: md5
   path: 20250404103646-Ozds.Messaging-NetUserInvoiceApproval.sql
+  isexec: true

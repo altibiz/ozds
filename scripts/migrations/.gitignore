@@ -218,3 +218,5 @@
 /20260423101429-Ozds.Data-AddedFloatUnderflowGuardsOnUpsertProcedures.sql
 /20260304104700-Ozds.Users-BaseUserIdentityAdded-hypertables.sql
 /20260304104700-Ozds.Users-BaseUserIdentityAdded.sql
+/20260831060718-Ozds.Data-IdentityAccountsAdded-hypertables.sql
+/20260831060718-Ozds.Data-IdentityAccountsAdded.sql

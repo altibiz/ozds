@@ -3,3 +3,4 @@ outs:
   size: 98480
   hash: md5
   path: 20251007081400-Ozds.Data-ApiKeys.sql
+  isexec: true

@@ -3,3 +3,4 @@ outs:
   size: 40972
   hash: md5
   path: 20250312102659-Ozds.Data-FinancialRemark.sql
+  isexec: true

@@ -3,3 +3,4 @@ outs:
   size: 6051204
   hash: md5
   path: 20260304104700-Ozds.Users-BaseUserIdentityAdded-hypertables.sql
+  isexec: true

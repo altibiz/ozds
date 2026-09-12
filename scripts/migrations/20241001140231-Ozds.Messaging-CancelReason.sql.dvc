@@ -3,3 +3,4 @@ outs:
   size: 53926
   hash: md5
   path: 20241001140231-Ozds.Messaging-CancelReason.sql
+  isexec: true

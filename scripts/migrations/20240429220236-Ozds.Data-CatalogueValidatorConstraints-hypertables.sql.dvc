@@ -3,3 +3,4 @@ outs:
   size: 367148
   hash: md5
   path: 20240429220236-Ozds.Data-CatalogueValidatorConstraints-hypertables.sql
+  isexec: true

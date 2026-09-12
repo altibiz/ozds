@@ -3,3 +3,4 @@ outs:
   size: 351912
   hash: md5
   path: 20260423101429-Ozds.Data-AddedFloatUnderflowGuardsOnUpsertProcedures.sql
+  isexec: true

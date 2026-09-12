@@ -3,3 +3,4 @@ outs:
   size: 351668
   hash: md5
   path: 20251205020328-Ozds.Data-ReverseMeasurementAggregateIndices.sql
+  isexec: true

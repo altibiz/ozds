@@ -3,3 +3,4 @@ outs:
   size: 390306
   hash: md5
   path: 20241219175257-Ozds.Data-AggregateDataExpansion3-hypertables.sql
+  isexec: true

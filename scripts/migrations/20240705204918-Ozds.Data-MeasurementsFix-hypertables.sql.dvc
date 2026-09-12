@@ -3,3 +3,4 @@ outs:
   size: 367148
   hash: md5
   path: 20240705204918-Ozds.Data-MeasurementsFix-hypertables.sql
+  isexec: true

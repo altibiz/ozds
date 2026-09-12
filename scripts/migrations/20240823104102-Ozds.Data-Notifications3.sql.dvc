@@ -3,3 +3,4 @@ outs:
   size: 21363
   hash: md5
   path: 20240823104102-Ozds.Data-Notifications3.sql
+  isexec: true

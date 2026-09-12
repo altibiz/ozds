@@ -3,3 +3,4 @@ outs:
   size: 41349
   hash: md5
   path: 20250313085413-Ozds.Data-NumericValues.sql
+  isexec: true

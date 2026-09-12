@@ -3,3 +3,4 @@ outs:
   size: 41365
   hash: md5
   path: 20241002091115-Ozds.Data-NetworkUserInvoiceNotificationConfig.sql
+  isexec: true

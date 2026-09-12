@@ -3,3 +3,4 @@ outs:
   size: 367216
   hash: md5
   path: 20240924012439-Ozds.Data-Notifications7-hypertables.sql
+  isexec: true

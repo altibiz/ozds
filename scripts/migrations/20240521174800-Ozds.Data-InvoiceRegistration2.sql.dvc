@@ -3,3 +3,4 @@ outs:
   size: 21678
   hash: md5
   path: 20240521174800-Ozds.Data-InvoiceRegistration2.sql
+  isexec: true

@@ -3,3 +3,4 @@ outs:
   size: 100001
   hash: md5
   path: 20250404102905-Ozds.Data-InvoiceApproval.sql
+  isexec: true

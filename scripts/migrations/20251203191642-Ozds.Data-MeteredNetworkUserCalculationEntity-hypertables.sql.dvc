@@ -4,3 +4,4 @@ outs:
   hash: md5
   path: 
     20251203191642-Ozds.Data-MeteredNetworkUserCalculationEntity-hypertables.sql
+  isexec: true

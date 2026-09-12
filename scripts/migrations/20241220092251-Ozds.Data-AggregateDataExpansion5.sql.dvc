@@ -3,3 +3,4 @@ outs:
   size: 41785
   hash: md5
   path: 20241220092251-Ozds.Data-AggregateDataExpansion5.sql
+  isexec: true

@@ -3,3 +3,4 @@ outs:
   size: 22189
   hash: md5
   path: 20240705204918-Ozds.Data-MeasurementsFix.sql
+  isexec: true
