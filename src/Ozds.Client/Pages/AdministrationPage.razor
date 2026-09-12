@@ -34,10 +34,10 @@ RoleModel.NetworkUserRepresentative
     Class="mt-4"
     PageAsync="@OnUserPageAsync">
     <Summary>
-      <Summary Model="@context.User"/>
+      <Summary Model="@context.Account"/>
     </Summary>
     <Details>
-      <Details Model="@context.User"/>
+      <Details Model="@context.Account"/>
 
       @if (context.Representative is { } representative)
       {
@@ -47,7 +47,7 @@ RoleModel.NetworkUserRepresentative
     <Columns>
       <PrefixedColumns
         Models="@context"
-        Prefix="@(x => x.User)"/>
+        Prefix="@(x => x.Account)"/>
 
       <PrefixedColumns
         Models="@context"

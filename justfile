@@ -13,6 +13,7 @@ servercsproj := absolute_path('src/Ozds.Server/Ozds.Server.csproj')
 datacsproj := absolute_path('src/Ozds.Data/Ozds.Data.csproj')
 messagingcsproj := absolute_path('src/Ozds.Messaging/Ozds.Messaging.csproj')
 jobscsproj := absolute_path('src/Ozds.Jobs/Ozds.Jobs.csproj')
+userscsproj := absolute_path('src/Ozds.Users/Ozds.Users.csproj')
 fakecsproj := absolute_path('scripts/Ozds.Fake/Ozds.Fake.csproj')
 fakeassets := absolute_path('scripts/Ozds.Fake/Assets')
 migrationcsproj := absolute_path('scripts/Ozds.Migration/Ozds.Migration.csproj')
@@ -249,6 +250,12 @@ lint-model:
       --project '{{ jobscsproj }}' \
       has-pending-model-changes \
       --context 'Ozds.Jobs.Context.JobsDbContext'
+
+    dotnet ef migrations \
+      --startup-project '{{ servercsproj }}' \
+      --project '{{ userscsproj }}' \
+      has-pending-model-changes \
+      --context 'Ozds.Users.Context.UsersDbContext'
 
 test-sln *args:
     dotnet test '{{ sln }}' {{ args }}

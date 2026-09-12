@@ -1,49 +1,38 @@
 using Microsoft.AspNetCore.Identity;
-using Ozds.Users.Entities;
+using Ozds.Data.Entities;
+using Ozds.Users.Extensions.Conversions;
 using Ozds.Users.Mutations.Abstractions;
 
 namespace Ozds.Users.Mutations;
 
-public class PasswordMutations(
-  ILogger<PasswordMutations> logger,
-  UserManager<OzdsUser> userManager
-) : IMutations
+public class PasswordMutations(IServiceScopeFactory scopeFactory) : IMutations
 {
-  public async Task Update(
+  public async Task<AccountResultEntity> Update(
     PasswordEntity entity,
     CancellationToken cancellationToken
   )
   {
-    try
-    {
-      var user = await userManager.FindByIdAsync(entity.UserId);
-      if (user is null)
-      {
-        throw new InvalidOperationException(
-          $"User with id '{entity.UserId}' not found"
-        );
-      }
+    await using var scope = scopeFactory.CreateAsyncScope();
+    var accounts = scope.ServiceProvider.GetRequiredService<
+      UserManager<OzdsAccount>
+    >();
 
-      var result = await userManager.ChangePasswordAsync(
-        user,
-        entity.OldPassword,
-        entity.NewPassword
+    var account = await accounts.FindByIdAsync(entity.AccountId);
+    if (account is null)
+    {
+      return AccountResultEntity.Failure(
+        entity.AccountId,
+        AccountErrorKind.UserNotFound,
+        $"Account with id '{entity.AccountId}' not found"
       );
+    }
 
-      if (!result.Succeeded)
-      {
-        var errors = string.Join(
-          ", ",
-          result.Errors.Select(e => e.Description)
-        );
-        throw new InvalidOperationException(
-          $"Failed to change password: {errors}"
-        );
-      }
-    }
-    catch (Exception ex)
-    {
-      logger.LogError(ex, "Error during password update");
-    }
+    var result = await accounts.ChangePasswordAsync(
+      account,
+      entity.OldPassword,
+      entity.NewPassword
+    );
+
+    return result.ToAccountResultEntity(account.Id);
   }
 }

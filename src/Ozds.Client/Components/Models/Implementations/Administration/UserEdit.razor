@@ -1,11 +1,7 @@
 @namespace Ozds.Client.Components.Models.Implementations.Administration
 
 @typeparam TPrefix
-@typeparam TModel where TModel : Ozds.Business.Models.UserModel
+@typeparam TModel where TModel : Ozds.Business.Models.AccountModel
 @inherits Ozds.Client.Components.Models.Base.OzdsEditComponentBase<TPrefix, TModel>
 
-@Field(x => x.Id)
-
-@Field(x => x.Name)
-
-@Field(x => x.Email)
+@Field(x => x.UserName)

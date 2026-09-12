@@ -9,8 +9,8 @@ namespace Ozds.Data.Queries;
 public class RepresentativeQueries(IDbContextFactory<DataDbContext> factory)
   : IQueries
 {
-  public async Task<List<RepresentativeEntity>> ReadByUserIds(
-    IEnumerable<string> userIds,
+  public async Task<List<RepresentativeEntity>> ReadByRepresentativeIds(
+    IEnumerable<string> representativeIds,
     CancellationToken cancellationToken,
     bool deleted = false
   )
@@ -20,7 +20,7 @@ public class RepresentativeQueries(IDbContextFactory<DataDbContext> factory)
     );
 
     var filtered = context.Representatives.Where(
-      context.PrimaryKeyIn<RepresentativeEntity>(userIds)
+      context.PrimaryKeyIn<RepresentativeEntity>(representativeIds)
     );
 
     if (!deleted)

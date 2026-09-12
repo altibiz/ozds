@@ -5,7 +5,7 @@ namespace Ozds.Business.Models.Composite;
 
 public class MaybeRepresentingUserModel : IComposite, IValidatableObject
 {
-  public UserModel User { get; set; } = default!;
+  public AccountModel Account { get; set; } = default!;
 
   public RepresentativeModel? Representative { get; set; } = default!;
 
@@ -15,17 +15,18 @@ public class MaybeRepresentingUserModel : IComposite, IValidatableObject
     ValidationContext validationContext
   )
   {
-    var userContext = new ValidationContext(
-      User,
+    var accountContext = new ValidationContext(
+      Account,
       validationContext,
       validationContext.Items
     );
-    foreach (var result in User.Validate(userContext))
+    foreach (var result in Account.Validate(accountContext))
     {
       yield return result;
     }
 
-    if (Representative is { }) {
+    if (Representative is { })
+    {
       var representativeContext = new ValidationContext(
         Representative,
         validationContext,

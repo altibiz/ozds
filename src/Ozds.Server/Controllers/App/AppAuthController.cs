@@ -1,17 +1,17 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Ozds.Users.Entities;
+using Ozds.Data.Entities;
 
 namespace Ozds.Server.Controllers.App;
 
 [Route("app/auth")]
-public class AppAuthController(SignInManager<OzdsUser> signInManager)
+public class AppAuthController(SignInManager<OzdsAccount> signInManager)
   : Controller
 {
   [HttpGet]
   [Route("login")]
-  public IActionResult Login([FromQuery] string returnUrl = "/")
+  public async Task<IActionResult> Login([FromQuery] string returnUrl = "/")
   {
     if (!Url.IsLocalUrl(returnUrl))
     {
@@ -23,7 +23,8 @@ public class AppAuthController(SignInManager<OzdsUser> signInManager)
       return LocalRedirect(returnUrl);
     }
 
-    ViewData["ReturnUrl"] = returnUrl;
+    ViewData["Error"] = TempData["Error"] as string;
+    await PopulateLoginView(returnUrl);
     return View();
   }
 
@@ -63,8 +64,16 @@ public class AppAuthController(SignInManager<OzdsUser> signInManager)
       ViewData["Error"] = "Invalid login attempt.";
     }
 
-    ViewData["ReturnUrl"] = returnUrl;
+    await PopulateLoginView(returnUrl);
     return View();
+  }
+
+  private async Task PopulateLoginView(string returnUrl)
+  {
+    ViewData["ReturnUrl"] = returnUrl;
+    ViewData["Providers"] = (
+      await signInManager.GetExternalAuthenticationSchemesAsync()
+    ).ToList();
   }
 
   [HttpPost]

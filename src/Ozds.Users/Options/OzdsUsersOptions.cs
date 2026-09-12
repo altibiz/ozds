@@ -4,14 +4,16 @@ namespace Ozds.Users.Options;
 
 public class OzdsUsersOptions
 {
-  public string ConnectionString { get; set; } = default!;
-
   public bool WithAuth { get; set; } = true;
-
-  public bool MigrateOnStartup { get; set; } = false;
 
   public bool SeedOnStartup { get; set; } = true;
 }
+
+public sealed record MicrosoftAuthenication(
+  string ClientId,
+  string ClientSecret,
+  string TenantId
+);
 
 public class ConfigureOzdsUsersOptions(IConfiguration configuration)
   : IConfigureOptions<OzdsUsersOptions>
@@ -26,9 +28,15 @@ public class ConfigureOzdsUsersOptions(IConfiguration configuration)
     return configuration.GetValue<bool?>("Ozds:Users:WithAuth") ?? true;
   }
 
-  public static string ConnectionString(IConfiguration configuration)
-  {
-    return configuration.GetValue<string?>("Ozds:Users:ConnectionString")
-      ?? string.Empty;
+  public static MicrosoftAuthenication? Microsoft(IConfiguration configuration) {
+    var section = configuration.GetSection("Ozds:Users:Authentication:Microsoft");
+
+    return section.GetValue<string>("ClientId") is { Length: > 0 } clientId
+      && section.GetValue<string>("ClientSecret") is { Length: > 0} clientSecret
+      ? new MicrosoftAuthenication(
+        clientId,
+        clientSecret,
+        section.GetValue<string>("TenantId") ?? string.Empty
+      ) : null;
   }
 }

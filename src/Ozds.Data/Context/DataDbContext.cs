@@ -1,17 +1,19 @@
 using System.Reflection;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using Ozds.Data.Entities;
 
 namespace Ozds.Data.Context;
 
 public partial class DataDbContext(DbContextOptions<DataDbContext> options)
-  : DbContext(options)
+  : IdentityUserContext<OzdsAccount>(options)
 {
-  protected override void OnModelCreating(ModelBuilder modelBuilder)
+  protected override void OnModelCreating(ModelBuilder builder)
   {
-    modelBuilder
+    base.OnModelCreating(builder);
+
+    builder
       .HasPostgresExtension("timescaledb")
       .ApplyModelConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
-
-    base.OnModelCreating(modelBuilder);
   }
 }

@@ -21,29 +21,28 @@ public partial class UserStateProvider : OzdsComponentBase
     var representativeQueries =
       ScopedServices.GetRequiredService<RepresentativeQueries>();
 
-    var representativeId =
-      await representativeQueries.ReadAuthenticatedRepresentativeId(
-        CancellationToken
-      );
-    if (representativeId is null)
-    {
-      return default;
-    }
-
-    var user = await representativeQueries.ReadUserByUserId(
-      representativeId,
+    var accountId = await representativeQueries.ReadAuthenticatedAccountId(
       CancellationToken
     );
-    if (user is null)
+    if (accountId is null)
+    {
+      return default;
+    }
+
+    var account = await representativeQueries.ReadAccountById(
+      accountId,
+      CancellationToken
+    );
+    if (account is null)
     {
       Logger.LogWarning(
-        "User '{UserId}' not found in user store.",
-        representativeId
+        "Account '{AccountId}' not found in account store.",
+        accountId
       );
       return default;
     }
 
-    var state = new UserState(LogoutToken, user);
+    var state = new UserState(LogoutToken, account);
 
     return state;
   }

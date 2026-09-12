@@ -1,6 +1,7 @@
 @namespace Ozds.Client.Pages
 @using Ozds.Business.Models.Composite
 @using Ozds.Client.Attributes
+@using Ozds.Client.Components.ExternalAuth
 @using Ozds.Client.Components.Models
 @using Ozds.Client.State
 @inherits Ozds.Client.Components.Base.OzdsComponentBase
@@ -24,12 +25,14 @@ RoleModel.NetworkUserRepresentative
 @{
   var model = new MaybeRepresentingUserModel
   {
-    User = UserState.User,
+    Account = UserState.Account,
     Representative = RepresentativeState?.Representative
   };
 }
 
 <Details Model="@model"/>
+
+<ExternalLogins/>
 
 @code {
 

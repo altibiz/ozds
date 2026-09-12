@@ -13,6 +13,7 @@ public sealed class OzdsMigrationHost(IOzdsMigrationArguments arguments)
         new Dictionary<string, string?>
         {
           { "Ozds:Users:WithAuth", "false" },
+          { "Ozds:Users:WithServices", "false" },
           { "Ozds:Messaging:WithBus", "false" },
           { "Ozds:Messaging:WithServices", "false" },
           { "Ozds:Jobs:WithServices", "false" },

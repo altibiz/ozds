@@ -1,27 +1,17 @@
 using System.Security.Claims;
-using Ozds.Users.Entities;
+using Ozds.Data.Entities;
 
 namespace Ozds.Users.Extensions.Conversions;
 
 public static class ClaimsPrincipalExtensions
 {
-  public static UserEntity ToUserEntity(this ClaimsPrincipal principal)
+  public static OzdsAccount ToOzdsAccount(this ClaimsPrincipal principal)
   {
-    var id = principal
-      .Claims.FirstOrDefault(claim => claim.Type == ClaimTypes.NameIdentifier)
-      ?.Value;
-    var email = principal
-      .Claims.FirstOrDefault(claim => claim.Type == ClaimTypes.Email)
-      ?.Value;
-    var name = principal
-      .Claims.FirstOrDefault(claim => claim.Type == ClaimTypes.Name)
-      ?.Value;
-
-    return new UserEntity
+    return new OzdsAccount
     {
-      Id = id ?? string.Empty,
-      Email = email ?? string.Empty,
-      Name = name ?? email ?? id ?? string.Empty,
+      Id = principal.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty,
+      UserName = principal.FindFirstValue(ClaimTypes.Name) ?? string.Empty,
+      Email = principal.FindFirstValue(ClaimTypes.Email) ?? string.Empty,
     };
   }
 }

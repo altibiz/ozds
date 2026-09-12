@@ -13,6 +13,19 @@ public partial class UserDrawer : OzdsComponentBase
   [CascadingParameter]
   private UserState UserState { get; set; } = default!;
 
+  [CascadingParameter]
+  private RepresentativeState? RepresentativeState { get; set; }
+
+  private string DisplayName
+  {
+    get
+    {
+      return RepresentativeState?.Representative.PhysicalPerson.Name
+        ?? UserState?.Account.UserName
+        ?? string.Empty;
+    }
+  }
+
   private void OnAccountClick()
   {
     LayoutState.SetUserDrawerOpen(false);

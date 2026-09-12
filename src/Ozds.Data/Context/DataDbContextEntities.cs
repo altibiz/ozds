@@ -5,7 +5,7 @@ using Ozds.Data.Entities.Joins;
 
 namespace Ozds.Data.Context;
 
-public partial class DataDbContext : DbContext
+public partial class DataDbContext
 {
   public DbSet<RepresentativeEntity> Representatives { get; set; } = default!;
 

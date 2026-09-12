@@ -24106,6 +24106,20 @@
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
       <Key>
+        UserName
+      </Key>
+      <Metadata>
+        Property 'UserName' of type 'Ozds.Business.Models.AccountModel' with overrides:
+        ~AccountModel.UserName
+        MaybeRepresentingUserModel.Account.UserName
+        ~MaybeRepresentingUserModel.Account.UserName
+      </Metadata>
+      <Value>
+        Korisničko ime
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
         Value
       </Key>
       <Metadata>

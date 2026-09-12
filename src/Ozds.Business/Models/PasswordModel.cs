@@ -2,10 +2,10 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Ozds.Business.Models;
 
-public class PasswordModel : Base.UserModel
+public class PasswordModel : Base.AccountModel
 {
   [Required]
-  public required string UserId { get; set; }
+  public required string AccountId { get; set; }
 
   [Required]
   public required string OldPassword { get; set; }
@@ -102,6 +102,14 @@ public class PasswordModel : Base.UserModel
       {
         yield return new ValidationResult(
           "Password must contain at least one symbol or punctuation.",
+          new[] { nameof(NewPassword) }
+        );
+      }
+
+      if (!NewPassword.Any(char.IsUpper) || !NewPassword.Any(char.IsLower))
+      {
+        yield return new ValidationResult(
+          "Password must contain at least one uppercase letter and one lowercase letter.",
           new[] { nameof(NewPassword) }
         );
       }

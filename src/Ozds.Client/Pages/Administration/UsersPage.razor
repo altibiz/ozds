@@ -32,14 +32,14 @@ Allows = [RoleModel.OperatorRepresentative])]
 
 <MappedTable
   PageAsync="OnPageAsync"
-  Map="@(model => model.User)"
+  Map="@(model => model.Account)"
   WithTitle
   WithHeading>
   <Summary>
-    <Summary Model="@context.User"/>
+    <Summary Model="@context.Account"/>
   </Summary>
   <Details>
-    <Details Model="@context.User"/>
+    <Details Model="@context.Account"/>
 
     @if (context.Representative is { } representative)
     {
@@ -53,7 +53,7 @@ Allows = [RoleModel.OperatorRepresentative])]
 
     <PrefixedColumns
       Models="@context"
-      Prefix="@(x => x.User)"/>
+      Prefix="@(x => x.Account)"/>
   </Columns>
 </MappedTable>
 
@@ -65,6 +65,6 @@ Allows = [RoleModel.OperatorRepresentative])]
     Variant="Variant.Outlined"
     Color="Color.Primary"
     Href="@(PageHref<UserPage>())">
-    @Translate("Create") @Translate(typeof(UserModel))
+    @Translate("Create") @Translate(typeof(AccountModel))
   </MudButton>
 }

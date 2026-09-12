@@ -19,6 +19,7 @@ using Ozds.Business.Options;
 using Ozds.Business.Queries.Abstractions;
 using Ozds.Business.Reactors.Abstractions;
 using Ozds.Business.Reflection;
+using Ozds.Business.Services;
 using Ozds.Business.Validation;
 using Ozds.Business.Validation.Abstractions;
 
@@ -44,12 +45,21 @@ public static class HostExtensions
     builder.AddQueries();
     builder.AddValidation();
     builder.AddBuffers();
+    builder.AddSeeding();
 
     if (ConfigureOzdsBusinessOptions.WithReactors(builder.Configuration))
     {
       builder.AddReactors();
     }
 
+    return builder;
+  }
+
+  private static IHostApplicationBuilder AddSeeding(
+    this IHostApplicationBuilder builder
+  )
+  {
+    builder.Services.AddHostedService<AccountSeedService>();
     return builder;
   }
 
@@ -100,10 +110,6 @@ public static class HostExtensions
       typeof(IModelReportEntityConverter)
     );
     builder.Services.AddSingleton(typeof(ModelReportEntityConverter));
-    builder.Services.AddTransientAssignableTo(
-      typeof(IModelUserEntityConverter)
-    );
-    builder.Services.AddSingleton(typeof(ModelUserEntityConverter));
     builder.Services.AddTransientAssignableTo(
       typeof(IModelCachingEntityConverter)
     );

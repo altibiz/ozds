@@ -5,9 +5,8 @@ using Ozds.Business.Models.Complex;
 using Ozds.Business.Models.Enums;
 using Ozds.Business.Models.Joins;
 using Ozds.Business.Mutations;
+using Ozds.Data.Entities;
 using Ozds.Server.Test.Containers;
-using Ozds.Users.Entities;
-using Ozds.Users.Extensions.Conversions;
 
 namespace Ozds.Server.Test.Fixtures;
 
@@ -67,28 +66,27 @@ public class TestUserFixture(ServiceComposition composition)
     var representative = activator.Activate<RepresentativeModel>();
     TestUserToRepresentativeModel(testUser, representative);
 
+    var trackableMutations =
+      scope.ServiceProvider.GetRequiredService<TrackableMutations>();
+    await trackableMutations.Create(representative, cancellationToken);
+
     var userManager = scope.ServiceProvider.GetRequiredService<
-      UserManager<OzdsUser>
+      UserManager<OzdsAccount>
     >();
-    var userEntity = new UserEntity
+    var account = new OzdsAccount
     {
       Id = testUser.Id,
-      Name = testUser.Name,
+      UserName = testUser.Name,
       Email = testUser.Email,
     };
-    var ozdsUser = userEntity.ToOzdsUser();
-    var result = await userManager.CreateAsync(ozdsUser, testUser.Password);
+    var result = await userManager.CreateAsync(account, testUser.Password);
     if (!result.Succeeded)
     {
       var errors = string.Join(", ", result.Errors.Select(e => e.Description));
       throw new InvalidOperationException(
-        $"Failed to create test user '{testUser.Id}': {errors}"
+        $"Failed to create test account '{testUser.Id}': {errors}"
       );
     }
-
-    var trackableMutations =
-      scope.ServiceProvider.GetRequiredService<TrackableMutations>();
-    await trackableMutations.Create(representative, cancellationToken);
 
     var modelMutations =
       scope.ServiceProvider.GetRequiredService<ModelMutations>();
@@ -120,22 +118,22 @@ public class TestUserFixture(ServiceComposition composition)
     }
   }
 
-  public UserModel TestUserToUserModel(
+  public AccountModel TestUserToAccountModel(
     TestUser testUser,
-    UserModel? user = null
+    AccountModel? account = null
   )
   {
-    if (user is null)
+    if (account is null)
     {
       var activator =
         composition.Ozds.Services.GetRequiredService<ModelActivator>();
-      user = activator.Activate<UserModel>();
+      account = activator.Activate<AccountModel>();
     }
 
-    user.Id = testUser.Id;
-    user.Name = testUser.Name;
-    user.Email = testUser.Email;
-    return user;
+    account.Id = testUser.Id;
+    account.UserName = testUser.Name;
+    account.Email = testUser.Email;
+    return account;
   }
 
   public PasswordModel TestUserToPasswordModel(
@@ -150,7 +148,7 @@ public class TestUserFixture(ServiceComposition composition)
       password = activator.Activate<PasswordModel>();
     }
 
-    password.UserId = testUser.Id;
+    password.AccountId = testUser.Id;
     password.OldPassword = testUser.Password;
     password.NewPassword = testUser.Password;
     password.ConfirmNewPassword = testUser.Password;

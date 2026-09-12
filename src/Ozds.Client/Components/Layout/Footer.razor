@@ -1,16 +1,26 @@
 @using MudBlazor
+@using Ozds.Client.Branding
+@using Ozds.Client.State
 @namespace Ozds.Client.Components.Layout
 
 <MudContainer
   MaxWidth="@MaxWidth"
-  Class="@($"d-flex flex-row py-2 {Class}")"
+  Class="@($"d-flex flex-row align-center py-4 {Class}")"
   Style="@($"height: 100%; {Style}")">
-  <MudText Typo="Typo.body1" Style="margin-left: auto">
-    © 2025 HELB
+  <MudImage
+    Src="@Logo.Compact(ThemeState.IsDarkMode)"
+    Alt="KONČAR HELB"
+    Style="height: 24px; width: auto; flex: 0 0 auto;"/>
+  <MudSpacer/>
+  <MudText Typo="Typo.body2" Style="color: var(--mud-palette-text-secondary);">
+    © 2026 KONČAR HELB
   </MudText>
 </MudContainer>
 
 @code {
+
+  [CascadingParameter]
+  public ThemeState ThemeState { get; set; } = default!;
 
   [Parameter]
   public MaxWidth MaxWidth { get; set; } = MaxWidth.Large;

@@ -9,7 +9,7 @@ public class PasswordModelActivator : ConcreteModelActivator<PasswordModel>
   {
     base.Initialize(model);
 
-    model.UserId = string.Empty;
+    model.AccountId = string.Empty;
     model.OldPassword = string.Empty;
     model.NewPassword = string.Empty;
     model.ConfirmNewPassword = string.Empty;

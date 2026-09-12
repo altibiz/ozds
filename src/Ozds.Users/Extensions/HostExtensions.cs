@@ -1,31 +1,25 @@
 using Altibiz.DependencyInjection.Extensions;
-using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
-using Ozds.Users.Context;
-using Ozds.Users.Entities;
+using Ozds.Data.Context;
+using Ozds.Data.Entities;
 using Ozds.Users.Mutations.Abstractions;
 using Ozds.Users.Options;
 using Ozds.Users.Queries.Abstractions;
-using Ozds.Users.Services;
+using Ozds.Users.Testing;
 
 namespace Ozds.Users.Extensions;
 
 public static class HostExtensions
 {
-
-  public static readonly string AuthenticationScheme
-    = IdentityConstants.ApplicationScheme;
+  public static readonly string AuthenticationScheme =
+    IdentityConstants.ApplicationScheme;
 
   public static IHostApplicationBuilder AddOzdsUsers(
     this IHostApplicationBuilder builder
   )
   {
     builder.AddOptions();
-    builder.AddMigrations();
     builder.AddHttp();
-    builder.AddDatabase();
     builder.AddIdentityServices();
     builder.AddQueries();
     builder.AddMutations();
@@ -33,7 +27,6 @@ public static class HostExtensions
     if (ConfigureOzdsUsersOptions.WithAuth(builder.Configuration))
     {
       builder.AddAuthenticationSchemes();
-      builder.AddSeeding();
     }
 
     return builder;
@@ -71,42 +64,21 @@ public static class HostExtensions
     return builder;
   }
 
-  private static void AddDatabase(this IHostApplicationBuilder builder)
-  {
-    builder.Services.AddPooledDbContextFactory<UsersDbContext>(
-      (services, options) =>
-      {
-        var usersOptions = services
-          .GetRequiredService<IOptions<OzdsUsersOptions>>()
-          .Value;
-
-        options
-          .UseNpgsql(
-            usersOptions.ConnectionString,
-            x =>
-            {
-              x.MigrationsAssembly(
-                typeof(UsersDbContext).Assembly.GetName().Name
-              );
-              x.MigrationsHistoryTable($"__Ozds{nameof(UsersDbContext)}");
-            }
-          )
-          .UseSnakeCaseNamingConvention();
-      }
-    );
-
-    builder.Services.AddScoped(sp =>
-      sp.GetRequiredService<IDbContextFactory<UsersDbContext>>()
-        .CreateDbContext()
-    );
-  }
-
   private static IHostApplicationBuilder AddIdentityServices(
     this IHostApplicationBuilder builder
   )
   {
     builder
-      .Services.AddIdentity<OzdsUser, IdentityRole>(options =>
+      .Services.AddAuthentication(options =>
+      {
+        options.DefaultScheme = IdentityConstants.ApplicationScheme;
+        options.DefaultChallengeScheme = IdentityConstants.ApplicationScheme;
+        options.DefaultSignInScheme = IdentityConstants.ExternalScheme;
+      })
+      .AddIdentityCookies();
+
+    builder
+      .Services.AddIdentityCore<OzdsAccount>(options =>
       {
         options.Password.RequireDigit = true;
         options.Password.RequireLowercase = true;
@@ -124,7 +96,8 @@ public static class HostExtensions
         options.SignIn.RequireConfirmedEmail = false;
         options.SignIn.RequireConfirmedAccount = false;
       })
-      .AddEntityFrameworkStores<UsersDbContext>()
+      .AddEntityFrameworkStores<DataDbContext>()
+      .AddSignInManager()
       .AddDefaultTokenProviders();
 
     return builder;
@@ -164,70 +137,35 @@ public static class HostExtensions
 
     var configuration = builder.Configuration;
 
-    if (
-      configuration["Ozds:Users:Authentication:Google:ClientId"] is
-      { Length: > 0 } googleId
-    )
+    if (ConfigureOzdsUsersOptions.Microsoft(configuration) is { } microsoftOAuthConfig)
     {
-      builder
-        .Services.AddAuthentication()
-        .AddGoogle(options =>
-        {
-          options.ClientId = googleId;
-          options.ClientSecret = configuration.GetValue<string>(
-            "Ozds:Users:Authentication:Google:ClientSecret"
-          )!;
-        });
-    }
-
-    if (
-      configuration["Ozds:Users:Authentication:Facebook:AppId"] is
-      { Length: > 0 } facebookId
-    )
-    {
-      builder
-        .Services.AddAuthentication()
-        .AddFacebook(options =>
-        {
-          options.AppId = facebookId;
-          options.AppSecret = configuration.GetValue<string>(
-            "Ozds:Users:Authentication:Facebook:AppSecret"
-          )!;
-        });
-    }
-
-    if (
-      configuration["Ozds:Users:Authentication:Microsoft:ClientId"] is
-      { Length: > 0 } microsoftId
-    )
-    {
-      builder
-        .Services.AddAuthentication()
+      builder.Services
+        .AddAuthentication()
         .AddMicrosoftAccount(options =>
         {
-          options.ClientId = microsoftId;
-          options.ClientSecret = configuration.GetValue<string>(
-            "Ozds:Users:Authentication:Microsoft:ClientSecret"
-          )!;
+          options.ClientId = microsoftOAuthConfig.ClientId;
+          options.ClientSecret = microsoftOAuthConfig.ClientSecret;
+
+          if (builder.Environment.IsDevelopment()) {
+            options.CorrelationCookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+            options.CorrelationCookie.SameSite = SameSiteMode.Lax;
+          }
         });
     }
 
-    return builder;
-  }
+    if (builder.Environment.IsDevelopment())
+    {
+      builder.Services.AddAuthentication()
+        .AddScheme<StubExternalOptions, StubExternalHandler>(
+          StubExternalHandler.SchemeName,
+          displayName: "Stub provider",
+          configureOptions: options =>
+            configuration
+              .GetSection("Ozds:Users:Authentication:Stub")
+              .Bind(options)
+        );
+    }
 
-  private static IHostApplicationBuilder AddSeeding(
-    this IHostApplicationBuilder builder
-  )
-  {
-    builder.Services.AddHostedService<SeedService>();
-    return builder;
-  }
-
-  private static IHostApplicationBuilder AddMigrations(
-    this IHostApplicationBuilder builder
-  )
-  {
-    builder.Services.AddHostedService<MigrationService>();
     return builder;
   }
 }

@@ -1,0 +1,259 @@
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.WebUtilities;
+using Ozds.Business.Models;
+using Ozds.Business.Models.Enums;
+using Ozds.Business.Mutations;
+using Ozds.Data.Entities;
+
+namespace Ozds.Server.Controllers.App;
+
+[Route("app/auth/external")]
+public class AppExternalAuthController(
+  SignInManager<OzdsAccount> signInManager, // TODO: we should create Business manager since it collapses a lot of logic and lowers coupling
+  UserManager<OzdsAccount> userManager,
+  ExternalLoginMutations externalLoginMutations
+) : Controller
+{
+  [HttpPost]
+  [Route("link")]
+  [Authorize]
+  [ValidateAntiForgeryToken]
+  public async Task<IActionResult> Link(
+    [FromForm] string provider,
+    [FromForm] string returnUrl = "/"
+  )
+  {
+    if (!Url.IsLocalUrl(returnUrl))
+    {
+      returnUrl = "/";
+    }
+
+    await HttpContext.SignOutAsync(IdentityConstants.ExternalScheme);
+
+    if (userManager.GetUserId(User) is not { Length: > 0 } accountId)
+    {
+      return Forbid();
+    }
+
+    var properties = signInManager.ConfigureExternalAuthenticationProperties(
+      provider,
+      Url.Action(nameof(LinkCallback), new { returnUrl })!,
+      accountId
+    );
+
+    return Challenge(properties, provider);
+  }
+
+  [HttpGet]
+  [Route("link-callback")]
+  [Authorize]
+  public async Task<IActionResult> LinkCallback(
+    CancellationToken cancellationToken,
+    [FromQuery] string returnUrl = "/",
+    [FromQuery] string? remoteError = null
+  )
+  {
+    if (!Url.IsLocalUrl(returnUrl))
+    {
+      returnUrl = "/";
+    }
+
+    if (userManager.GetUserId(User) is not { Length: > 0 } accountId)
+    {
+      return Forbid();
+    }
+
+    if (remoteError is { Length: > 0 })
+    {
+      return Back(returnUrl, error: "The provider reported an error.");
+    }
+
+    var info = await signInManager.GetExternalLoginInfoAsync(accountId);
+
+    await HttpContext.SignOutAsync(IdentityConstants.ExternalScheme);
+
+    if (info is null)
+    {
+      return Back(
+        returnUrl,
+        error: "Could not read the external login information."
+      );
+    }
+
+    var result = await externalLoginMutations.Link(
+      accountId,
+      info,
+      cancellationToken
+    );
+
+    if (!result.Succeeded)
+    {
+      return Back(returnUrl, error: Describe(result));
+    }
+
+    if (await userManager.FindByIdAsync(accountId) is { } account)
+    {
+      await signInManager.RefreshSignInAsync(account);
+    }
+
+    return Back(
+      returnUrl,
+      status: $"{info.ProviderDisplayName ?? info.LoginProvider} linked."
+    );
+  }
+
+  [HttpPost]
+  [Route("unlink")]
+  [Authorize]
+  [ValidateAntiForgeryToken]
+  public async Task<IActionResult> Unlink(
+    [FromForm] string provider,
+    [FromForm] string providerKey,
+    CancellationToken cancellationToken,
+    [FromForm] string returnUrl = "/"
+  )
+  {
+    if (!Url.IsLocalUrl(returnUrl))
+    {
+      returnUrl = "/";
+    }
+
+    if (userManager.GetUserId(User) is not { Length: > 0 } accountId)
+    {
+      return Forbid();
+    }
+
+    var result = await externalLoginMutations.Unlink(
+      accountId,
+      provider,
+      providerKey,
+      cancellationToken
+    );
+
+    if (!result.Succeeded)
+    {
+      return Back(returnUrl, error: Describe(result));
+    }
+
+    if (await userManager.FindByIdAsync(accountId) is { } account)
+    {
+      await signInManager.RefreshSignInAsync(account);
+    }
+
+    return Back(returnUrl, status: $"{provider} unlinked.");
+  }
+
+  [HttpPost]
+  [Route("login")]
+  [ValidateAntiForgeryToken]
+  public async Task<IActionResult> Login(
+    [FromForm] string provider,
+    [FromQuery] string returnUrl = "/"
+  )
+  {
+    if (!Url.IsLocalUrl(returnUrl))
+    {
+      returnUrl = "/";
+    }
+
+    await HttpContext.SignOutAsync(IdentityConstants.ExternalScheme);
+
+    var properties = signInManager.ConfigureExternalAuthenticationProperties(
+      provider,
+      Url.Action(nameof(LoginCallback), new { returnUrl })!
+    );
+
+    return Challenge(properties, provider);
+  }
+
+  [HttpGet]
+  [Route("login-callback")]
+  public async Task<IActionResult> LoginCallback(
+    [FromQuery] string returnUrl = "/",
+    [FromQuery] string? remoteError = null
+  )
+  {
+    if (!Url.IsLocalUrl(returnUrl))
+    {
+      returnUrl = "/";
+    }
+
+    if (remoteError is { Length: > 0 })
+    {
+      return RedirectToLogin(returnUrl, "The provider reported an error.");
+    }
+
+    var info = await signInManager.GetExternalLoginInfoAsync();
+    if (info is null)
+    {
+      return RedirectToLogin(
+        returnUrl,
+        "Could not read the external login information."
+      );
+    }
+
+    var result = await signInManager.ExternalLoginSignInAsync(
+      info.LoginProvider,
+      info.ProviderKey,
+      isPersistent: true,
+      bypassTwoFactor: true
+    );
+
+    if (result.Succeeded)
+    {
+      return LocalRedirect(returnUrl);
+    }
+
+    await HttpContext.SignOutAsync(IdentityConstants.ExternalScheme);
+
+    return RedirectToLogin(
+      returnUrl,
+      result.IsLockedOut
+        ? "Account locked out. Please try again later."
+        : $"That {info.ProviderDisplayName ?? info.LoginProvider} account is "
+          + "not linked to an OZDS account. Sign in with your username and "
+          + "password, then link it from your account page."
+    );
+  }
+
+  private static string Describe(AccountResultModel result)
+  {
+    return string.Join(
+      " ",
+      result.Errors.Select(error => error.Kind.ToMessage()).Distinct()
+    );
+  }
+
+  private IActionResult Back(
+    string returnUrl,
+    string? status = null,
+    string? error = null
+  )
+  {
+    var parameters = new Dictionary<string, string?>();
+
+    if (status is { Length: > 0 })
+    {
+      parameters["linkStatus"] = status;
+    }
+
+    if (error is { Length: > 0 })
+    {
+      parameters["linkError"] = error;
+    }
+
+    return LocalRedirect(QueryHelpers.AddQueryString(returnUrl, parameters));
+  }
+
+  private IActionResult RedirectToLogin(string returnUrl, string error)
+  {
+    TempData["Error"] = error;
+
+    return Redirect(
+      $"/app/auth/login?returnUrl={Uri.EscapeDataString(returnUrl)}"
+    );
+  }
+}

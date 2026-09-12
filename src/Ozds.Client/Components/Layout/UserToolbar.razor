@@ -1,5 +1,6 @@
 @namespace Ozds.Client.Components.Layout
 @using MudBlazor
+@using Ozds.Client.Branding
 @inherits Ozds.Client.Components.Base.OzdsComponentBase
 
 @* TODO: better way to handle mode-agnostic colors *@
@@ -15,23 +16,28 @@
     <MudHidden Breakpoint="Breakpoint.SmAndDown">
       <MudButton
         OnClick="NavigateToIndex"
-        Style="margin-left: -8px;"
+        Style="margin-left: -8px; padding: 0 8px; min-width: 0;"
         Class="d-flex align-center">
         <MudImage
-          Src="/logo.svg"
-          Alt="Helb"
-          Style="height: 40px;"/>
+          Src="@Logo.FullWhite"
+          Alt="KONČAR HELB"
+          Style="height: 48px; width: auto; flex: 0 0 auto;"/>
       </MudButton>
+      <div class="d-flex align-center ml-2 pl-3" style="@AppNameStyle">
+        <MudText Typo="Typo.subtitle2" Style="letter-spacing: 0.18em;">
+          OZDS
+        </MudText>
+      </div>
     </MudHidden>
     <MudHidden Breakpoint="Breakpoint.MdAndUp">
       <MudButton
         OnClick="NavigateToIndex"
-        Style="margin-left: -12px;"
+        Style="margin-left: -8px; padding: 0 8px; min-width: 0;"
         Class="d-flex align-center">
         <MudImage
-          Src="/favicon.png"
-          Alt="Helb"
-          Style="height: 40px;"/>
+          Src="@Logo.CompactWhite"
+          Alt="KONČAR HELB"
+          Style="height: 24px; width: auto; flex: 0 0 auto;"/>
       </MudButton>
     </MudHidden>
     <MudSpacer/>
