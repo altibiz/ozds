@@ -85,7 +85,6 @@ public sealed class MailpitContainer : IComposableService<MailpitContainer>
   )
   {
     var wait = Wait.ForUnixContainer().UntilMessageIsLogged(MailpitReady);
-
     var host = network.Host<MailpitContainer>();
     var hostSmtpPort = network.Port<MailpitContainer>("smtp");
     var hostHttpPort = network.Port<MailpitContainer>("http");
