@@ -1,3 +1,5 @@
+using Ozds.Business.Authorization;
+using Ozds.Business.Authorization.Permissions;
 using Ozds.Business.Conversion;
 using Ozds.Business.Finance.Abstractions;
 using Ozds.Business.Models;
@@ -14,13 +16,14 @@ using DataNetworkUserInvoiceMutations = Ozds.Data.Mutations.NetworkUserInvoiceMu
 namespace Ozds.Business.Mutations;
 
 public class NetworkUserInvoiceMutations(
-  IServiceScopeFactory factory,
+  BillingQueries billingQueries,
   DataNetworkUserInvoiceMutations mutations,
   DataInvoiceQueries queries,
   INetworkUserInvoiceCalculator invoiceCalculator,
   LocalizationQueries localizationQueries,
   ModelEntityConverter modelEntityConverter,
-  RepresentativeQueries representativeQueries
+  RepresentativeQueries representativeQueries,
+  AuthorizationGuard authorizationGuard
 ) : IMutations
 {
   public async Task UpdateBillId(
@@ -29,6 +32,10 @@ public class NetworkUserInvoiceMutations(
     CancellationToken cancellationToken
   )
   {
+    await authorizationGuard.Demand(
+      OzdsPermissions.InvoicesIssue
+    );
+
     await mutations.UpdateBillId(id, registrationId, cancellationToken);
   }
 
@@ -39,9 +46,10 @@ public class NetworkUserInvoiceMutations(
     CancellationToken cancellationToken
   )
   {
-    await using var scope = factory.CreateAsyncScope();
-    var billingQueries =
-      scope.ServiceProvider.GetRequiredService<BillingQueries>();
+    await authorizationGuard.Demand(
+      OzdsPermissions.InvoicesIssue
+    );
+
     var basis = await billingQueries.ReadInvoiceBasisByNetworkUser(
       networkUserId,
       dateFrom,
@@ -74,9 +82,10 @@ public class NetworkUserInvoiceMutations(
     CancellationToken cancellationToken
   )
   {
-    await using var scope = factory.CreateAsyncScope();
-    var billingQueries =
-      scope.ServiceProvider.GetRequiredService<BillingQueries>();
+    await authorizationGuard.Demand(
+      OzdsPermissions.InvoicesIssue
+    );
+
     var basis = await billingQueries.ReadInvoiceBasisByNetworkUser(
       networkUserId,
       dateFrom,

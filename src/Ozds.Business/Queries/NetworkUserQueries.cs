@@ -1,6 +1,6 @@
+using Ozds.Business.Authorization;
 using Ozds.Business.Conversion;
 using Ozds.Business.Models;
-using Ozds.Business.Models.Enums;
 using Ozds.Business.Queries.Abstractions;
 using DataNetworkUserQueries = Ozds.Data.Queries.NetworkUserQueries;
 
@@ -8,7 +8,8 @@ namespace Ozds.Business.Queries;
 
 public class NetworkUserQueries(
   DataNetworkUserQueries dataNetworkUserQueries,
-  ModelEntityConverter modelEntityConverter
+  ModelEntityConverter modelEntityConverter,
+  AccessScopeProvider accessScopeProvider
 ) : IQueries
 {
   public async Task<PaginatedList<NetworkUserModel>> ReadByRepresentativeId(
@@ -36,22 +37,20 @@ public class NetworkUserQueries(
     return models;
   }
 
-  public async Task<NetworkUserModel?> ReadIndirectByRepresentativeIdAndId(
-    string representativeId,
-    RoleModel role,
-    string locationId,
+  public async Task<NetworkUserModel?> ReadAccessibleById(
+    string networkUserId,
     CancellationToken cancellationToken,
     bool deleted = false
   )
   {
-    var entity =
-      await dataNetworkUserQueries.ReadIndirectByRepresentativeIdAndId(
-        representativeId,
-        role.ToEntity(),
-        locationId,
-        cancellationToken,
-        deleted
-      );
+    var scope = await accessScopeProvider.Current();
+
+    var entity = await dataNetworkUserQueries.ReadAccessibleById(
+      scope,
+      networkUserId,
+      cancellationToken,
+      deleted
+    );
 
     var model = entity is null
       ? null
@@ -60,11 +59,7 @@ public class NetworkUserQueries(
     return model;
   }
 
-  public async Task<
-    PaginatedList<NetworkUserModel>
-  > ReadIndirectByRepresentativeId(
-    string representativeId,
-    RoleModel role,
+  public async Task<PaginatedList<NetworkUserModel>> ReadAccessible(
     int pageNumber,
     CancellationToken cancellationToken,
     int pageSize = QueryConstants.DefaultPageCount,
@@ -72,9 +67,10 @@ public class NetworkUserQueries(
     string? title = null
   )
   {
-    var entities = await dataNetworkUserQueries.ReadIndirectByRepresentativeId(
-      representativeId,
-      role.ToEntity(),
+    var scope = await accessScopeProvider.Current();
+
+    var entities = await dataNetworkUserQueries.ReadAccessible(
+      scope,
       pageNumber,
       cancellationToken,
       pageSize,

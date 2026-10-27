@@ -22,9 +22,7 @@ public partial class LocationsPage : OzdsComponentBase
   {
     var queries = ScopedServices.GetRequiredService<LocationQueries>();
 
-    var locations = await queries.ReadIndirectByRepresentativeId(
-      RepresentativeState.Representative.Id,
-      RepresentativeState.Representative.Role,
+    var locations = await queries.ReadAccessible(
       page,
       CancellationToken,
       deleted: deleted,

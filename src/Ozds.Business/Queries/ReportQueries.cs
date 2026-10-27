@@ -1,4 +1,5 @@
 using System.Globalization;
+using Ozds.Business.Authorization;
 using Ozds.Business.Conversion;
 using Ozds.Business.Models;
 using Ozds.Business.Models.Base;
@@ -15,7 +16,8 @@ public class ReportQueries(
   DataReportQueries dataReportQueries,
   LocalizationQueries localizationQueries,
   ModelEntityConverter modelEntityConverter,
-  MeterNamingConvention meterNamingConvention
+  MeterNamingConvention meterNamingConvention,
+  ResourceAccess resourceAccess
 ) : IQueries
 {
   public async Task<List<EnergyCardReportModel>?> ReadEnergyCardReports(
@@ -26,8 +28,19 @@ public class ReportQueries(
     CancellationToken cancellationToken
   )
   {
+    var ids = measurementLocationIds.ToList();
+    foreach (var id in ids)
+    {
+      if (
+        !await resourceAccess.CanReadMeasurementLocation(id, cancellationToken)
+      )
+      {
+        return null;
+      }
+    }
+
     var entities = await dataReportQueries.ReadEnergyCardReportBasis(
-      measurementLocationIds,
+      ids,
       fromDate,
       toDate,
       cancellationToken
@@ -50,6 +63,13 @@ public class ReportQueries(
     CancellationToken cancellationToken
   )
   {
+    if (
+      !await resourceAccess.CanReadNetworkUser(networkUserId, cancellationToken)
+    )
+    {
+      return null;
+    }
+
     var entities =
       await dataReportQueries.ReadEnergyCardReportBasisByNetworkUser(
         networkUserId,
@@ -75,6 +95,11 @@ public class ReportQueries(
     CancellationToken cancellationToken
   )
   {
+    if (!await resourceAccess.CanReadLocation(locationId, cancellationToken))
+    {
+      return null;
+    }
+
     var entities = await dataReportQueries.ReadEnergyCardReportBasisByLocation(
       locationId,
       fromDate,
@@ -98,6 +123,11 @@ public class ReportQueries(
     CancellationToken cancellationToken
   )
   {
+    if (!await resourceAccess.CanReadLocation(locationId, cancellationToken))
+    {
+      return null;
+    }
+
     var entities = await dataReportQueries.ReadEnergyCardReportBasisByLocation(
       locationId,
       fromDate,
@@ -119,6 +149,13 @@ public class ReportQueries(
     CancellationToken cancellationToken
   )
   {
+    if (
+      !await resourceAccess.CanReadNetworkUser(networkUserId, cancellationToken)
+    )
+    {
+      return null;
+    }
+
     var entities =
       await dataReportQueries.ReadEnergyCardReportBasisByNetworkUser(
         networkUserId,
@@ -142,6 +179,16 @@ public class ReportQueries(
     CancellationToken cancellationToken
   )
   {
+    if (
+      !await resourceAccess.CanReadMeasurementLocation(
+        measurementLocationId,
+        cancellationToken
+      )
+    )
+    {
+      return null;
+    }
+
     var entity = await dataReportQueries.ReadAccountingPeriodReportBasis(
       measurementLocationId,
       fromDate,
@@ -191,6 +238,16 @@ public class ReportQueries(
     CancellationToken cancellationToken
   )
   {
+    if (
+      !await resourceAccess.CanReadMeasurementLocation(
+        measurementLocationId,
+        cancellationToken
+      )
+    )
+    {
+      return null;
+    }
+
     var entity = await dataReportQueries.ReadLoadCurveReportBasis(
       measurementLocationId,
       fromDate,

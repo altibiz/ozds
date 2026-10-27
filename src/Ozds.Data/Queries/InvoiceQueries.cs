@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
+using Ozds.Data.Access;
 using Ozds.Data.Context;
 using Ozds.Data.Entities;
 using Ozds.Data.Entities.Composite;
-using Ozds.Data.Entities.Enums;
 using Ozds.Data.Extensions;
 using Ozds.Data.Queries.Abstractions;
 
@@ -12,9 +12,8 @@ public class InvoiceQueries(IDbContextFactory<DataDbContext> factory) : IQueries
 {
   public async Task<
     PaginatedList<NetworkUserInvoiceEntity>
-  > ReadInvoicesByRepresentative(
-    string representativeId,
-    RoleEntity role,
+  > ReadAccessibleInvoices(
+    AccessScope scope,
     int pageNumber,
     CancellationToken cancellationToken,
     DateTimeOffset? fromDate = null,
@@ -24,27 +23,9 @@ public class InvoiceQueries(IDbContextFactory<DataDbContext> factory) : IQueries
   {
     await using var context = await factory.CreateDbContextAsync();
 
-    var filtered = role switch
-    {
-      RoleEntity.LocationRepresentative
-      or RoleEntity.NetworkUserRepresentative => context
-        .Representatives.Where(
-          context.PrimaryKeyEquals<RepresentativeEntity>(representativeId)
-        )
-        .Include(x => x.Locations)
-          .ThenInclude(x => x.NetworkUsers)
-            .ThenInclude(x => x.Invoices)
-        .Include(x => x.NetworkUsers)
-          .ThenInclude(x => x.Invoices)
-        .SelectMany(x =>
-          x.Locations.SelectMany(x =>
-              x.NetworkUsers.SelectMany(x => x.Invoices)
-            )
-            .Concat(x.NetworkUsers.SelectMany(x => x.Invoices))
-        ),
-      RoleEntity.OperatorRepresentative => context.NetworkUserInvoices,
-      _ => throw new ArgumentOutOfRangeException(nameof(role)),
-    };
+    var filtered = context
+      .AccessibleNetworkUsers(scope)
+      .SelectMany(networkUser => networkUser.Invoices);
 
     if (fromDate is not null)
     {

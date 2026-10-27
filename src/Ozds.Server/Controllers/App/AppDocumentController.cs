@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Ozds.Business.Authorization;
+using Ozds.Business.Models.Enums;
 using Ozds.Business.Mutations;
 using Ozds.Business.Queries;
 
@@ -55,6 +57,7 @@ public class AppDocumentController(
 
   [HttpGet]
   [Route("network-user-invoice-preview/{networkUserId}/{year:int}/{month:int}")]
+  [AuthorizeRoles(RoleModel.OperatorRepresentative)]
   public async Task<IActionResult> NetworkUserInvoicePreview(
     string networkUserId,
     int year,

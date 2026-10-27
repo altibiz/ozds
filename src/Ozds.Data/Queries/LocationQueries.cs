@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
+using Ozds.Data.Access;
 using Ozds.Data.Context;
 using Ozds.Data.Entities;
-using Ozds.Data.Entities.Enums;
 using Ozds.Data.Entities.Joins;
 using Ozds.Data.Extensions;
 using Ozds.Data.Queries.Abstractions;
@@ -57,9 +57,8 @@ public class LocationQueries(IDbContextFactory<DataDbContext> factory)
     return items.ToPaginatedList(count);
   }
 
-  public async Task<LocationEntity?> ReadIndirectByRepresentativeIdAndId(
-    string representativeId,
-    RoleEntity role,
+  public async Task<LocationEntity?> ReadAccessibleById(
+    AccessScope scope,
     string locationId,
     CancellationToken cancellationToken,
     bool deleted = false
@@ -69,40 +68,9 @@ public class LocationQueries(IDbContextFactory<DataDbContext> factory)
       cancellationToken
     );
 
-    var filtered = role switch
-    {
-      RoleEntity.OperatorRepresentative => context.Locations,
-      RoleEntity.LocationRepresentative => context
-        .LocationRepresentatives.Where(
-          context.ForeignKeyEquals<LocationRepresentativeEntity>(
-            nameof(LocationRepresentativeEntity.Representative),
-            representativeId
-          )
-        )
-        .Include(x => x.Location)
-        .Select(x => x.Location)
-        .Concat(
-          context
-            .Representatives.Where(
-              context.PrimaryKeyEquals<RepresentativeEntity>(representativeId)
-            )
-            .Include(x => x.NetworkUsers)
-              .ThenInclude(x => x.Location)
-            .SelectMany(x => x.NetworkUsers.Select(x => x.Location))
-        ),
-      RoleEntity.NetworkUserRepresentative => context
-        .Representatives.Where(
-          context.PrimaryKeyEquals<RepresentativeEntity>(representativeId)
-        )
-        .Include(x => x.NetworkUsers)
-          .ThenInclude(x => x.Location)
-        .SelectMany(x => x.NetworkUsers.Select(x => x.Location)),
-      _ => throw new ArgumentOutOfRangeException(nameof(role)),
-    };
-
-    filtered = filtered.Where(
-      context.PrimaryKeyEquals<LocationEntity>(locationId)
-    );
+    var filtered = context
+      .AccessibleLocations(scope)
+      .Where(context.PrimaryKeyEquals<LocationEntity>(locationId));
 
     filtered = deleted
       ? filtered.Where(x => x.IsDeleted)
@@ -113,11 +81,8 @@ public class LocationQueries(IDbContextFactory<DataDbContext> factory)
     return item;
   }
 
-  public async Task<
-    PaginatedList<LocationEntity>
-  > ReadIndirectByRepresentativeId(
-    string representativeId,
-    RoleEntity role,
+  public async Task<PaginatedList<LocationEntity>> ReadAccessible(
+    AccessScope scope,
     int pageNumber,
     CancellationToken cancellationToken,
     int pageSize = QueryConstants.DefaultPageCount,
@@ -129,36 +94,7 @@ public class LocationQueries(IDbContextFactory<DataDbContext> factory)
       cancellationToken
     );
 
-    var filtered = role switch
-    {
-      RoleEntity.OperatorRepresentative => context.Locations,
-      RoleEntity.LocationRepresentative => context
-        .LocationRepresentatives.Where(
-          context.ForeignKeyEquals<LocationRepresentativeEntity>(
-            nameof(LocationRepresentativeEntity.Representative),
-            representativeId
-          )
-        )
-        .Include(x => x.Location)
-        .Select(x => x.Location)
-        .Concat(
-          context
-            .Representatives.Where(
-              context.PrimaryKeyEquals<RepresentativeEntity>(representativeId)
-            )
-            .Include(x => x.NetworkUsers)
-              .ThenInclude(x => x.Location)
-            .SelectMany(x => x.NetworkUsers.Select(x => x.Location))
-        ),
-      RoleEntity.NetworkUserRepresentative => context
-        .Representatives.Where(
-          context.PrimaryKeyEquals<RepresentativeEntity>(representativeId)
-        )
-        .Include(x => x.NetworkUsers)
-          .ThenInclude(x => x.Location)
-        .SelectMany(x => x.NetworkUsers.Select(x => x.Location)),
-      _ => throw new ArgumentOutOfRangeException(nameof(role)),
-    };
+    var filtered = context.AccessibleLocations(scope);
 
     filtered = deleted
       ? filtered.Where(x => x.IsDeleted)
@@ -184,9 +120,8 @@ public class LocationQueries(IDbContextFactory<DataDbContext> factory)
     return items.ToPaginatedList(count);
   }
 
-  public async Task<List<LocationEntity>> ReadAllIndirectByRepresentativeId(
-    string representativeId,
-    RoleEntity role,
+  public async Task<List<LocationEntity>> ReadAllAccessible(
+    AccessScope scope,
     CancellationToken cancellationToken
   )
   {
@@ -194,38 +129,9 @@ public class LocationQueries(IDbContextFactory<DataDbContext> factory)
       cancellationToken
     );
 
-    var filtered = role switch
-    {
-      RoleEntity.OperatorRepresentative => context.Locations,
-      RoleEntity.LocationRepresentative => context
-        .LocationRepresentatives.Where(
-          context.ForeignKeyEquals<LocationRepresentativeEntity>(
-            nameof(LocationRepresentativeEntity.Representative),
-            representativeId
-          )
-        )
-        .Include(x => x.Location)
-        .Select(x => x.Location)
-        .Concat(
-          context
-            .Representatives.Where(
-              context.PrimaryKeyEquals<RepresentativeEntity>(representativeId)
-            )
-            .Include(x => x.NetworkUsers)
-              .ThenInclude(x => x.Location)
-            .SelectMany(x => x.NetworkUsers.Select(x => x.Location))
-        ),
-      RoleEntity.NetworkUserRepresentative => context
-        .Representatives.Where(
-          context.PrimaryKeyEquals<RepresentativeEntity>(representativeId)
-        )
-        .Include(x => x.NetworkUsers)
-          .ThenInclude(x => x.Location)
-        .SelectMany(x => x.NetworkUsers.Select(x => x.Location)),
-      _ => throw new ArgumentOutOfRangeException(nameof(role)),
-    };
-
-    filtered = filtered.Where(x => x.DeletedOn == null);
+    var filtered = context
+      .AccessibleLocations(scope)
+      .Where(x => x.DeletedOn == null);
 
     var ordered = filtered
       .OrderByDescending(x => x.LastUpdatedOn)

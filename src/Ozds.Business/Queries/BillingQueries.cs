@@ -1,3 +1,5 @@
+using Ozds.Business.Authorization;
+using Ozds.Business.Authorization.Permissions;
 using Ozds.Business.Conversion;
 using Ozds.Business.Models;
 using Ozds.Business.Models.Base;
@@ -9,7 +11,8 @@ namespace Ozds.Business.Queries;
 
 public class BillingQueries(
   DataBillingQueries queries,
-  ModelEntityConverter modelEntityConverter
+  ModelEntityConverter modelEntityConverter,
+  AuthorizationGuard authorizationGuard
 ) : IQueries
 {
   public async Task<NetworkUserInvoiceBasisModel> ReadInvoiceBasisByNetworkUser(
@@ -19,6 +22,10 @@ public class BillingQueries(
     CancellationToken cancellationToken
   )
   {
+    await authorizationGuard.Demand(
+      OzdsPermissions.InvoicesIssue
+    );
+
     var entity = await queries.ReadInvoiceBasisByNetworkUser(
       networkUserId,
       fromDate,

@@ -4,7 +4,6 @@ using Ozds.Business.Models;
 using Ozds.Business.Mutations;
 using Ozds.Business.Queries;
 using Ozds.Client.Components.Models.Base;
-using Ozds.Client.State;
 
 namespace Ozds.Client.Pages;
 
@@ -25,9 +24,6 @@ public partial class NetworkUserPage
 
   [Parameter]
   public string? Id { get; set; }
-
-  [CascadingParameter]
-  private RepresentativeState RepresentativeState { get; set; } = default!;
 
   [Inject]
   private ClockQueries ClockQueries { get; set; } = default!;
@@ -53,12 +49,7 @@ public partial class NetworkUserPage
 
     var queries = ScopedServices.GetRequiredService<NetworkUserQueries>();
 
-    var networkUser = await queries.ReadIndirectByRepresentativeIdAndId(
-      RepresentativeState.Representative.Id,
-      RepresentativeState.Representative.Role,
-      Id,
-      CancellationToken
-    );
+    var networkUser = await queries.ReadAccessibleById(Id, CancellationToken);
 
     return networkUser;
   }

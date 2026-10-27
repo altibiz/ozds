@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Components;
 using Ozds.Business.Models;
 using Ozds.Business.Queries;
 using Ozds.Client.Components.Models.Base;
-using Ozds.Client.State;
 
 namespace Ozds.Client.Pages;
 
@@ -18,9 +17,6 @@ public partial class LocationPage
 
   [Parameter]
   public string? Id { get; set; }
-
-  [CascadingParameter]
-  private RepresentativeState RepresentativeState { get; set; } = default!;
 
   [Inject]
   private ClockQueries ClockQueries { get; set; } = default!;
@@ -44,12 +40,7 @@ public partial class LocationPage
 
     var queries = ScopedServices.GetRequiredService<LocationQueries>();
 
-    var location = await queries.ReadIndirectByRepresentativeIdAndId(
-      RepresentativeState.Representative.Id,
-      RepresentativeState.Representative.Role,
-      Id,
-      CancellationToken
-    );
+    var location = await queries.ReadAccessibleById(Id, CancellationToken);
 
     return location;
   }
