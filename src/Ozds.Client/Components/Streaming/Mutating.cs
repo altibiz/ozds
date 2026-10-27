@@ -177,9 +177,20 @@ public partial class MappedMutating<T, TMapped> : OzdsComponentBase
     }
     catch (Exception ex)
     {
-      var failureMessage = OnFailureMessage is null
-        ? Fragment.String($":\n{ex.Message}")
-        : OnFailureMessage(model, ActionModel.Create, ex);
+      RenderFragment failureMessage;
+
+      if (ex is UnauthorizedAccessException)
+      {
+        failureMessage = Fragment.String(
+          Translate("You are not authorized to perform this action.")
+        );
+      }
+      else
+      {
+        failureMessage = OnFailureMessage is null
+          ? Fragment.String($":\n{ex.Message}")
+          : OnFailureMessage(model, ActionModel.Create, ex);
+      }
 
       await DialogService.ShowAsync<MutatingResult>(
         Translate("Failure"),
@@ -276,9 +287,20 @@ public partial class MappedMutating<T, TMapped> : OzdsComponentBase
     }
     catch (Exception ex)
     {
-      var failureMessage = OnFailureMessage is null
-        ? Fragment.String($":\n{ex.Message}")
-        : OnFailureMessage(model, ActionModel.Update, ex);
+      RenderFragment failureMessage;
+
+      if (ex is UnauthorizedAccessException)
+      {
+        failureMessage = Fragment.String(
+          Translate("You are not authorized to perform this action.")
+        );
+      }
+      else
+      {
+        failureMessage = OnFailureMessage is null
+          ? Fragment.String($":\n{ex.Message}")
+          : OnFailureMessage(model, ActionModel.Update, ex);
+      }
 
       await DialogService.ShowAsync<MutatingResult>(
         Translate("Failure"),
@@ -380,9 +402,20 @@ public partial class MappedMutating<T, TMapped> : OzdsComponentBase
     }
     catch (Exception ex)
     {
-      var failureMessage = OnFailureMessage is null
-        ? Fragment.String($":\n{ex.Message}")
-        : OnFailureMessage(model, ActionModel.Delete, ex);
+      RenderFragment failureMessage;
+
+      if (ex is UnauthorizedAccessException)
+      {
+        failureMessage = Fragment.String(
+          Translate("You are not authorized to perform this action.")
+        );
+      }
+      else
+      {
+        failureMessage = OnFailureMessage is null
+          ? Fragment.String($":\n{ex.Message}")
+          : OnFailureMessage(model, ActionModel.Delete, ex);
+      }
 
       await DialogService.ShowAsync<MutatingResult>(
         Translate("Failure"),
@@ -479,9 +512,20 @@ public partial class MappedMutating<T, TMapped> : OzdsComponentBase
     }
     catch (Exception ex)
     {
-      var failureMessage = OnFailureMessage is null
-        ? Fragment.String($":\n{ex.Message}")
-        : OnFailureMessage(model, ActionModel.Restore, ex);
+      RenderFragment failureMessage;
+
+      if (ex is UnauthorizedAccessException)
+      {
+        failureMessage = Fragment.String(
+          Translate("You are not authorized to perform this action.")
+        );
+      }
+      else
+      {
+        failureMessage = OnFailureMessage is null
+          ? Fragment.String($":\n{ex.Message}")
+          : OnFailureMessage(model, ActionModel.Restore, ex);
+      }
 
       await DialogService.ShowAsync<MutatingResult>(
         Translate("Failure"),
@@ -578,9 +622,20 @@ public partial class MappedMutating<T, TMapped> : OzdsComponentBase
     }
     catch (Exception ex)
     {
-      var failureMessage = OnFailureMessage is null
-        ? Fragment.String($":\n{ex.Message}")
-        : OnFailureMessage(model, ActionModel.Forget, ex);
+      RenderFragment failureMessage;
+
+      if (ex is UnauthorizedAccessException)
+      {
+        failureMessage = Fragment.String(
+          Translate("You are not authorized to perform this action.")
+        );
+      }
+      else
+      {
+        failureMessage = OnFailureMessage is null
+          ? Fragment.String($":\n{ex.Message}")
+          : OnFailureMessage(model, ActionModel.Forget, ex);
+      }
 
       await DialogService.ShowAsync<MutatingResult>(
         Translate("Failure"),

@@ -34,6 +34,12 @@
         OZDS - @Translate("Loading") @(Translate(LoadingState.Type) + "...")
       </title>
     }
+    else if (LoadingState.Stage == LoadingStage.Unauthorized)
+    {
+      <title>
+        OZDS - @Translate("Unauthorized")
+      </title>
+    }
     else if (LoadingState.Stage == LoadingStage.Unfound)
     {
       <title>

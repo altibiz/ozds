@@ -150,11 +150,16 @@
   </Found>
 
   <Created Context="model">
-    @if (NotFoundOnCreate ||
-      RepresentativeState.Representative.Role
-      != RoleModel.OperatorRepresentative)
+    @if (NotFoundOnCreate)
     {
       <NotFound/>
+      return;
+    }
+
+    @if (RepresentativeState.Representative.Role
+      != RoleModel.OperatorRepresentative)
+    {
+      <NotAuthorized/>
       return;
     }
 

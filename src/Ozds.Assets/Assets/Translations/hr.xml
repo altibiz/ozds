@@ -23478,6 +23478,19 @@
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
       <Key>
+        Unauthorized
+      </Key>
+      <Metadata>
+        From file 'Ozds.Client/Components/Streaming/Heading.razor' line 40 column 10
+        From file 'Ozds.Client/Components/Streaming/NotAuthorized.razor' line 6 column 18
+        From file 'Ozds.Client/Components/Streaming/Title.razor' line 40 column 17
+      </Metadata>
+      <Value>
+        Neovlašteni pristup
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
         Unit
       </Key>
       <Metadata>
@@ -24678,7 +24691,7 @@
         You are not authorized to view this resource.
       </Key>
       <Metadata>
-        From file 'Ozds.Client/Components/Streaming/NotAuthorized.razor' line 6 column 4
+        From file 'Ozds.Client/Components/Streaming/NotAuthorized.razor' line 10 column 4
       </Metadata>
       <Value>
         Nemate ovlaštenje za pregled ovog resursa.

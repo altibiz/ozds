@@ -1,5 +1,6 @@
 @namespace Ozds.Client.Components.Layout
 @using MudBlazor
+@using Ozds.Client.Components.Streaming
 @using Ozds.Client.State
 @inherits Ozds.Client.Components.Base.OzdsLayoutComponentBase
 
@@ -47,7 +48,9 @@
 
 <main>
   <Main MaxWidth="@MaxWidth.Large">
-    @Body
+    <PageErrorBoundary @ref="pageErrorBoundary">
+      @Body
+    </PageErrorBoundary>
   </Main>
 </main>
 
@@ -57,10 +60,17 @@
 
 @code {
 
+  private PageErrorBoundary? pageErrorBoundary;
+
   [CascadingParameter]
   public LayoutState LayoutState { get; set; } = default!;
 
   [CascadingParameter]
   public ThemeState ThemeState { get; set; } = default!;
+
+  protected override void OnParametersSet()
+  {
+    pageErrorBoundary?.Recover();
+  }
 
 }
