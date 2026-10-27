@@ -11,7 +11,6 @@ public static class AccountConversionExtensions
     return new AccountModel
     {
       Id = account.Id,
-      UserName = account.UserName ?? string.Empty,
       Email = account.Email ?? string.Empty,
     };
   }
@@ -20,7 +19,7 @@ public static class AccountConversionExtensions
   {
     var account = new OzdsAccount
     {
-      UserName = model.UserName,
+      UserName = model.Email,
       Email = model.Email,
     };
 

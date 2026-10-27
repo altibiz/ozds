@@ -4,6 +4,8 @@ using Ozds.Business.Models;
 using Ozds.Business.Models.Composite;
 using Ozds.Business.Models.Enums;
 using Ozds.Business.Mutations.Abstractions;
+using Ozds.Business.Observers.Abstractions;
+using Ozds.Business.Observers.EventArgs;
 using Ozds.Business.Queries;
 using Ozds.Business.Validation;
 using Ozds.Data.Entities;
@@ -16,7 +18,8 @@ public class UserMutations(
   UserAccountMutations accountMutations,
   ModelValidator validator,
   ModelEntityConverter modelEntityConverter,
-  RepresentativeQueries representativeQueries
+  RepresentativeQueries representativeQueries,
+  IAccountPublisher accountPublisher
 ) : IMutations
 {
   public async Task<AccountResultModel> Create(
@@ -33,6 +36,8 @@ public class UserMutations(
       cancellationToken
     );
 
+    Publish(AccountEventKind.AccountCreated, user, result);
+
     return result.ToModel();
   }
 
@@ -44,6 +49,8 @@ public class UserMutations(
     var user = await ToEntity(model, cancellationToken);
 
     var result = await accountMutations.Update(user, cancellationToken);
+
+    Publish(AccountEventKind.AccountUpdated, user, result);
 
     return result.ToModel();
   }
@@ -57,7 +64,31 @@ public class UserMutations(
 
     var result = await accountMutations.Delete(user, cancellationToken);
 
+    Publish(AccountEventKind.AccountDeleted, user, result);
+
     return result.ToModel();
+  }
+
+  private void Publish(
+    AccountEventKind kind,
+    RepresentingUserEntity user,
+    AccountResultEntity result
+  )
+  {
+    if (!result.Succeeded)
+    {
+      return;
+    }
+
+    accountPublisher.Publish(
+      new AccountEventArgs
+      {
+        Kind = kind,
+        AccountId = result.Id ?? user.Account.Id,
+        Email = user.Account.Email,
+        ActorAccountId = user.Representative.AuditingRepresentativeId,
+      }
+    );
   }
 
   private async Task<RepresentingUserEntity> ToEntity(
@@ -86,6 +117,7 @@ public class UserMutations(
 
     var account = model.Account.ToEntity();
     account.Email = representativeModel.PhysicalPerson.Email;
+    account.UserName = account.Email;
 
     var representative = modelEntityConverter.ToEntity<RepresentativeEntity>(
       representativeModel

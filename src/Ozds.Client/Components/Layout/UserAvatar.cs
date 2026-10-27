@@ -16,7 +16,7 @@ public partial class UserAvatar : OzdsLayoutComponentBase
   }
 
   protected static string GenerateUserAvatarHashFromName(string name) {
-
+    return "Not implemented";
   }
 
   protected override Task OnInitializedAsync()

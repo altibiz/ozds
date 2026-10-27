@@ -21,7 +21,7 @@ public partial class UserDrawer : OzdsComponentBase
     get
     {
       return RepresentativeState?.Representative.PhysicalPerson.Name
-        ?? UserState?.Account.UserName
+        ?? UserState?.Account.Email
         ?? string.Empty;
     }
   }

@@ -1,5 +1,7 @@
 using Microsoft.Extensions.Options;
+using Microsoft.Identity.Client;
 using Ozds.Data.Entities;
+using Ozds.Users.Extensions;
 using Ozds.Users.Options;
 using DataTrackableQueries = Ozds.Data.Queries.TrackableQueries;
 using UserAccountMutations = Ozds.Users.Mutations.UserAccountMutations;
@@ -36,7 +38,9 @@ public class AccountSeedService(
       return;
     }
 
-    await using var scope = serviceProvider.CreateAsyncScope();
+    await using var scope = serviceProvider
+      .GetRequiredService<IServiceScopeFactory>()
+      .CreateSystemScope();
 
     var trackableQueries =
       scope.ServiceProvider.GetRequiredService<DataTrackableQueries>();
@@ -78,7 +82,7 @@ public class AccountSeedService(
         new OzdsAccount
         {
           Id = representativeId,
-          UserName = representativeId,
+          UserName = email,
           Email = email,
         },
         password,

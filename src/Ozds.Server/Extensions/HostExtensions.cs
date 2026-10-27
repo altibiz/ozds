@@ -1,7 +1,8 @@
 using Asp.Versioning;
-using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.OpenApi.Models;
 using Ozds.Server.Middleware;
+using Ozds.Server.RateLimiting;
 
 namespace Ozds.Server.Extensions;
 
@@ -23,7 +24,17 @@ public static class HostExtensions
     builder.Services.AddControllersWithViews();
     builder.Services.AddServerSideBlazor();
 
+    builder.Services.Configure<ForwardedHeadersOptions>(options =>
+    {
+      options.ForwardedHeaders =
+        ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+      options.ForwardLimit = 1;
+      options.KnownIPNetworks.Clear();
+      options.KnownProxies.Clear();
+    });
+
     builder.AddVersioning();
+    builder.AddRateLimiting();
     builder.AddOpenApi();
 
     return builder;
@@ -31,6 +42,8 @@ public static class HostExtensions
 
   public static WebApplication UseOzdsServer(this WebApplication app)
   {
+    app.UseForwardedHeaders();
+
     if (app.Environment.IsDevelopment())
     {
       app.UseDeveloperExceptionPage();
@@ -48,6 +61,7 @@ public static class HostExtensions
     app.MapStaticAssets();
     app.UseRouting();
 
+    app.UseRateLimiter();
     app.UseAuthentication();
     app.UseAuthorization();
 
@@ -58,6 +72,37 @@ public static class HostExtensions
     app.MapControllers();
 
     return app;
+  }
+
+  private static IHostApplicationBuilder AddRateLimiting(
+    this IHostApplicationBuilder builder
+  )
+  {
+    builder.Services.AddRateLimiter(options =>
+    {
+      options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+      options.AddPolicy<string, LoginRateLimiterPolicy>(
+        LoginRateLimiterPolicy.Name
+      );
+
+      options.AddPolicy<string, PasswordResetRequestRateLimiterPolicy>(
+        PasswordResetRequestRateLimiterPolicy.Name
+      );
+
+      options.AddPolicy<string, PasswordResetSubmitRateLimiterPolicy>(
+        PasswordResetSubmitRateLimiterPolicy.Name
+      );
+
+      options.OnRejected = (context, cancellationToken) =>
+      {
+        context.HttpContext.Response.Headers.RetryAfter = "60";
+
+        return ValueTask.CompletedTask;
+      };
+    });
+
+    return builder;
   }
 
   private static IHostApplicationBuilder AddVersioning(

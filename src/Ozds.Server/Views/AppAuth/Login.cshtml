@@ -391,16 +391,16 @@
         @Html.AntiForgeryToken()
 
         <div class="form-group">
-          <label for="username">Username</label>
+          <label for="email">Email</label>
           <input
-            type="text"
-            id="username"
-            name="username"
-            placeholder="Enter your username"
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email address"
             autocomplete="username"
             required
             autofocus/>
-          <div class="validation-error" id="username-error"></div>
+          <div class="validation-error" id="email-error"></div>
         </div>
 
         <div class="form-group">
@@ -496,17 +496,17 @@
     }
 
     document.getElementById('login-form').addEventListener('submit', function (e) {
-      var username = document.getElementById('username');
+      var email = document.getElementById('email');
       var password = document.getElementById('password');
-      var usernameError = document.getElementById('username-error');
+      var emailError = document.getElementById('email-error');
       var passwordError = document.getElementById('password-error');
       var valid = true;
 
-      usernameError.textContent = '';
+      emailError.textContent = '';
       passwordError.textContent = '';
 
-      if (!username.value.trim()) {
-        usernameError.textContent = 'Username is required';
+      if (!email.value.trim()) {
+        emailError.textContent = 'Email address is required';
         valid = false;
       }
 

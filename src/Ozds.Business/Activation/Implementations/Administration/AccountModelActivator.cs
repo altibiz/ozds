@@ -10,7 +10,6 @@ public class AccountModelActivator : ConcreteModelActivator<AccountModel>
     base.Initialize(model);
 
     model.Id = string.Empty;
-    model.UserName = string.Empty;
     model.Email = string.Empty;
   }
 }

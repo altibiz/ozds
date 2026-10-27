@@ -147,7 +147,7 @@ public partial class UserPage
     var representative = activator.Activate<RepresentativeModel>();
 
     representative.Id = account.Id;
-    representative.Title = account.UserName;
+    representative.Title = account.Email;
 
     return representative;
   }

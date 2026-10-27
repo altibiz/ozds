@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using MassTransit.Configuration;
 using Ozds.Business.Conversion;
 using Ozds.Business.Extensions.Conversions;
 using Ozds.Business.Models;
@@ -18,6 +19,17 @@ public class RepresentativeQueries(
   UserAccountQueries accountQueries
 ) : IQueries
 {
+
+  public async Task<bool> IsAccountCurrent(
+    ClaimsPrincipal claims,
+    CancellationToken cancellationToken
+  ) {
+    return await accountQueries.IsSecurityStampCurrent(
+      claims,
+      cancellationToken
+    );
+  }
+
   public AccountModel? ReadAccountByClaimsPrincipal(
     ClaimsPrincipal claimsPrincipal,
     CancellationToken cancellationToken
@@ -146,6 +158,10 @@ public class RepresentativeQueries(
   )
   {
     return await accountQueries.ReadAuthenticatedAccountId(cancellationToken);
+  }
+  public async Task<ClaimsPrincipal?> ReadAuthenticatedPrincipal()
+  {
+    return await accountQueries.ReadAuthenticatedPrincipal();
   }
 
   public async Task<string?> ReadAuthenticatedRepresentativeId(

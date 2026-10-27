@@ -44,7 +44,7 @@ public partial class UserToolbar : OzdsComponentBase
     get
     {
       return RepresentativeState?.Representative.PhysicalPerson.Name
-        ?? UserState.Account.UserName;
+        ?? UserState.Account.Email;
     }
   }
 

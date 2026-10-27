@@ -4,10 +4,8 @@
 @inherits Ozds.Client.Components.Models.Base.OzdsDetailsComponentBase<Ozds.Business.Models.Composite.MaybeRepresentingUserModel>
 
 <MudText Typo="Typo.h5">
-  @(Model.Representative?.PhysicalPerson.Name ?? Model.Account.UserName)
+  @(Model.Representative?.PhysicalPerson.Name ?? Model.Account.Email)
 </MudText>
-
-@Field(x => x.Account.UserName)
 
 @Field(x => x.Account.Email)
 

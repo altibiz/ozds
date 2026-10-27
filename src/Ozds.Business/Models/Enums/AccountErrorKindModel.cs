@@ -91,7 +91,7 @@ public static class AccountErrorKindModelExtensions
     {
       AccountErrorKindModel.UserNotFound => "Account not found.",
       AccountErrorKindModel.DuplicateUserName =>
-        "This username is already taken.",
+        "This email address is already taken.",
       AccountErrorKindModel.DuplicateAccountId =>
         "An account with this id already exists.",
       AccountErrorKindModel.DuplicateRepresentativeId =>
@@ -99,7 +99,7 @@ public static class AccountErrorKindModelExtensions
       AccountErrorKindModel.DuplicateEmail =>
         "This email address is already taken.",
       AccountErrorKindModel.InvalidUserName =>
-        "This username contains invalid characters.",
+        "This email address contains invalid characters.",
       AccountErrorKindModel.InvalidEmail => "This email address is not valid.",
       AccountErrorKindModel.IncorrectPassword =>
         "The current password is incorrect.",
@@ -133,8 +133,8 @@ public static class AccountErrorKindModelExtensions
       AccountErrorKindModel.DuplicateUserName
       or AccountErrorKindModel.DuplicateAccountId
       or AccountErrorKindModel.DuplicateRepresentativeId
-      or AccountErrorKindModel.InvalidUserName => nameof(AccountModel.UserName),
-      AccountErrorKindModel.DuplicateEmail
+      or AccountErrorKindModel.InvalidUserName
+      or AccountErrorKindModel.DuplicateEmail
       or AccountErrorKindModel.InvalidEmail => nameof(AccountModel.Email),
       AccountErrorKindModel.IncorrectPassword => nameof(
         PasswordModel.OldPassword

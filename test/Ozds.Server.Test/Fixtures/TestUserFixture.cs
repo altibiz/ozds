@@ -76,7 +76,7 @@ public class TestUserFixture(ServiceComposition composition)
     var account = new OzdsAccount
     {
       Id = testUser.Id,
-      UserName = testUser.Name,
+      UserName = testUser.Email,
       Email = testUser.Email,
     };
     var result = await userManager.CreateAsync(account, testUser.Password);
@@ -131,7 +131,6 @@ public class TestUserFixture(ServiceComposition composition)
     }
 
     account.Id = testUser.Id;
-    account.UserName = testUser.Name;
     account.Email = testUser.Email;
     return account;
   }

@@ -2,8 +2,10 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using Ozds.Data.Context;
 using Ozds.Data.Entities;
+using Ozds.Users.Authentication;
 using Ozds.Users.Extensions.Conversions;
 using Ozds.Users.Queries.Abstractions;
 
@@ -12,9 +14,32 @@ namespace Ozds.Users.Queries;
 public class UserAccountQueries(
   IServiceProvider serviceProvider,
   IDbContextFactory<DataDbContext> factory,
-  ILookupNormalizer normalizer
+  ILookupNormalizer normalizer,
+  UserManager<OzdsAccount> accounts,
+  IOptions<IdentityOptions> options
 ) : IQueries
 {
+
+  public async Task<bool> IsSecurityStampCurrent(
+    ClaimsPrincipal principal,
+    CancellationToken cancellationToken
+  )
+  {
+    if (await accounts.GetUserAsync(principal) is not { } account)
+    {
+      return false;
+    }
+
+    if (!accounts.SupportsUserSecurityStamp)
+    {
+      return true;
+    }
+
+    return principal.FindFirstValue(
+      options.Value.ClaimsIdentity.SecurityStampClaimType
+      ) == await accounts.GetSecurityStampAsync(account);
+  }
+
   public OzdsAccount? ReadAccountByClaimsPrincipal(
     ClaimsPrincipal principal,
     CancellationToken cancellationToken
@@ -90,30 +115,35 @@ public class UserAccountQueries(
     return await ReadAuthenticatedClaim(ClaimTypes.NameIdentifier);
   }
 
-  private async Task<string?> ReadAuthenticatedClaim(string claimType)
-  {
-    var httpContextAccessor =
-      serviceProvider.GetService<IHttpContextAccessor>();
-    var principal = httpContextAccessor?.HttpContext?.User;
+  public async Task<ClaimsPrincipal?> ReadAuthenticatedPrincipal() {
 
-    if (principal is null)
+    // Check for overriden principal service for system actions first
+    if (serviceProvider.GetService<PrincipalOverride>() is { } principalOverride
+      && await principalOverride.Read() is { } overridden)
     {
+      return overridden;
+    }
+
+    var authenticationStateProvider =
+      serviceProvider.GetService<AuthenticationStateProvider>();
+
+    if (authenticationStateProvider is not null) {
       try
       {
-        var authenticationStateProvider =
-          serviceProvider.GetService<AuthenticationStateProvider>();
-        if (authenticationStateProvider is not null)
-        {
-          var authenticationState =
-            await authenticationStateProvider.GetAuthenticationStateAsync();
-          principal = authenticationState.User;
-        }
+        var authenticationState =
+          await authenticationStateProvider.GetAuthenticationStateAsync();
+        return authenticationState.User;
       }
-      catch (Exception)
-      {
-        // NOTE: says not to do this outside component scope
+      catch (InvalidOperationException) {
+        // NOTE: omitted operational exception, falls back to HTTP context accessor anyways
       }
     }
+    return serviceProvider.GetService<IHttpContextAccessor>()?.HttpContext?.User;
+  }
+
+  private async Task<string?> ReadAuthenticatedClaim(string claimType)
+  {
+    var principal = await ReadAuthenticatedPrincipal();
 
     if (
       principal is not null

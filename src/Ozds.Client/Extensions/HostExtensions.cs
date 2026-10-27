@@ -1,6 +1,8 @@
 using Altibiz.DependencyInjection.Extensions;
 using Blazored.LocalStorage;
+using Microsoft.AspNetCore.Components.Authorization;
 using MudBlazor.Services;
+using Ozds.Client.Authentication;
 using Ozds.Client.Components.Models;
 using Ozds.Client.Components.Models.Abstractions;
 
@@ -54,6 +56,10 @@ public static class HostExtensions
       });
 
     builder.Services.AddCascadingAuthenticationState();
+    builder.Services
+      .AddScoped<
+        AuthenticationStateProvider,
+        OzdsRevalidatingAuthenticationStateProvider>();
 
     return builder;
   }

@@ -219,7 +219,7 @@ Core Identity tables in PostgreSQL (`AspNetUsers`)
 | Step | Action                                                                                                          |
 | ---- | --------------------------------------------------------------------------------------------------------------- |
 | 1    | Export all lldap users to JSON via LDAP search script                                                           |
-| 2    | Create `OzdsUser` for each entry: `Id` = LDAP `uid`, `UserName` = `uid`, `Email` = `mail`, `DisplayName` = `cn` |
+| 2    | Create `OzdsUser` for each entry: `Id` = LDAP `uid`, `UserName` = `mail`, `Email` = `mail`, `DisplayName` = `cn` |
 | 3    | Set temporary passwords and flag for mandatory reset on first login                                             |
 | 4    | Verify all `RepresentativeEntity.Id` values resolve to migrated `OzdsUser.Id`                                   |
 

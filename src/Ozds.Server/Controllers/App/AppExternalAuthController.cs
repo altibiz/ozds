@@ -6,6 +6,8 @@ using Microsoft.AspNetCore.WebUtilities;
 using Ozds.Business.Models;
 using Ozds.Business.Models.Enums;
 using Ozds.Business.Mutations;
+using Ozds.Business.Observers.Abstractions;
+using Ozds.Business.Observers.EventArgs;
 using Ozds.Data.Entities;
 
 namespace Ozds.Server.Controllers.App;
@@ -14,7 +16,8 @@ namespace Ozds.Server.Controllers.App;
 public class AppExternalAuthController(
   SignInManager<OzdsAccount> signInManager, // TODO: we should create Business manager since it collapses a lot of logic and lowers coupling
   UserManager<OzdsAccount> userManager,
-  ExternalLoginMutations externalLoginMutations
+  ExternalLoginMutations externalLoginMutations,
+  IAccountPublisher accountPublisher
 ) : Controller
 {
   [HttpPost]
@@ -99,6 +102,12 @@ public class AppExternalAuthController(
       await signInManager.RefreshSignInAsync(account);
     }
 
+    Publish(
+      AccountEventKind.ExternalLoginLinked,
+      accountId,
+      info.LoginProvider
+    );
+
     return Back(
       returnUrl,
       status: $"{info.ProviderDisplayName ?? info.LoginProvider} linked."
@@ -142,6 +151,8 @@ public class AppExternalAuthController(
     {
       await signInManager.RefreshSignInAsync(account);
     }
+
+    Publish(AccountEventKind.ExternalLoginUnlinked, accountId, provider);
 
     return Back(returnUrl, status: $"{provider} unlinked.");
   }
@@ -204,18 +215,54 @@ public class AppExternalAuthController(
 
     if (result.Succeeded)
     {
+      var account = await userManager.FindByLoginAsync(
+        info.LoginProvider,
+        info.ProviderKey
+      );
+
+      Publish(
+        AccountEventKind.ExternalSignInSucceeded,
+        account?.Id,
+        info.LoginProvider
+      );
+
       return LocalRedirect(returnUrl);
     }
 
     await HttpContext.SignOutAsync(IdentityConstants.ExternalScheme);
+
+    Publish(
+      result.IsLockedOut
+        ? AccountEventKind.SignInLockedOut
+        : AccountEventKind.ExternalSignInFailed,
+      null,
+      info.LoginProvider
+    );
 
     return RedirectToLogin(
       returnUrl,
       result.IsLockedOut
         ? "Account locked out. Please try again later."
         : $"That {info.ProviderDisplayName ?? info.LoginProvider} account is "
-          + "not linked to an OZDS account. Sign in with your username and "
-          + "password, then link it from your account page."
+          + "not linked to an OZDS account. Sign in with your email address "
+          + "and password, then link it from your account page."
+    );
+  }
+
+  private void Publish(
+    AccountEventKind kind,
+    string? accountId,
+    string? provider
+  )
+  {
+    accountPublisher.Publish(
+      new AccountEventArgs
+      {
+        Kind = kind,
+        AccountId = accountId,
+        Provider = provider,
+        RemoteIpAddress = HttpContext.Connection.RemoteIpAddress?.ToString(),
+      }
     );
   }
 

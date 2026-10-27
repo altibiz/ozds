@@ -113,13 +113,15 @@ public class UserAccountMutations(IServiceScopeFactory scopeFactory)
 
     try
     {
-      var exists = await context
-        .Representatives.Where(
+      var existing = await context
+        .Representatives.AsNoTracking()
+        .Where(
           context.PrimaryKeyEquals<RepresentativeEntity>(user.Representative.Id)
         )
-        .AnyAsync(cancellationToken);
+        .Select(representative => new { representative.Role })
+        .FirstOrDefaultAsync(cancellationToken);
 
-      if (exists)
+      if (existing is not null)
       {
         context.Update(user.Representative);
       }
@@ -130,13 +132,21 @@ public class UserAccountMutations(IServiceScopeFactory scopeFactory)
 
       await context.SaveChangesAsync(cancellationToken);
 
-      account.Email = user.Account.Email;
-
-      if (account.UserName != user.Account.UserName)
+      if (account.Email != user.Account.Email)
       {
+        var remailed = await accounts.SetEmailAsync(
+          account,
+          user.Account.Email
+        );
+
+        if (!remailed.Succeeded)
+        {
+          return remailed.ToAccountResultEntity(account.Id);
+        }
+
         var renamed = await accounts.SetUserNameAsync(
           account,
-          user.Account.UserName
+          user.Account.Email
         );
 
         if (!renamed.Succeeded)
@@ -150,6 +160,16 @@ public class UserAccountMutations(IServiceScopeFactory scopeFactory)
       if (!result.Succeeded)
       {
         return result.ToAccountResultEntity(account.Id);
+      }
+
+      if (existing is { } previous && previous.Role != user.Representative.Role)
+      {
+        var stamped = await accounts.UpdateSecurityStampAsync(account);
+
+        if (!stamped.Succeeded)
+        {
+          return stamped.ToAccountResultEntity(account.Id);
+        }
       }
 
       await unitOfWork.Commit(cancellationToken);

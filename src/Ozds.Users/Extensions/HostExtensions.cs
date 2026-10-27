@@ -2,6 +2,7 @@ using Altibiz.DependencyInjection.Extensions;
 using Microsoft.AspNetCore.Identity;
 using Ozds.Data.Context;
 using Ozds.Data.Entities;
+using Ozds.Users.Authentication;
 using Ozds.Users.Mutations.Abstractions;
 using Ozds.Users.Options;
 using Ozds.Users.Queries.Abstractions;
@@ -98,7 +99,15 @@ public static class HostExtensions
       })
       .AddEntityFrameworkStores<DataDbContext>()
       .AddSignInManager()
-      .AddDefaultTokenProviders();
+      .AddDefaultTokenProviders()
+      .AddClaimsPrincipalFactory<OzdsClaimsPrincipalFactory>();
+
+    builder.Services.Configure<SecurityStampValidatorOptions>(options =>
+      options.ValidationInterval = TimeSpan.FromMinutes(5)
+    );
+
+    // NOTE: system principal for background tasks and jobs (reactors...)
+    builder.Services.AddScoped<PrincipalOverride>();
 
     return builder;
   }
@@ -112,8 +121,11 @@ public static class HostExtensions
       options.Cookie.Name = ".Ozds.Auth";
       options.Cookie.HttpOnly = true;
       options.Cookie.SameSite = SameSiteMode.Lax;
+      options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
+        ? CookieSecurePolicy.SameAsRequest
+        : CookieSecurePolicy.Always;
 
-      options.ExpireTimeSpan = TimeSpan.FromDays(30);
+      options.ExpireTimeSpan = TimeSpan.FromDays(7);
       options.SlidingExpiration = true;
 
       options.LoginPath = "/app/auth/login";
@@ -137,17 +149,22 @@ public static class HostExtensions
 
     var configuration = builder.Configuration;
 
-    if (ConfigureOzdsUsersOptions.Microsoft(configuration) is { } microsoftOAuthConfig)
+    if (
+      ConfigureOzdsUsersOptions.Microsoft(configuration) is
+      { } microsoftOAuthConfig
+    )
     {
-      builder.Services
-        .AddAuthentication()
+      builder
+        .Services.AddAuthentication()
         .AddMicrosoftAccount(options =>
         {
           options.ClientId = microsoftOAuthConfig.ClientId;
           options.ClientSecret = microsoftOAuthConfig.ClientSecret;
 
-          if (builder.Environment.IsDevelopment()) {
-            options.CorrelationCookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+          if (builder.Environment.IsDevelopment())
+          {
+            options.CorrelationCookie.SecurePolicy =
+              CookieSecurePolicy.SameAsRequest;
             options.CorrelationCookie.SameSite = SameSiteMode.Lax;
           }
         });
@@ -155,7 +172,8 @@ public static class HostExtensions
 
     if (builder.Environment.IsDevelopment())
     {
-      builder.Services.AddAuthentication()
+      builder
+        .Services.AddAuthentication()
         .AddScheme<StubExternalOptions, StubExternalHandler>(
           StubExternalHandler.SchemeName,
           displayName: "Stub provider",
