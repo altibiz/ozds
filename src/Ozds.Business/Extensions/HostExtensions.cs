@@ -1,10 +1,13 @@
 using Altibiz.DependencyInjection.Extensions;
+using Microsoft.AspNetCore.Authorization;
 using Ozds.Business.Activation;
 using Ozds.Business.Activation.Abstractions;
 using Ozds.Business.Aggregation;
 using Ozds.Business.Aggregation.Abstractions;
 using Ozds.Business.Analysis;
 using Ozds.Business.Authorization;
+using Ozds.Business.Authorization.Permissions;
+using Ozds.Business.Authorization.Policies.Handlers;
 using Ozds.Business.Buffers.Abstractions;
 using Ozds.Business.Conversion;
 using Ozds.Business.Conversion.Abstractions;
@@ -190,7 +193,7 @@ public static class HostExtensions
   )
   {
     builder.Services.AddTransientAssignableTo(typeof(IValidator));
-    builder.Services.AddSingleton(typeof(ModelValidator));
+    builder.Services.AddScoped(typeof(ModelValidator));
     builder.Services.AddSingleton(typeof(HtmlSanitizer));
     return builder;
   }
@@ -225,6 +228,23 @@ public static class HostExtensions
   )
   {
     builder.Services.AddSingleton(typeof(ApiKeyManager));
+    builder.Services.AddScoped(typeof(AuthorizationGuard));
+    builder.Services.AddScoped(typeof(AccessScopeProvider));
+    builder.Services.AddScoped(typeof(ResourceAccess));
+
+    builder.Services.AddSingleton<
+      IAuthorizationHandler,
+      SystemAuthorizationHandler
+    >();
+
+    builder.Services.AddAuthorizationCore(options =>
+    {
+      foreach (var (permission, roles) in OzdsPermissionRoles.Map)
+      {
+        options.AddPolicy(permission, policy => policy.RequireRoles(roles));
+      }
+    });
+
     return builder;
   }
 }

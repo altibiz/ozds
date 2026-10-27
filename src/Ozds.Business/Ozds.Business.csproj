@@ -23,4 +23,8 @@
     <PackageReference Include="HtmlSanitizer" />
     <PackageReference Include="System.Linq.Async" />
   </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Authorization\Policies\Requirements\" />
+  </ItemGroup>
 </Project>

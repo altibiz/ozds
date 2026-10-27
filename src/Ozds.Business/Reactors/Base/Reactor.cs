@@ -2,6 +2,7 @@ using System.Threading.Channels;
 using Ozds.Business.Extensions;
 using Ozds.Business.Observers.Abstractions;
 using Ozds.Business.Reactors.Abstractions;
+using Ozds.Users.Extensions;
 
 namespace Ozds.Business.Reactors.Base;
 
@@ -61,7 +62,7 @@ public abstract class Reactor<TEventArgs, TSubscriber, THandler>(
     }
 
     {
-      await using var scope = factory.CreateAsyncScope();
+      await using var scope = factory.CreateSystemScope();
       var logger = scope.ServiceProvider.GetRequiredService<
         ILogger<Reactor<TEventArgs, TSubscriber, THandler>>
       >();
@@ -92,7 +93,7 @@ public abstract class Reactor<TEventArgs, TSubscriber, THandler>(
         var eventArgs in channel.Reader.ReadAllAsync(stoppingToken)
       )
       {
-        await using var scope = factory.CreateAsyncScope();
+        await using var scope = factory.CreateSystemScope();
         var logger = scope.ServiceProvider.GetRequiredService<
           ILogger<Reactor<TEventArgs, TSubscriber, THandler>>
         >();
@@ -125,7 +126,7 @@ public abstract class Reactor<TEventArgs, TSubscriber, THandler>(
     }
 
     {
-      await using var scope = factory.CreateAsyncScope();
+      await using var scope = factory.CreateSystemScope();
       var handler = scope.ServiceProvider.GetRequiredService<THandler>();
       var logger = scope.ServiceProvider.GetRequiredService<
         ILogger<Reactor<TEventArgs, TSubscriber, THandler>>

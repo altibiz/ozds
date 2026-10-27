@@ -4,6 +4,7 @@ using Ozds.Fake.Client;
 using Ozds.Fake.Identification;
 using Ozds.Fake.Services.Base;
 using Ozds.Fake.Workers;
+using Ozds.Users.Extensions;
 
 namespace Ozds.Fake.Services;
 
@@ -20,7 +21,9 @@ public class InsertService(
   public override async Task StartAsync(CancellationToken cancellationToken)
   {
     {
-      await using var scope = services.CreateAsyncScope();
+      await using var scope = services
+        .GetRequiredService<IServiceScopeFactory>()
+        .CreateSystemScope();
 
       var client = scope.ServiceProvider.GetRequiredService<InsertClient>();
 
