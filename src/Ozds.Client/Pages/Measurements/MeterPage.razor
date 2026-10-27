@@ -1,6 +1,7 @@
 @namespace Ozds.Client.Pages
 
 @page "/measurements/meter/{id?}"
+@attribute [AuthorizeRoles(RoleModel.OperatorRepresentative)]
 @using MudBlazor
 @using Ozds.Business.Models.Abstractions
 @using Ozds.Business.Models.Enums
@@ -8,12 +9,6 @@
 @using Ozds.Client.Components.Fields
 @using Ozds.Client.Components.Streaming
 @inherits Ozds.Client.Components.Models.Base.OzdsIdentifiableModelPageComponentBase<Ozds.Business.Models.Abstractions.IMeter>
-
-@if (RepresentativeState.Representative.Role is not RoleModel.OperatorRepresentative)
-{
-  <NotFound/>
-  return;
-}
 
 @{
   var analysis = Analyzer

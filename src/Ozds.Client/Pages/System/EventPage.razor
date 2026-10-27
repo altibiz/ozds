@@ -1,17 +1,10 @@
 @namespace Ozds.Client.Pages
 
 @page "/system/event/{id}"
+@attribute [AuthorizeRoles(RoleModel.OperatorRepresentative)]
 @using Ozds.Business.Models.Abstractions
 @using Ozds.Client.Components.Streaming
-@using Ozds.Client.State
 @inherits Ozds.Client.Components.Models.Base.OzdsIdentifiableModelPageComponentBase<Ozds.Business.Models.Abstractions.IEvent>
-
-@if (RepresentativeState.Representative.Role
-  is not RoleModel.OperatorRepresentative)
-{
-  <NotFound/>
-  return;
-}
 
 <Mutating T="IEvent" Id="@Id" WithHeading WithTitle/>
 
@@ -19,8 +12,5 @@
 
   [Parameter]
   public required string Id { get; set; }
-
-  [CascadingParameter]
-  private RepresentativeState RepresentativeState { get; set; } = default!;
 
 }

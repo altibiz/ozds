@@ -1,17 +1,10 @@
 @namespace Ozds.Client.Pages
 
 @page "/measurements/measurement-validator/{id?}"
+@attribute [AuthorizeRoles(RoleModel.OperatorRepresentative)]
 @using Ozds.Business.Models.Abstractions
 @using Ozds.Client.Components.Streaming
-@using Ozds.Client.State
 @inherits Ozds.Client.Components.Models.Base.OzdsIdentifiableModelPageComponentBase<Ozds.Business.Models.Abstractions.IMeasurementValidator>
-
-@if (RepresentativeState.Representative.Role
-  is not RoleModel.OperatorRepresentative)
-{
-  <NotFound/>
-  return;
-}
 
 <Mutating
   T="IMeasurementValidator"
@@ -24,8 +17,5 @@
 
   [Parameter]
   public string? Id { get; set; }
-
-  [CascadingParameter]
-  private RepresentativeState RepresentativeState { get; set; } = default!;
 
 }

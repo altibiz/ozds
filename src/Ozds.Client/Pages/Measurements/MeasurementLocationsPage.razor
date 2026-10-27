@@ -6,12 +6,12 @@
 Order = 0,
 Title = "Measurement locations",
 Icon = Icons.Material.Filled.ElectricMeter,
-Parent = typeof(MeasurementsPage),
-Allows = [
+Parent = typeof(MeasurementsPage))]
+@attribute [AuthorizeRoles(
 RoleModel.OperatorRepresentative,
 RoleModel.LocationRepresentative,
 RoleModel.NetworkUserRepresentative
-])]
+)]
 @using Ozds.Business.Analysis
 @using Ozds.Business.Models.Abstractions
 @using Ozds.Client.Attributes

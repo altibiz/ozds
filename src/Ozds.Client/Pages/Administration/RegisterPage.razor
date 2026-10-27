@@ -1,6 +1,7 @@
 @namespace Ozds.Client.Pages
 
 @page "/administration/register/{id?}"
+@attribute [AuthorizeRoles(RoleModel.OperatorRepresentative)]
 @using Ozds.Business.Models
 @using Ozds.Client.Components.Streaming
 @inherits Ozds.Client.Components.Models.Base.OzdsIdentifiableModelPageComponentBase<Ozds.Business.Models.RegisterModel>

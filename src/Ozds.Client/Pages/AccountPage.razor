@@ -11,12 +11,12 @@
 @attribute [Navigation(
 Order = 1,
 Title = "Account",
-Icon = Icons.Material.Filled.Person,
-Allows = [
+Icon = Icons.Material.Filled.Person)]
+@attribute [AuthorizeRoles(
 RoleModel.OperatorRepresentative,
 RoleModel.LocationRepresentative,
 RoleModel.NetworkUserRepresentative
-])]
+)]
 
 <HeadContent>
   <title>OZDS - @Translate("Account")</title>

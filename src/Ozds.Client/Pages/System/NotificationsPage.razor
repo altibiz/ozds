@@ -6,12 +6,12 @@
 Order = -1000,
 Title = "Notifications",
 Icon = Icons.Material.Filled.NotificationImportant,
-Parent = typeof(SystemPage),
-Allows = [
+Parent = typeof(SystemPage))]
+@attribute [AuthorizeRoles(
 RoleModel.OperatorRepresentative,
 RoleModel.LocationRepresentative,
 RoleModel.NetworkUserRepresentative
-])]
+)]
 @using MudBlazor
 @using Ozds.Client.Attributes
 @using Ozds.Client.Components.Streaming

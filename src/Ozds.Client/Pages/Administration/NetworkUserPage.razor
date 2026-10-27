@@ -1,7 +1,9 @@
 @namespace Ozds.Client.Pages
 
 @page "/administration/network-user/{id?}"
+@using Microsoft.AspNetCore.Components.Authorization
 @using MudBlazor
+@using Ozds.Business.Authorization.Permissions
 @using Ozds.Business.Models
 @using Ozds.Client.Components.Fields
 @using Ozds.Client.Components.Models
@@ -17,61 +19,65 @@
   <Details>
     <Details Model="@context.Model"/>
 
-    <div class="mt-8">
-      <MudText Typo="Typo.h5">
-        @Translate("Invoice")
-      </MudText>
+    <AuthorizeView
+      Policy="@OzdsPermissions.InvoicesIssue"
+      Context="authenticationState">
+      <div class="mt-8">
+        <MudText Typo="Typo.h5">
+          @Translate("Invoice")
+        </MudText>
 
-      <div style="width: 170px;">
-        <MonthPickerField
-          @bind-Value="@invoiceSelectedMonth"
-          Label="@Translate("Pick month")"/>
-      </div>
+        <div style="width: 170px;">
+          <MonthPickerField
+            @bind-Value="@invoiceSelectedMonth"
+            Label="@Translate("Pick month")"/>
+        </div>
 
-      <MudHidden Breakpoint="Breakpoint.SmAndDown">
+        <MudHidden Breakpoint="Breakpoint.SmAndDown">
+          @{
+            var invoicePreviewHref =
+              PageHref<NetworkUserInvoicePreviewDocumentPage>(
+                new
+                {
+                  NetworkUserId = context.Model.Id,
+                  invoiceSelectedMonth.Year,
+                  invoiceSelectedMonth.Month
+                });
+          }
+          <MudButton
+            Class="mt-4"
+            Variant="Variant.Outlined"
+            Color="Color.Primary"
+            Href="@invoicePreviewHref">
+            @Translate("Preview invoice")
+          </MudButton>
+        </MudHidden>
+
         @{
-          var invoicePreviewHref =
-            PageHref<NetworkUserInvoicePreviewDocumentPage>(
-              new
-              {
-                NetworkUserId = context.Model.Id,
-                invoiceSelectedMonth.Year,
-                invoiceSelectedMonth.Month
-              });
+          var invoicePreviewPdfHref =
+            "/app/document/network-user-invoice-preview"
+            + "/" + context.Model.Id
+            + "/" + invoiceSelectedMonth.Year
+            + "/" + invoiceSelectedMonth.Month;
         }
         <MudButton
-          Class="mt-4"
+          Class="ml-4 mt-4"
           Variant="Variant.Outlined"
           Color="Color.Primary"
-          Href="@invoicePreviewHref">
-          @Translate("Preview invoice")
+          Href="@invoicePreviewPdfHref">
+          @Translate("Preview invoice (PDF)")
         </MudButton>
-      </MudHidden>
 
-      @{
-        var invoicePreviewPdfHref =
-          "/app/document/network-user-invoice-preview"
-          + "/" + context.Model.Id
-          + "/" + invoiceSelectedMonth.Year
-          + "/" + invoiceSelectedMonth.Month;
-      }
-      <MudButton
-        Class="ml-4 mt-4"
-        Variant="Variant.Outlined"
-        Color="Color.Primary"
-        Href="@invoicePreviewPdfHref">
-        @Translate("Preview invoice (PDF)")
-      </MudButton>
-
-      <br/>
-      <MudButton
-        Class="mt-4"
-        Variant="Variant.Filled"
-        Color="Color.Primary"
-        OnClick="OnCreateInvoiceAsync">
-        @Translate("Create invoice")
-      </MudButton>
-    </div>
+        <br/>
+        <MudButton
+          Class="mt-4"
+          Variant="Variant.Filled"
+          Color="Color.Primary"
+          OnClick="OnCreateInvoiceAsync">
+          @Translate("Create invoice")
+        </MudButton>
+      </div>
+    </AuthorizeView>
 
     <div class="mt-8">
       <MudText Typo="Typo.h5">

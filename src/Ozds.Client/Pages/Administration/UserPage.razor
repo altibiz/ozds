@@ -1,6 +1,7 @@
 @namespace Ozds.Client.Pages
 
 @page "/administration/user/{id?}"
+@attribute [AuthorizeRoles(RoleModel.OperatorRepresentative)]
 @using Microsoft.AspNetCore.Components.Forms
 @using MudBlazor
 @using Ozds.Business.Models

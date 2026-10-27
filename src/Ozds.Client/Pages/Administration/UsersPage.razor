@@ -6,21 +6,14 @@
 Order = -1000,
 Title = "Users",
 Icon = Icons.Material.Filled.People,
-Parent = typeof(AdministrationPage),
-Allows = [RoleModel.OperatorRepresentative])]
+Parent = typeof(AdministrationPage))]
+@attribute [AuthorizeRoles(RoleModel.OperatorRepresentative)]
 @using MudBlazor
 @using Ozds.Business.Models
 @using Ozds.Client.Attributes
 @using Ozds.Client.Components.Models
 @using Ozds.Client.Components.Streaming
 @inherits Ozds.Client.Components.Base.OzdsComponentBase
-
-@if (RepresentativeState.Representative.Role
-  is not RoleModel.OperatorRepresentative)
-{
-  <NotFound/>
-  return;
-}
 
 @if (RepresentativeState.Representative.Role
   == RoleModel.OperatorRepresentative)

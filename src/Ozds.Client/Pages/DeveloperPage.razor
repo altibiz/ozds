@@ -6,12 +6,8 @@
 Order = 1000,
 Title = "Developer",
 Icon = Icons.Material.Filled.BugReport,
-Developer = true,
-Allows = [
-RoleModel.OperatorRepresentative,
-RoleModel.NetworkUserRepresentative,
-RoleModel.LocationRepresentative,
-])]
+Developer = true)]
+@attribute [AuthorizeRoles(RoleModel.OperatorRepresentative)]
 @using MudBlazor
 @using Ozds.Client.Attributes
 @using Ozds.Client.Components.Streaming

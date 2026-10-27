@@ -1,6 +1,7 @@
 @namespace Ozds.Client.Pages
 
 @page "/administration/api-key/{id?}"
+@attribute [AuthorizeRoles(RoleModel.OperatorRepresentative)]
 @using MudBlazor
 @using Ozds.Business.Authorization
 @using Ozds.Business.Models

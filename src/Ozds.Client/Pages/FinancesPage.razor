@@ -5,12 +5,12 @@
 @attribute [Navigation(
 Order = 10,
 Title = "Finances",
-Icon = Icons.Material.Filled.AccountBalance,
-Allows = [
+Icon = Icons.Material.Filled.AccountBalance)]
+@attribute [AuthorizeRoles(
 RoleModel.OperatorRepresentative,
 RoleModel.LocationRepresentative,
 RoleModel.NetworkUserRepresentative
-])]
+)]
 @using Ozds.Business.Models.Abstractions
 @using Ozds.Client.Attributes
 @using Ozds.Client.Components.Streaming

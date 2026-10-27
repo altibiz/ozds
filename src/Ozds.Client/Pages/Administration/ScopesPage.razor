@@ -6,10 +6,8 @@
 Order = 4,
 Title = "Scopes",
 Icon = Icons.Material.Filled.Lock,
-Parent = typeof(AdministrationPage),
-Allows = [
-RoleModel.OperatorRepresentative
-])]
+Parent = typeof(AdministrationPage))]
+@attribute [AuthorizeRoles(RoleModel.OperatorRepresentative)]
 @using Ozds.Business.Models.Abstractions
 @using Ozds.Client.Attributes
 @using Ozds.Client.Components.Streaming

@@ -1,6 +1,7 @@
 @namespace Ozds.Client.Pages
 
 @page "/measurements/messenger/{id?}"
+@attribute [AuthorizeRoles(RoleModel.OperatorRepresentative)]
 @using MudBlazor
 @using Ozds.Business.Models
 @using Ozds.Business.Models.Abstractions
@@ -9,13 +10,6 @@
 @inherits Ozds.Client.Components.Models.Base.OzdsIdentifiableModelPageComponentBase<Ozds.Business.Models.Abstractions.IMessenger>
 
 @inject ModelReflector ModelReflector
-
-@if (RepresentativeState.Representative.Role
-  is not RoleModel.OperatorRepresentative)
-{
-  <NotFound/>
-  return;
-}
 
 <Mutating T="IMessenger" Id="@Id" WithTitle WithHeading WithPreview/>
 

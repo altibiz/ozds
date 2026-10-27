@@ -6,12 +6,12 @@
 Order = 1,
 Title = "Calculations",
 Icon = Icons.Material.Filled.Calculate,
-Parent = typeof(FinancesPage),
-Allows = [
+Parent = typeof(FinancesPage))]
+@attribute [AuthorizeRoles(
 RoleModel.OperatorRepresentative,
 RoleModel.LocationRepresentative,
 RoleModel.NetworkUserRepresentative
-])]
+)]
 @using Ozds.Business.Models.Abstractions
 @using Ozds.Client.Attributes
 @using Ozds.Client.Components.Streaming

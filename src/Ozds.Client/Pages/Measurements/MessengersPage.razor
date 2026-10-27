@@ -6,26 +6,11 @@
 Order = 10,
 Title = "Messengers",
 Icon = Icons.Material.Filled.Router,
-Parent = typeof(MeasurementsPage),
-Allows = [RoleModel.OperatorRepresentative])]
+Parent = typeof(MeasurementsPage))]
+@attribute [AuthorizeRoles(RoleModel.OperatorRepresentative)]
 @using Ozds.Business.Models.Abstractions
 @using Ozds.Client.Attributes
 @using Ozds.Client.Components.Streaming
-@using Ozds.Client.State
 @inherits Ozds.Client.Components.Base.OzdsComponentBase
 
-@if (RepresentativeState.Representative.Role
-  is not RoleModel.OperatorRepresentative)
-{
-  <NotFound/>
-  return;
-}
-
 <Table T="IMessenger" WithTitle WithHeading WithDeleted WithCreate/>
-
-@code {
-
-  [CascadingParameter]
-  private RepresentativeState RepresentativeState { get; set; } = default!;
-
-}

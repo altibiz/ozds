@@ -5,12 +5,12 @@
 @attribute [Navigation(
 Order = 13,
 Title = "Administration",
-Icon = Icons.Material.Filled.VerifiedUser,
-Allows = [
+Icon = Icons.Material.Filled.VerifiedUser)]
+@attribute [AuthorizeRoles(
 RoleModel.OperatorRepresentative,
 RoleModel.LocationRepresentative,
 RoleModel.NetworkUserRepresentative
-])]
+)]
 @using Ozds.Client.Attributes
 @using Ozds.Client.Components.Models
 @using Ozds.Client.Components.Streaming

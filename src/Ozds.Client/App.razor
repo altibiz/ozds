@@ -1,4 +1,5 @@
 @namespace Ozds.Client
+@using Microsoft.AspNetCore.Components.Authorization
 @using Microsoft.AspNetCore.Components.Routing
 @using Ozds.Client.Components.Layout
 @using Ozds.Client.Components.Providers
@@ -12,66 +13,77 @@
   <ScopeStateProvider>
     <TimeStateProvider>
       <CultureStateProvider CultureId="@CultureId">
-        <UserStateProvider LogoutToken="@LogoutToken">
-          <RepresentativeStateProvider>
-            <Found>
-              <Router AppAssembly="@typeof(App).Assembly">
-                <Found Context="routeData">
-                  <LayoutStateProvider>
-                    <ThemeStateProvider>
-                      <LocationStateProvider>
-                        <NotificationsStateProvider>
-                          <AnalysisStateProvider>
-                            <RouteView
-                              RouteData="@routeData"
-                              DefaultLayout="@typeof(Layout)"/>
-                          </AnalysisStateProvider>
-                        </NotificationsStateProvider>
-                      </LocationStateProvider>
-                    </ThemeStateProvider>
-                  </LayoutStateProvider>
+        <AuthorizeView Context="authenticationState">
+          <Authorized>
+            <UserStateProvider LogoutToken="@LogoutToken">
+              <RepresentativeStateProvider>
+                <Found>
+                  <Router AppAssembly="@typeof(App).Assembly">
+                    <Found Context="routeData">
+                      <LayoutStateProvider>
+                        <ThemeStateProvider>
+                          <LocationStateProvider>
+                            <NotificationsStateProvider>
+                              <AnalysisStateProvider>
+                                <AuthorizeRouteView
+                                  RouteData="@routeData"
+                                  DefaultLayout="@typeof(Layout)">
+                                  <NotAuthorized>
+                                    <Ozds.Client.Components.Streaming.NotAuthorized/>
+                                  </NotAuthorized>
+                                </AuthorizeRouteView>
+                              </AnalysisStateProvider>
+                            </NotificationsStateProvider>
+                          </LocationStateProvider>
+                        </ThemeStateProvider>
+                      </LayoutStateProvider>
+                    </Found>
+                    <NotFound>
+                      <LayoutStateProvider>
+                        <ThemeStateProvider>
+                          <LayoutView Layout="@typeof(Layout)">
+                            <NotFound/>
+                          </LayoutView>
+                        </ThemeStateProvider>
+                      </LayoutStateProvider>
+                    </NotFound>
+                  </Router>
                 </Found>
                 <NotFound>
-                  <LayoutStateProvider>
-                    <ThemeStateProvider>
-                      <LayoutView Layout="@typeof(Layout)">
-                        <NotFound/>
-                      </LayoutView>
-                    </ThemeStateProvider>
-                  </LayoutStateProvider>
-                </NotFound>
-              </Router>
-            </Found>
-            <NotFound>
-              @if (NavigationManager.Uri != PageHref<UnapprovedPage>())
-              {
-                NavigateToPage<UnapprovedPage>();
-                return;
-              }
+                  @if (NavigationManager.Uri != PageHref<UnapprovedPage>())
+                  {
+                    NavigateToPage<UnapprovedPage>();
+                    return;
+                  }
 
-              <Router AppAssembly="@typeof(App).Assembly">
-                <Found Context="routeData">
-                  <LayoutStateProvider>
-                    <ThemeStateProvider>
-                      <RouteView
-                        RouteData="@routeData"
-                        DefaultLayout="@typeof(Layout)"/>
-                    </ThemeStateProvider>
-                  </LayoutStateProvider>
-                </Found>
-                <NotFound>
-                  <LayoutStateProvider>
-                    <ThemeStateProvider>
-                      <LayoutView Layout="@typeof(Layout)">
-                        <NotFound/>
-                      </LayoutView>
-                    </ThemeStateProvider>
-                  </LayoutStateProvider>
+                  <Router AppAssembly="@typeof(App).Assembly">
+                    <Found Context="routeData">
+                      <LayoutStateProvider>
+                        <ThemeStateProvider>
+                          <RouteView
+                            RouteData="@routeData"
+                            DefaultLayout="@typeof(Layout)"/>
+                        </ThemeStateProvider>
+                      </LayoutStateProvider>
+                    </Found>
+                    <NotFound>
+                      <LayoutStateProvider>
+                        <ThemeStateProvider>
+                          <LayoutView Layout="@typeof(Layout)">
+                            <NotFound/>
+                          </LayoutView>
+                        </ThemeStateProvider>
+                      </LayoutStateProvider>
+                    </NotFound>
+                  </Router>
                 </NotFound>
-              </Router>
-            </NotFound>
-          </RepresentativeStateProvider>
-        </UserStateProvider>
+              </RepresentativeStateProvider>
+            </UserStateProvider>
+          </Authorized>
+          <NotAuthorized>
+            <RedirectToLogin/>
+          </NotAuthorized>
+        </AuthorizeView>
       </CultureStateProvider>
     </TimeStateProvider>
   </ScopeStateProvider>

@@ -1,5 +1,6 @@
 using System.Reflection;
 using Microsoft.AspNetCore.Components;
+using Ozds.Business.Authorization;
 using Ozds.Business.Models.Enums;
 
 namespace Ozds.Client.Attributes;
@@ -19,8 +20,6 @@ public class NavigationAttribute : Attribute
   public Type? Parent { get; set; }
 
   public bool Developer { get; set; } = false;
-
-  public required RoleModel[] Allows { get; set; }
 
   public static IEnumerable<NavigationDescriptor> GetNavigationDescriptors()
   {
@@ -45,6 +44,11 @@ public class NavigationAttribute : Attribute
             Type = type.Type,
             Navigation = navigation,
             Route = route,
+            Allows = type
+              .Type.GetCustomAttributes<AuthorizeRolesAttribute>()
+              .SelectMany(attribute => attribute.RoleModels)
+              .Distinct()
+              .ToList(),
           })
         )
       )
@@ -86,6 +90,8 @@ public class NavigationDescriptor
   public required NavigationAttribute Navigation { get; set; }
 
   public required RouteAttribute Route { get; set; }
+
+  public required IReadOnlyList<RoleModel> Allows { get; init; }
 
   public List<NavigationDescriptor> Children { get; set; } = new();
 }
