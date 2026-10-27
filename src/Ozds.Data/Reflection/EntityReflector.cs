@@ -1,6 +1,8 @@
 using System.Collections.Concurrent;
 using System.Reflection;
+using Castle.DynamicProxy;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Proxies.Internal;
 using Microsoft.Extensions.Options;
 using Ozds.Assets.Queries.Abstractions;
 using Ozds.Data.Context;
@@ -134,6 +136,15 @@ public sealed class EntityReflector : IAsyncDisposable
     );
   }
 
+  private static Type Unproxy(Type assumedProxyType)
+  {
+    return
+      ProxyUtil.IsProxyType(assumedProxyType)
+      && assumedProxyType.BaseType is { } baseType
+      ? baseType
+      : assumedProxyType;
+  }
+
   public List<Type> AggregateTypes
   {
     get { return aggregateTypes.Value; }
@@ -161,23 +172,25 @@ public sealed class EntityReflector : IAsyncDisposable
       return name;
     }
 
+    var type = Unproxy(entityType);
+
     if (options.Value.SelfContainedReflection)
     {
       try
       {
         name =
-          context.GetTableName(entityType)
+          context.GetTableName(type)
           ?? throw new InvalidOperationException("Table name not found");
       }
       catch
       {
-        name = entityType.Name;
+        name = type.Name;
       }
     }
     else
     {
       name =
-        context.GetTableName(entityType)
+        context.GetTableName(type)
         ?? throw new InvalidOperationException("Table name not found");
     }
 
@@ -188,21 +201,20 @@ public sealed class EntityReflector : IAsyncDisposable
 
   public string ResolveEntityName(Type entityType)
   {
-    if (
-      entityType.Namespace == null
-      || !entityType.Namespace.StartsWith(entitiesNamespace)
-    )
+    var type = Unproxy(entityType);
+
+    if (type.Namespace == null || !type.Namespace.StartsWith(entitiesNamespace))
     {
       throw new InvalidOperationException("Entity type not found");
     }
 
-    if (typeToNameCache.TryGetValue(entityType, out var name))
+    if (typeToNameCache.TryGetValue(type, out var name))
     {
       return name;
     }
 
-    name = typeQueries.ResolveHumanFriendlyTypeName(entityType);
-    typeToNameCache.TryAdd(entityType, name);
+    name = typeQueries.ResolveHumanFriendlyTypeName(type);
+    typeToNameCache.TryAdd(type, name);
 
     return name;
   }
@@ -247,7 +259,7 @@ public sealed class EntityReflector : IAsyncDisposable
 
   public Type ResolveMeasurementMeterType(Type measurementType)
   {
-    return measurementTypeToMeterType.Value[measurementType];
+    return measurementTypeToMeterType.Value[Unproxy(measurementType)];
   }
 
   public Type ResolveMeterMeasurementType(
@@ -257,11 +269,11 @@ public sealed class EntityReflector : IAsyncDisposable
   {
     return (
       aggregate ? meterTypeToAggregateType : meterTypeToMeasurementType
-    ).Value[meterType];
+    ).Value[Unproxy(meterType)];
   }
 
   public Type ResolveMeterMeasurementValidatorType(Type meterType)
   {
-    return meterTypeToMeasurementValidatorType.Value[meterType];
+    return meterTypeToMeasurementValidatorType.Value[Unproxy(meterType)];
   }
 }
