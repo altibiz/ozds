@@ -36,10 +36,20 @@ public class ApiKeyManager(IOptions<OzdsBusinessOptions> options)
     return model.Id + ApiKeySeparator + model.Value;
   }
 
-  public (string Id, string Value) Split(string token)
+  public bool TrySplit(string token, out string id, out string value)
   {
     var parts = token.Split(ApiKeySeparator, 2);
-    return (parts[0], parts[1]);
+
+    if (parts.Length is not 2 || parts[0].Length is 0 || parts[1].Length is 0)
+    {
+      id = string.Empty;
+      value = string.Empty;
+      return false;
+    }
+
+    id = parts[0];
+    value = parts[1];
+    return true;
   }
 
   public bool Verify(string message, string hash)
