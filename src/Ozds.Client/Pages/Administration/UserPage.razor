@@ -50,11 +50,14 @@
       }
     </FieldSection>
 
-    <FieldSection Title="@Translate(typeof(PhysicalPersonModel))">
-      <PrefixedEdit
-        Model="@context.Model.Representative"
-        Prefix="@(x => x.PhysicalPerson)"/>
-    </FieldSection>
+    @if (context.Model.Representative is { } representative)
+    {
+      <FieldSection Title="@Translate(typeof(PhysicalPersonModel))">
+        <PrefixedEdit
+          Model="@representative"
+          Prefix="@(x => x.PhysicalPerson)"/>
+      </FieldSection>
+    }
 
     <FieldSection Title="@Translate(typeof(RepresentativeModel))">
       <PrefixedEdit Model="@context.Model" Prefix="@(x => x.Representative)"/>

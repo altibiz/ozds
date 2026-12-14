@@ -7,4 +7,6 @@ public interface IAssetQueries : IQueries
   public string LoadSvg(string name);
 
   public string LoadTtfBase64(string name);
+
+  public string LoadEmailHtml(string name);
 }

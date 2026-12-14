@@ -19,6 +19,14 @@ public class ResourceAccess(
     );
   }
 
+  public Task<bool> CanReadLocationReport(string id, CancellationToken token)
+  {
+    return Check(
+      (scope, t) => dataAccessQueries.CanRepresentLocation(scope, id, t),
+      token
+    );
+  }
+
   public Task<bool> CanReadNetworkUser(
     string id,
     CancellationToken cancellationToken

@@ -3,4 +3,3 @@ outs:
   size: 352679
   hash: md5
   path: current.sql
-  isexec: true

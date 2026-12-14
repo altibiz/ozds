@@ -20,7 +20,8 @@ public enum AccountErrorKind
   ExternalLoginAlreadyLinked,
   ExternalLoginLinkedToAnotherAccount,
   ExternalLoginNotLinked,
-  LastRemainingCredential
+  LastRemainingCredential,
+  InvalidToken,
 }
 
 public record AccountErrorEntity(

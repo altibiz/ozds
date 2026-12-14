@@ -7,7 +7,7 @@ public enum LoadingStage
   Unfound,
   Found,
   Created,
-  Unauthorized
+  Unauthorized,
 }
 
 public record LoadingState(
@@ -92,7 +92,7 @@ public record LoadingState<T>(
     {
       Stage = LoadingStage.Unauthorized,
       Value = default,
-      Error = default
+      Error = default,
     };
   }
 }

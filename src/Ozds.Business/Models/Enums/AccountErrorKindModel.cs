@@ -41,6 +41,8 @@ public enum AccountErrorKindModel
   ExternalLoginNotLinked,
 
   LastRemainingCredential,
+
+  InvalidToken,
 }
 
 public static class AccountErrorKindModelExtensions
@@ -81,6 +83,7 @@ public static class AccountErrorKindModelExtensions
         AccountErrorKindModel.ExternalLoginNotLinked,
       AccountErrorKind.LastRemainingCredential =>
         AccountErrorKindModel.LastRemainingCredential,
+      AccountErrorKind.InvalidToken => AccountErrorKindModel.InvalidToken,
       _ => AccountErrorKindModel.Unknown,
     };
   }
@@ -122,6 +125,8 @@ public static class AccountErrorKindModelExtensions
         "This provider is not linked to your account.",
       AccountErrorKindModel.LastRemainingCredential =>
         "Set a password before removing your last external login.",
+      AccountErrorKindModel.InvalidToken =>
+        "This link is invalid or has expired.",
       _ => "An unexpected error occurred.",
     };
   }

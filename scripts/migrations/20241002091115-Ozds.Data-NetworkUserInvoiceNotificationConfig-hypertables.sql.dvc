@@ -4,4 +4,3 @@ outs:
   hash: md5
   path: 
     20241002091115-Ozds.Data-NetworkUserInvoiceNotificationConfig-hypertables.sql
-  isexec: true

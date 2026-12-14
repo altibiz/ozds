@@ -62,6 +62,68 @@ and adheres to [Semantic Versioning](https://semver.org/).
   unconditional `Wait.ForUnixContainer()`, since every image used is Linux
 - Fix, dropped `LldapContainer`'s effectively infinite
   `TimeSpan.FromSeconds(30_000)` readiness timeout with its Windows branch
+- Fix, `JobManagerBase.Unschedule` for a single context rescheduled the job
+  instead of removing its triggers
+- Fix, password reset didn't clear an active lockout or the failed sign-in
+  count, so a locked-out account stayed locked after resetting its password
+- Fix, password reset requests took measurably longer for existing accounts,
+  revealing whether an email was registered; `PasswordMutations.RequestReset`
+  now only publishes the request and `PasswordResetRequestedHandler` looks up
+  the account and issues the token through `PasswordMutations.IssueReset`
+- Fix, repeated password reset requests could flood an account's inbox and
+  cancel its pending link; `PasswordMutations.IssueReset` now issues a new reset
+  link at most once every five minutes per account
+- Fix, sign-in and password reset accepted email addresses of any length, so
+  oversized input reached the account lookup and the audit log; both now reject
+  emails longer than `AccountModel.MaxEmailLength` (256) and the email inputs
+  set a matching `maxlength`
+- Fix, a missing email or password on sign-in returned an error page instead of
+  the sign-in failure message
+- Fix, every rate-limited sign-in and password reset request wrote an audit
+  event, so a burst of rejected requests flooded the audit log;
+  `RejectionAuditGate` now records at most one throttled event per IP per rate
+  limit window
+
+### Added
+
+- Password reset email: `PasswordMutations.RequestReset` publishes a
+  `PasswordResetRequestedEventArgs` and `PasswordResetRequestedHandler` sends
+  the `Emails/password-reset.html` template from `Ozds.Assets` with a reset link
+  built from the new `Ozds:Business:BaseUrl` setting
+- Password reset pages: a "Forgot password?" link on the sign-in page opens an
+  email form posting to `/app/auth/password-reset`, and the emailed link opens
+  `/app/auth/password-reset/confirm` to choose a new password; both POSTs are
+  rate limited and throttled requests redirect back to sign-in with a message
+- `PasswordResetRequested` and `PasswordResetCompleted` account audit events
+- Shared `_AuthLayout` for the sign-in and password reset views
+- HR/EN language select (`_AuthCultureSelect`) on the sign-in and password reset
+  pages; the choice is stored in a `culture` cookie (falling back to the
+  browser's `Accept-Language`) and in the app's local storage, and all auth page
+  text, messages and account error messages are translated from
+  `hr.xml`/`en.xml`
+- Password emails (reset, set and updated) are sent in the language chosen on
+  the auth page: templates use `{{t:key}}` tokens resolved by
+  `LocalizationQueries.Localize`, and the culture travels in
+  `PasswordResetRequestedEventArgs`/`PasswordResetFinalizedEventArgs`
+- `AccountBackfillService` creates a password-less account on startup, in every
+  environment, for each non-deleted representative without one, so existing
+  users can set a password through "Forgot password"; representatives it cannot
+  create an account for are logged as errors
+- Daily token cleanup: `DailyTokenCleanupJob` is scheduled by
+  `ArchivalJobManager` from the new `Ozds:Jobs:Archival:DailyTokenCleanupCron`
+  setting (00:30 by default) and `JobsTokenCleanupJobHandler` deletes consumed
+  and expired account tokens
+- `Kind` on archival job events, so measurement deletion and token cleanup share
+  the archival observer and manager
+- Password reset sets a password for accounts that sign in only with an external
+  provider: `PasswordResetRequestedHandler` sends the new
+  `Emails/password-set.html` template for accounts without a password
+- Password updated email: after a successful password reset,
+  `PasswordResetFinalizedHandler` looks up the account's email address and sends
+  the `Emails/password-updated.html` notice
+- External provider icons on the sign-in page's provider buttons, shared with
+  the account page's linked accounts through `ExternalProviderIcons`; Microsoft
+  uses its four-color logo as inline SVG
 
 ## [1.8.5] - 2026-05-13
 

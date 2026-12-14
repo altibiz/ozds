@@ -15,7 +15,7 @@ All commands use **just** (justfile task runner) with **nushell** as the shell.
 
 ### Development
 
-```
+```bash
 just dev            # dotnet watch on Ozds.Server (hot-reload)
 just up             # Start Docker services (PostgreSQL, LDAP, Authelia, etc.)
 just clean          # Reset Docker containers + run all EF migrations + seed data
@@ -23,9 +23,9 @@ just prepare        # Full setup: dvc pull, restore, build, playwright install
 just purge          # Nuclear reset: git clean + prepare + clean
 ```
 
-### Testing
+### Running Tests
 
-```
+```bash
 just test                    # Run every test project under test/
 just test-sln                # dotnet test on the full solution
 just test-ci                 # Skips Ozds.Server.Test and Ozds.Caching.Test
@@ -40,7 +40,7 @@ dotnet test test/Ozds.Business.Test/Ozds.Business.Test.csproj \
 
 ### Code Quality
 
-```
+```bash
 just format          # Format justfile + nix + prettier + csharpier
 just format-csharp   # dotnet csharpier format (C# only) — run before every commit
 just format-prettier # prettier --write (YAML, JSON, Markdown, etc.)
@@ -54,18 +54,18 @@ CI runs `just lint` then `just test-ci` on every PR targeting `dev`.
 
 ### Database and Migrations
 
-```
+```bash
 just migration <args>   # Run Ozds.Migration helper
 just fake <args>        # Push fake measurements to a running dev server
 just dump               # Dump current DB to scripts/migrations/current.sql
-just rewind             # Destructively teardown + reinitialise Docker containers
+just rewind             # Destructively teardown + reinitialize Docker containers
 just rollback           # Rollback Docker DB
 just validate           # Validate Docker DB state
 ```
 
 Add a new EF Core migration for DataDbContext:
 
-```
+```bash
 dotnet ef migrations add <Name> \
   --startup-project src/Ozds.Server/Ozds.Server.csproj \
   --project src/Ozds.Data/Ozds.Data.csproj \
@@ -74,7 +74,7 @@ dotnet ef migrations add <Name> \
 
 Or use the `just migrate` wrapper (also runs clean and dump):
 
-```
+```bash
 just migrate Ozds.Data Ozds.Data.Context.DataDbContext <MigrationName>
 ```
 
@@ -83,7 +83,7 @@ Other contexts: `Ozds.Messaging.Context.MessagingDbContext`,
 
 ### Other
 
-```
+```bash
 just translate   # Regenerate src/Ozds.Assets/Assets/Translations/hr.xml + en.xml
 just sdk         # Regenerate NSwag API client from running dev server
 ```
@@ -92,7 +92,7 @@ just sdk         # Regenerate NSwag API client from running dev server
 
 ## Project Structure
 
-```
+```text
 src/
   Ozds.Assets/      - Embedded translation XML files (hr.xml, en.xml)
   Ozds.Business/    - All business logic (never references Server or Client)
@@ -127,20 +127,20 @@ test/
 
 ### Ozds.Business Namespaces
 
-| Namespace     | Purpose                                                                                                                       |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Activation    | ModelActivator creates new model instances via per-type IModelActivator                                                       |
-| Aggregation   | Client-side merge and DB upsert for measurement aggregates                                                                    |
-| Analysis      | Analysis queries and models                                                                                                   |
-| Authorization | HMAC-based authorization for IoT push endpoints                                                                               |
-| Buffers       | Buffering abstractions                                                                                                        |
-| Conversion    | DB entities to/from business models, push requests, aggregates                                                                |
-| Finance       | Billing pipeline: calculators for tariff line items and invoices                                                              |
-| Math          | Electrical measure hierarchy: TariffMeasure<T>, DuplexMeasure<T>, PhasicMeasure<T>; SpanningMeasure<T>, ExpenditureMeasure<T> |
-| Models        | AuditableModel, MeasurementModel, AggregateModel, InvoiceModel — all implement IValidatableObject                             |
-| Mutations     | Wraps DB write operations (AuditableMutations, ModelMutations, …)                                                             |
-| Queries       | Wraps DB read operations with pagination (PaginatedList<T>)                                                                   |
-| Reactors      | Background event reactors (IotPushReactor, …) paired with handler classes                                                     |
+| Namespace     | Purpose                                                                                                                                 |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Activation    | ModelActivator creates new model instances via per-type IModelActivator                                                                 |
+| Aggregation   | Client-side merge and DB upsert for measurement aggregates                                                                              |
+| Analysis      | Analysis queries and models                                                                                                             |
+| Authorization | HMAC-based authorization for IoT push endpoints                                                                                         |
+| Buffers       | Buffering abstractions                                                                                                                  |
+| Conversion    | DB entities to/from business models, push requests, aggregates                                                                          |
+| Finance       | Billing pipeline: calculators for tariff line items and invoices                                                                        |
+| Math          | Electrical measure hierarchy: `TariffMeasure<T>`, `DuplexMeasure<T>`, `PhasicMeasure<T>`; `SpanningMeasure<T>`, `ExpenditureMeasure<T>` |
+| Models        | AuditableModel, MeasurementModel, AggregateModel, InvoiceModel — all implement IValidatableObject                                       |
+| Mutations     | Wraps DB write operations (AuditableMutations, ModelMutations, …)                                                                       |
+| Queries       | Wraps DB read operations with pagination (`PaginatedList<T>`)                                                                           |
+| Reactors      | Background event reactors (IotPushReactor, …) paired with handler classes                                                               |
 
 ### Agnostic Dispatcher Pattern
 
@@ -171,7 +171,7 @@ type: implement the interface; no manual registration needed.
 
 ### Data Flow: IoT Push
 
-```
+```text
 POST /iot/push/{messengerId}
   -> IotController -> PushEventArgs
   -> AggregateCreationInterceptor (SaveChanges)
@@ -181,7 +181,7 @@ POST /iot/push/{messengerId}
 
 ### Data Flow: Billing
 
-```
+```text
 Operator triggers invoice
   -> BillingQueries fetches basis
   -> NetworkUserInvoiceCalculator iterates measurement locations
@@ -258,7 +258,7 @@ public class FooQueries(IBar bar, IBaz baz) : IQueries  // primary constructors
 - Attributes on their own line
 - Type constraints on a new line
 - Long parameter lists chopped (`csharp_wrap_parameters_style = chop_if_long`)
-- Collection initialiser expressions disabled
+- Collection initializer expressions disabled
 - LF line endings, UTF-8, 2-space indent, 80-char max line, final newline
 
 ### Suppressed Diagnostics (do not re-enable)

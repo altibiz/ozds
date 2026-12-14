@@ -97,8 +97,10 @@ public static class HostExtensions
   private static void AddDatabase(this IHostApplicationBuilder builder)
   {
     builder.Services.AddScoped<DataDbContext>(services =>
-      services.GetRequiredService<IDbContextFactory<DataDbContext>>()
-      .CreateDbContext());
+      services
+        .GetRequiredService<IDbContextFactory<DataDbContext>>()
+        .CreateDbContext()
+    );
 
     builder.Services.AddPooledDbContextFactory<DataDbContext>(
       (services, options) =>

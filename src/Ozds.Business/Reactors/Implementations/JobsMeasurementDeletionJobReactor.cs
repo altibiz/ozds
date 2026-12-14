@@ -33,6 +33,11 @@ public class JobsMeasurementDeletionJobHandler(
     CancellationToken cancellationToken
   )
   {
+    if (eventArgs.Kind != JobsArchivalJobKind.DailyMeasurementDeletion)
+    {
+      return;
+    }
+
     var dateFrom = clockQueries
       .Now()
       .Subtract(

@@ -15,11 +15,13 @@ public class PrincipalOverride
     };
   }
 
-  public void UseSource(Func<Task<ClaimsPrincipal?>>? transplantSource) {
+  public void UseSource(Func<Task<ClaimsPrincipal?>>? transplantSource)
+  {
     this.source = transplantSource;
   }
 
-  public Task<ClaimsPrincipal?> Read() {
+  public Task<ClaimsPrincipal?> Read()
+  {
     return source?.Invoke() ?? Task.FromResult<ClaimsPrincipal?>(null);
   }
 }

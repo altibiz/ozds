@@ -43,6 +43,24 @@ public class LocalizationQueries(
     return cultureQueries.CultureToName(culture);
   }
 
+  public IReadOnlyList<CultureInfo> SupportedCultures
+  {
+    get { return [CroatianCulture, EnglishCulture]; }
+  }
+
+  public CultureInfo? SupportedCulture(string? id)
+  {
+    if (id is null || IdToCulture(id) is not { } culture)
+    {
+      return null;
+    }
+
+    var cultureId = CultureToId(culture);
+    return SupportedCultures.FirstOrDefault(supported =>
+      CultureToId(supported) == cultureId
+    );
+  }
+
   public string Translate(CultureInfo culture, string notLocalized)
   {
     return localizationQueries.Translate(culture, notLocalized);

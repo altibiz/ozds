@@ -39,6 +39,7 @@ namespace Ozds.Data.Migrations
             NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "phase_entity", new[] { "l1", "l2", "l3" });
             NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "role_entity", new[] { "operator_representative", "location_representative", "network_user_representative" });
             NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "tariff_entity", new[] { "t0", "t1", "t2" });
+            NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "token_purpose_entity", new[] { "password_reset", "user_registration_invite" });
             NpgsqlModelBuilderExtensions.HasPostgresEnum(modelBuilder, "topic_entity", new[] { "all", "messenger", "messenger_inactivity", "meter", "meter_inactivity", "invalid_push", "error", "network_user_invoice_state" });
             NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "timescaledb");
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -4149,6 +4150,68 @@ namespace Ozds.Data.Migrations
                     b.UseTphMappingStrategy();
                 });
 
+            modelBuilder.Entity("Ozds.Data.Entities.TokenEntity", b =>
+                {
+                    b.Property<Guid>("_guidId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("gen_random_uuid()");
+
+                    b.Property<string>("AccountId")
+                        .HasColumnType("text")
+                        .HasColumnName("account_id");
+
+                    b.Property<DateTimeOffset>("CreatedOn")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_on");
+
+                    b.Property<DateTimeOffset>("ExpiresOn")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("expires_on");
+
+                    b.Property<string>("NormalizedEmail")
+                        .HasMaxLength(320)
+                        .HasColumnType("character varying(320)")
+                        .HasColumnName("normalized_email");
+
+                    b.Property<JsonDocument>("Payload")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("payload");
+
+                    b.Property<TokenPurposeEntity>("Purpose")
+                        .HasColumnType("token_purpose_entity")
+                        .HasColumnName("purpose");
+
+                    b.Property<string>("SecurityStamp")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("security_stamp");
+
+                    b.Property<DateTimeOffset?>("UsedOn")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("used_on");
+
+                    b.Property<string>("VerifierHash")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("verifier_hash");
+
+                    b.HasKey("_guidId")
+                        .HasName("pk_tokens");
+
+                    b.HasIndex("AccountId")
+                        .HasDatabaseName("ix_tokens_account_id");
+
+                    b.HasIndex("ExpiresOn")
+                        .HasDatabaseName("ix_tokens_expires_on");
+
+                    b.HasIndex(new[] { "NormalizedEmail", "Purpose" }, "ix_tokens_normalized_email_purpose")
+                        .HasDatabaseName("ix_tokens_normalized_email_purpose");
+
+                    b.ToTable("tokens", (string)null);
+                });
+
             modelBuilder.Entity("Ozds.Data.Entities.Base.AuditEventEntity", b =>
                 {
                     b.HasBaseType("Ozds.Data.Entities.Base.EventEntity");
@@ -6418,6 +6481,17 @@ namespace Ozds.Data.Migrations
                     b.Navigation("DeletedBy");
 
                     b.Navigation("LastUpdatedBy");
+                });
+
+            modelBuilder.Entity("Ozds.Data.Entities.TokenEntity", b =>
+                {
+                    b.HasOne("Ozds.Data.Entities.OzdsAccount", "Account")
+                        .WithMany()
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasConstraintName("fk_tokens_users_account_id");
+
+                    b.Navigation("Account");
                 });
 
             modelBuilder.Entity("Ozds.Data.Entities.MessengerEventEntity", b =>

@@ -20,7 +20,7 @@ public class ApiKeyAuthQueries(IDbContextFactory<DataDbContext> factory)
       cancellationToken
     );
 
-    var initialApiKeys = context.ApiKeys.AsQueryable();
+    var initialApiKeys = context.ApiKeys.Where(apiKey => !apiKey.IsDeleted);
 
     if (apiKeyId is not null)
     {

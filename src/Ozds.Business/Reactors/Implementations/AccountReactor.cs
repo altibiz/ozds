@@ -151,6 +151,16 @@ public class AccountHandler(
         LevelModel.Information,
         AuditModel.Modification
       ),
+      AccountEventKind.PasswordResetRequested => (
+        "Password reset requested",
+        LevelModel.Information,
+        AuditModel.Query
+      ),
+      AccountEventKind.PasswordResetCompleted => (
+        "Password reset completed",
+        LevelModel.Information,
+        AuditModel.Modification
+      ),
       _ => ("Account event", LevelModel.Information, AuditModel.Query),
     };
   }

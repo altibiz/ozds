@@ -109,6 +109,9 @@ public static class HostExtensions
     // NOTE: system principal for background tasks and jobs (reactors...)
     builder.Services.AddScoped<PrincipalOverride>();
 
+    builder.Services.AddScoped<TokenIssuer>();
+    builder.Services.AddScoped<TokenValidator>();
+
     return builder;
   }
 

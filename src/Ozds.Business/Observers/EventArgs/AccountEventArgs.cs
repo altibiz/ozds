@@ -32,4 +32,6 @@ public enum AccountEventKind
   AccountUpdated,
   AccountDeleted,
   PasswordChanged,
+  PasswordResetRequested,
+  PasswordResetCompleted,
 }

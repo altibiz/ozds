@@ -63,6 +63,7 @@ public static class HostExtensions
   )
   {
     builder.Services.AddHostedService<AccountSeedService>();
+    builder.Services.AddHostedService<AccountBackfillService>();
     return builder;
   }
 

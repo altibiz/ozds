@@ -4,4 +4,3 @@ outs:
   hash: md5
   path: 
     20241003113906-Ozds.Messaging-NetUserInvoiceCancelToAbort-hypertables.sql
-  isexec: true

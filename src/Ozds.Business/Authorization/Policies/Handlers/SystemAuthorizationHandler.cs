@@ -7,9 +7,10 @@ public class SystemAuthorizationHandler : IAuthorizationHandler
 {
   public Task HandleAsync(AuthorizationHandlerContext context)
   {
-
-    if (context.User.IsSystem()) {
-      foreach (var requirements in context.PendingRequirements.ToList()) {
+    if (context.User.IsSystem())
+    {
+      foreach (var requirements in context.PendingRequirements.ToList())
+      {
         context.Succeed(requirements);
       }
     }

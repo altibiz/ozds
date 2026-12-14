@@ -6,6 +6,8 @@ public class OzdsBusinessOptions
 {
   public bool WithReactors { get; set; } = true;
 
+  public string BaseUrl { get; set; } = string.Empty;
+
   public OzdsBusinessReactorOptions Reactor { get; set; } = new();
 
   public OzdsBusinessAuthorizationOptions Authorization { get; set; } = new();

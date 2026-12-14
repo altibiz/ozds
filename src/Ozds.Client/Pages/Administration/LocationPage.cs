@@ -1,5 +1,6 @@
 using System.Globalization;
 using Microsoft.AspNetCore.Components;
+using Ozds.Business.Authorization;
 using Ozds.Business.Models;
 using Ozds.Business.Queries;
 using Ozds.Client.Components.Models.Base;
@@ -14,6 +15,8 @@ public partial class LocationPage
     DateTimeOffset
       .Parse("2000-01-01T00:00:00Z", CultureInfo.InvariantCulture)
       .DateTime;
+
+  private bool canReadReport;
 
   [Parameter]
   public string? Id { get; set; }
@@ -41,6 +44,16 @@ public partial class LocationPage
     var queries = ScopedServices.GetRequiredService<LocationQueries>();
 
     var location = await queries.ReadAccessibleById(Id, CancellationToken);
+
+    if (location is not null)
+    {
+      var resourceAccess = ScopedServices.GetRequiredService<ResourceAccess>();
+
+      canReadReport = await resourceAccess.CanReadLocationReport(
+        location.Id,
+        CancellationToken
+      );
+    }
 
     return location;
   }

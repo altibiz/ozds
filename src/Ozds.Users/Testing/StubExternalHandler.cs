@@ -18,7 +18,6 @@ public class StubExternalHandler(
   UrlEncoder encoder
 ) : AuthenticationHandler<StubExternalOptions>(options, logger, encoder)
 {
-
   public const string SchemeName = "Stub";
 
   protected override Task<AuthenticateResult> HandleAuthenticateAsync()
@@ -28,10 +27,12 @@ public class StubExternalHandler(
 
   protected override async Task HandleChallengeAsync(
     AuthenticationProperties properties
-    )
+  )
   {
     var identity = new ClaimsIdentity(SchemeName);
-    identity.AddClaim(new Claim(ClaimTypes.NameIdentifier, Options.ProviderKey));
+    identity.AddClaim(
+      new Claim(ClaimTypes.NameIdentifier, Options.ProviderKey)
+    );
     identity.AddClaim(new Claim(ClaimTypes.Email, Options.Email));
 
     await Context.SignInAsync(

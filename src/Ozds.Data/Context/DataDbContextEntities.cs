@@ -66,4 +66,6 @@ public partial class DataDbContext
 
   public DbSet<NotificationRecipientEntity> NotificationRecipients { get; set; } =
     default!;
+
+  public DbSet<TokenEntity> Tokens { get; set; } = default!;
 }

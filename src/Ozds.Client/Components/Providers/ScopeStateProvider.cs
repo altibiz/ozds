@@ -1,9 +1,9 @@
+using System.Security.Claims;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Ozds.Client.Components.Base;
 using Ozds.Client.State;
 using Ozds.Users.Authentication;
-using System.Security.Claims;
 
 namespace Ozds.Client.Components.Providers;
 
@@ -21,7 +21,8 @@ public partial class ScopeStateProvider : DisposableComponentBase
   private IServiceScopeFactory ScopeFactory { get; set; } = default!;
 
   [Inject]
-  private AuthenticationStateProvider AuthenticationStateProvider { get; set; } = default!;
+  private AuthenticationStateProvider AuthenticationStateProvider { get; set; } =
+    default!;
 
   protected override void OnParametersSet()
   {
@@ -35,12 +36,16 @@ public partial class ScopeStateProvider : DisposableComponentBase
     }
   }
 
-  private async Task<ClaimsPrincipal?> ReadCircuitPrincipal() {
-    try {
-      var authenticationState = await
-        AuthenticationStateProvider.GetAuthenticationStateAsync();
+  private async Task<ClaimsPrincipal?> ReadCircuitPrincipal()
+  {
+    try
+    {
+      var authenticationState =
+        await AuthenticationStateProvider.GetAuthenticationStateAsync();
       return authenticationState.User;
-    } catch (InvalidOperationException) {
+    }
+    catch (InvalidOperationException)
+    {
       return null;
     }
   }

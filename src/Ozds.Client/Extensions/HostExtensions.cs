@@ -56,10 +56,10 @@ public static class HostExtensions
       });
 
     builder.Services.AddCascadingAuthenticationState();
-    builder.Services
-      .AddScoped<
-        AuthenticationStateProvider,
-        OzdsRevalidatingAuthenticationStateProvider>();
+    builder.Services.AddScoped<
+      AuthenticationStateProvider,
+      OzdsRevalidatingAuthenticationStateProvider
+    >();
 
     return builder;
   }

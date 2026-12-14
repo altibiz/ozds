@@ -14,7 +14,7 @@ shell.
 just dev            # Run dev server with hot-reload (dotnet watch on Ozds.Server)
 just up             # Start Docker services (PostgreSQL, LDAP, auth, etc.)
 just clean          # Reset Docker containers and run all EF migrations + seed data
-just prepare        # Full environment setup: dvc pull, restore, build, playwright install
+just prepare        # Full setup: dvc pull, restore, build, playwright install
 just purge          # Nuclear reset: git clean + prepare + clean
 ```
 
@@ -24,7 +24,8 @@ just purge          # Nuclear reset: git clean + prepare + clean
 just test           # Run all test projects
 just test-sln       # dotnet test on the solution
 just test-ci        # Run tests excluding Server.Test and Caching.Test (CI mode)
-dotnet test test/Ozds.Business.Test/Ozds.Business.Test.csproj  # Run single test project
+# Run a single test project
+dotnet test test/Ozds.Business.Test/Ozds.Business.Test.csproj
 ```
 
 ### Code Quality
@@ -116,8 +117,8 @@ PostgreSQL (with TimescaleDB for time-series), and serves a Blazor web UI.
   before DB upsert, because TimescaleDB continuous aggregates require a paid
   license).
 - **`Conversion`** — converters between: DB entities ↔ business models
-  (`AgnosticModelEntityConverter`), push requests ↔ measurements, measurements
-  → aggregates.
+  (`AgnosticModelEntityConverter`), push requests ↔ measurements, measurements →
+  aggregates.
 - **`Finance`** — billing: `NetworkUserInvoiceCalculator` →
   `AgnosticNetworkUserCalculationCalculator` →
   `AgnosticCalculationItemCalculator`.

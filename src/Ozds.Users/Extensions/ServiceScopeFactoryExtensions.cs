@@ -10,10 +10,13 @@ public static class ServiceScopeFactoryExtensions
   )
   {
     var scope = factory.CreateAsyncScope();
-    try {
+    try
+    {
       scope.ServiceProvider.GetRequiredService<PrincipalOverride>().UseSystem();
       return scope;
-    } catch {
+    }
+    catch
+    {
       scope.Dispose();
       throw;
     }

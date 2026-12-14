@@ -140,7 +140,8 @@ public partial class MappedLoading<T, TMapped> : OzdsComponentBase
       {
         _state = _state.WithValue(Load());
       }
-      catch (UnauthorizedAccessException) {
+      catch (UnauthorizedAccessException)
+      {
         _state = _state.UnAuthorized();
       }
       catch (Exception e)

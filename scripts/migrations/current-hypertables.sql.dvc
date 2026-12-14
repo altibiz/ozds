@@ -3,4 +3,3 @@ outs:
   size: 6051204
   hash: md5
   path: current-hypertables.sql
-  isexec: true

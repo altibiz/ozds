@@ -22,9 +22,7 @@ public class BillingQueries(
     CancellationToken cancellationToken
   )
   {
-    await authorizationGuard.Demand(
-      OzdsPermissions.InvoicesIssue
-    );
+    await authorizationGuard.Demand(OzdsPermissions.InvoicesIssue);
 
     var entity = await queries.ReadInvoiceBasisByNetworkUser(
       networkUserId,

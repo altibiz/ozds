@@ -38,7 +38,16 @@ public class JobsArchivalJobPipe
     CancellationToken cancellationToken
   )
   {
-    var modelEventArgs = new JobsArchivalJobEventArgs();
+    var kind = eventArgs.Kind switch
+    {
+      ArchivalJobKind.DailyMeasurementDeletion =>
+        JobsArchivalJobKind.DailyMeasurementDeletion,
+      ArchivalJobKind.DailyTokenCleanup =>
+        JobsArchivalJobKind.DailyTokenCleanup,
+      _ => throw new ArgumentOutOfRangeException(nameof(eventArgs)),
+    };
+
+    var modelEventArgs = new JobsArchivalJobEventArgs { Kind = kind };
     return Task.FromResult(modelEventArgs);
   }
 }

@@ -251,12 +251,6 @@ lint-model:
       has-pending-model-changes \
       --context 'Ozds.Jobs.Context.JobsDbContext'
 
-    dotnet ef migrations \
-      --startup-project '{{ servercsproj }}' \
-      --project '{{ userscsproj }}' \
-      has-pending-model-changes \
-      --context 'Ozds.Users.Context.UsersDbContext'
-
 test-sln *args:
     dotnet test '{{ sln }}' {{ args }}
 
@@ -591,6 +585,7 @@ purge:
 
 # NOTE: this is mainly utility func that removes isexec
 # flag from dvc track pointers since on WSL they track isexecutable
+
 # on migration and csv files
 remove-isexec:
     (glob "{{ migrationassets }}/*.sql.dvc" | \

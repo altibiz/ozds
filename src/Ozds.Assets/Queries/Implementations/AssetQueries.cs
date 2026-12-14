@@ -10,6 +10,8 @@ public class AssetQueries : IAssetQueries
 
   private readonly ConcurrentDictionary<string, string> svgCache = new();
 
+  private readonly ConcurrentDictionary<string, string> emailHtmlCache = new();
+
   private readonly ConcurrentDictionary<
     string,
     Dictionary<string, string>
@@ -28,6 +30,11 @@ public class AssetQueries : IAssetQueries
   public string LoadTtfBase64(string name)
   {
     return fontCache.GetOrAdd(name, LoadTtfBase64Uncached);
+  }
+
+  public string LoadEmailHtml(string name)
+  {
+    return emailHtmlCache.GetOrAdd(name, LoadEmailHtmlUncached);
   }
 
   private Dictionary<string, string> LoadTranslationsUncached(string culture)
@@ -55,6 +62,13 @@ public class AssetQueries : IAssetQueries
     var bytes = memoryStream.ToArray();
     var base64 = Convert.ToBase64String(bytes);
     return base64;
+  }
+
+  private string LoadEmailHtmlUncached(string name)
+  {
+    var stream = Load($"Emails.{name}.html");
+    using var reader = new StreamReader(stream);
+    return reader.ReadToEnd();
   }
 
   private static Stream Load(string name)

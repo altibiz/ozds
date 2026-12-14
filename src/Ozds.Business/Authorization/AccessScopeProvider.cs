@@ -10,8 +10,7 @@ public class AccessScopeProvider(RepresentativeQueries representativeQueries)
 {
   public async Task<AccessScope> Current()
   {
-    var principal =
-      await representativeQueries.ReadAuthenticatedPrincipal();
+    var principal = await representativeQueries.ReadAuthenticatedPrincipal();
 
     if (principal is null)
     {

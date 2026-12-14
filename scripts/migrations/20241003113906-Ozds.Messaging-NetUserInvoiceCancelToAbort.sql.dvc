@@ -3,4 +3,3 @@ outs:
   size: 41364
   hash: md5
   path: 20241003113906-Ozds.Messaging-NetUserInvoiceCancelToAbort.sql
-  isexec: true

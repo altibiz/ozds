@@ -1,0 +1,481 @@
+@using Ozds.Client.Branding
+@inject Ozds.Business.Queries.LocalizationQueries LocalizationQueries
+@{
+  var title = ViewData["Title"] as string;
+}
+
+<!DOCTYPE html>
+<html lang="@LocalizationQueries.CultureToId(Context.AuthCulture())">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="color-scheme" content="light"/>
+  @await RenderSectionAsync("Head", required: false)
+  <title>OZDS - @title</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link
+    href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap"
+    rel="stylesheet"/>
+  <style>
+    :root {
+      color-scheme: light;
+      --brand: #0082ca;
+      --brand-hover: #00639b;
+      --brand-active: #004f7c;
+      --brand-soft: #e8f3fa;
+      --on-brand: #ffffff;
+      --surface: #ffffff;
+      --canvas: #eef1f4;
+      --text: rgba(0, 0, 0, 0.87);
+      --text-2: rgba(0, 0, 0, 0.60);
+      --text-3: rgba(0, 0, 0, 0.38);
+      --line: rgba(0, 0, 0, 0.12);
+      --line-strong: rgba(0, 0, 0, 0.23);
+      --error-bg: #fdecea;
+      --error-fg: #b3261e;
+      --error-text: #d32f2f;
+      --elevation:
+        0 3px 1px -2px rgba(0, 0, 0, 0.12),
+        0 2px 2px 0 rgba(0, 0, 0, 0.10),
+        0 1px 5px 0 rgba(0, 0, 0, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: var(--canvas);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 560px;
+      padding: 24px 16px;
+    }
+
+    .login-card {
+      background: var(--surface);
+      box-shadow: var(--elevation);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .login-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 26px 48px;
+      background: var(--brand);
+      box-shadow: var(--elevation);
+    }
+
+    .login-logo {
+      display: block;
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+
+    .login-header-rule {
+      width: 1px;
+      align-self: stretch;
+      background: rgba(255, 255, 255, 0.4);
+      flex: 0 0 auto;
+    }
+
+    .login-appname {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--on-brand);
+      flex: 0 0 auto;
+    }
+
+    .culture-select {
+      padding: 4px 8px;
+      font: 500 0.75rem 'Roboto', sans-serif;
+      letter-spacing: 0.08em;
+      color: var(--text-2);
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .culture-select:hover,
+    .culture-select:focus {
+      border-color: var(--brand);
+    }
+
+    .login-body {
+      padding: 40px 48px;
+    }
+
+    .login-title {
+      font-size: 1.75rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--text);
+      letter-spacing: 0.0075em;
+    }
+
+    .login-subtitle {
+      font-size: 0.9375rem;
+      color: var(--text-2);
+      margin-bottom: 32px;
+    }
+
+    .login-error {
+      background-color: var(--error-bg);
+      color: var(--error-fg);
+      border-left: 4px solid var(--error-text);
+      border-radius: 4px;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      font-size: 0.875rem;
+      font-weight: 400;
+      line-height: 1.43;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .login-error svg {
+      flex-shrink: 0;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+      color: var(--text-2);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 14px 16px;
+      font-family: 'Roboto', sans-serif;
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.4375;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus {
+      border-color: var(--brand);
+      box-shadow: inset 0 0 0 1px var(--brand);
+    }
+
+    .form-group input::placeholder {
+      color: var(--text-3);
+    }
+
+    .form-group .validation-error {
+      color: var(--error-text);
+      font-size: 0.75rem;
+      margin-top: 4px;
+      min-height: 1em;
+    }
+
+    .form-group-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .form-group-checkbox input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--brand);
+      cursor: pointer;
+    }
+
+    .form-group-checkbox label {
+      font-size: 0.875rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .login-button {
+      width: 100%;
+      padding: 10px 16px;
+      min-height: 42px;
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.02857em;
+      text-transform: uppercase;
+      color: var(--on-brand);
+      background-color: var(--brand);
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.2s, box-shadow 0.2s;
+      box-shadow:
+        0 3px 1px -2px rgba(0, 0, 0, 0.2),
+        0 2px 2px 0 rgba(0, 0, 0, 0.14),
+        0 1px 5px 0 rgba(0, 0, 0, 0.12);
+    }
+
+    .login-button:hover {
+      background-color: var(--brand-hover);
+      box-shadow:
+        0 2px 4px -1px rgba(0, 0, 0, 0.2),
+        0 4px 5px 0 rgba(0, 0, 0, 0.14),
+        0 1px 10px 0 rgba(0, 0, 0, 0.12);
+    }
+
+    .login-button:active {
+      background-color: var(--brand-active);
+    }
+
+    .login-button:disabled {
+      background-color: var(--line);
+      color: var(--text-3);
+      box-shadow: none;
+      cursor: default;
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper input {
+      padding-right: 48px;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-2);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-toggle:hover {
+      color: var(--text);
+    }
+
+    .login-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0 20px;
+      color: var(--text-3);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .login-divider::before,
+    .login-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .provider-form + .provider-form {
+      margin-top: 10px;
+    }
+
+    .provider-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 16px;
+      min-height: 42px;
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.02857em;
+      text-transform: uppercase;
+      color: var(--text);
+      background-color: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .provider-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .provider-button:hover {
+      background-color: var(--brand-soft);
+      border-color: var(--brand);
+    }
+
+    .login-footer {
+      padding: 16px 48px;
+      border-top: 1px solid var(--line);
+      font-size: 0.6875rem;
+      color: var(--text-3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .login-info {
+      background-color: var(--brand-soft);
+      color: var(--brand-active);
+      border-left: 4px solid var(--brand);
+      border-radius: 4px;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      font-size: 0.875rem;
+      font-weight: 400;
+      line-height: 1.43;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .login-info svg {
+      flex-shrink: 0;
+    }
+
+    .login-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .login-options .form-group-checkbox {
+      margin-bottom: 0;
+    }
+
+    .link-button {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--brand);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .link-button:hover {
+      color: var(--brand-hover);
+      text-decoration: underline;
+    }
+
+    .login-back {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .form-hint {
+      color: var(--text-2);
+      font-size: 0.75rem;
+      line-height: 1.5;
+      margin-top: 4px;
+    }
+
+    @@media (max-width: 480px) {
+      .login-header {
+        padding: 20px 24px;
+        gap: 14px;
+      }
+
+      .login-logo {
+        height: 32px;
+      }
+
+      .login-body {
+        padding: 28px 24px;
+      }
+
+      .login-footer {
+        padding: 14px 24px;
+      }
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-header">
+        <img
+          src="@Logo.FullWhite"
+          alt="KONČAR HELB"
+          class="login-logo"
+          onerror="this.style.display='none'"/>
+        <span class="login-header-rule"></span>
+        <span class="login-appname">OZDS</span>
+      </div>
+
+      <div class="login-body">
+        @RenderBody()
+      </div>
+
+      <div class="login-footer">
+        @await Html.PartialAsync("_AuthCultureSelect")
+        <span>© 2026 KONČAR HELB</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.password-toggle').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var input = button.parentElement.querySelector('input');
+        var iconOff = button.querySelector('.icon-visibility-off');
+        var iconOn = button.querySelector('.icon-visibility');
+        var reveal = input.type === 'password';
+        input.type = reveal ? 'text' : 'password';
+        iconOff.style.display = reveal ? 'none' : 'block';
+        iconOn.style.display = reveal ? 'block' : 'none';
+      });
+    });
+  </script>
+  @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

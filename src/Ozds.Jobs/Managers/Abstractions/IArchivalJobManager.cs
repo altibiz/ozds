@@ -13,4 +13,14 @@ public interface IArchivalJobManager : IJobManager
   public Task UnscheduleDailyMeasurementDeletionJob(
     CancellationToken cancellationToken
   );
+
+  public Task EnsureDailyTokenCleanupJob(CancellationToken cancellationToken);
+
+  public Task RescheduleDailyTokenCleanupJob(
+    CancellationToken cancellationToken
+  );
+
+  public Task UnscheduleDailyTokenCleanupJob(
+    CancellationToken cancellationToken
+  );
 }

@@ -121,4 +121,39 @@ public static class AccessibleQueryableExtensions
       _ => emptyQueryable,
     };
   }
+
+  public static IQueryable<LocationEntity> RepresentedLocations(
+    this DataDbContext context,
+    AccessScope scope
+  )
+  {
+    if (scope.IsUnrestricted)
+    {
+      return context.Locations;
+    }
+
+    var emptyQueryable = context.Locations.Where(_ => false);
+
+    if (scope.RepresentativeId is not { } representativeId)
+    {
+      return emptyQueryable;
+    }
+
+    var representedLocationIds = context
+      .LocationRepresentatives.Where(
+        context.ForeignKeyEquals<LocationRepresentativeEntity>(
+          nameof(LocationRepresentativeEntity.Representative),
+          representativeId
+        )
+      )
+      .Select(x => EF.Property<long>(x, "_locationId"));
+
+    return scope.Role switch
+    {
+      RoleEntity.LocationRepresentative => context.Locations.Where(location =>
+        representedLocationIds.Contains(EF.Property<long>(location, "_id"))
+      ),
+      _ => emptyQueryable,
+    };
+  }
 }

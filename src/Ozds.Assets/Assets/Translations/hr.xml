@@ -6,6 +6,411 @@
   <Translations>
     <TranslationDictionaryItem>
       <Key>
+        -auth-external-locked-out-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppExternalAuthController.cs'
+      </Metadata>
+      <Value>
+        Račun je zaključan. Pokušajte ponovno kasnije.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-external-login-unreadable-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppExternalAuthController.cs'
+      </Metadata>
+      <Value>
+        Nije moguće pročitati podatke vanjske prijave.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-external-not-linked-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppExternalAuthController.cs'
+      </Metadata>
+      <Value>
+        Taj {0} račun nije povezan s OZDS računom. Prijavite se adresom
+        e-pošte i lozinkom, a zatim ga povežite na stranici svog računa.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-external-provider-error-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppExternalAuthController.cs'
+      </Metadata>
+      <Value>
+        Vanjski pružatelj prijave vratio je pogrešku.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-password-required-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppPasswordResetController.cs'
+      </Metadata>
+      <Value>
+        Lozinka je obavezna.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-password-requirement-digit-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppPasswordResetController.cs'
+      </Metadata>
+      <Value>
+        znamenku
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-password-requirement-length-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppPasswordResetController.cs'
+      </Metadata>
+      <Value>
+        Najmanje {0} znakova
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-password-requirement-lowercase-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppPasswordResetController.cs'
+      </Metadata>
+      <Value>
+        malo slovo
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-password-requirement-symbol-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppPasswordResetController.cs'
+      </Metadata>
+      <Value>
+        poseban znak
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-password-requirement-uppercase-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppPasswordResetController.cs'
+      </Metadata>
+      <Value>
+        veliko slovo
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-password-requirements-many-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppPasswordResetController.cs'
+      </Metadata>
+      <Value>
+        {0}, uključujući {1} i {2}.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-password-requirements-one-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppPasswordResetController.cs'
+      </Metadata>
+      <Value>
+        {0}, uključujući {1}.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-password-reset-completed-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppPasswordResetController.cs'
+      </Metadata>
+      <Value>
+        Vaša lozinka je spremljena. Prijavite se svojom adresom e-pošte i
+        lozinkom.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-password-reset-invalid-link-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppPasswordResetController.cs'
+      </Metadata>
+      <Value>
+        Ova poveznica za ponovno postavljanje lozinke nije valjana ili je
+        istekla. Zatražite novu u nastavku.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-password-reset-request-throttled-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/RateLimiting/PasswordResetRequestRateLimiterPolicy.cs'
+      </Metadata>
+      <Value>
+        Previše zahtjeva za ponovno postavljanje lozinke. Pokušajte ponovno
+        kasnije.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-password-reset-requested-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppPasswordResetController.cs'
+      </Metadata>
+      <Value>
+        Ako za tu adresu e-pošte postoji račun, na nju je poslana poveznica za
+        ponovno postavljanje lozinke. Provjerite pristiglu poštu; ako poruka
+        nije stigla, pričekajte nekoliko minuta prije novog zahtjeva.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-password-reset-submit-throttled-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/RateLimiting/PasswordResetSubmitRateLimiterPolicy.cs'
+      </Metadata>
+      <Value>
+        Previše pokušaja ponovnog postavljanja lozinke. Pričekajte 15 minuta,
+        a zatim ponovno otvorite poveznicu iz e-pošte.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-sign-in-failed-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppAuthController.cs'
+      </Metadata>
+      <Value>
+        Neispravna adresa e-pošte ili lozinka. Nakon nekoliko neuspjelih
+        pokušaja račun se zaključava na 15 minuta.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-sign-in-throttled-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/RateLimiting/LoginRateLimiterPolicy.cs'
+      </Metadata>
+      <Value>
+        Previše pokušaja prijave. Pričekajte minutu i pokušajte ponovno.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-link-fallback-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Assets/Assets/Emails/password-reset.html'
+        Used in 'Ozds.Assets/Assets/Emails/password-set.html'
+      </Metadata>
+      <Value>
+        Ako gumb ne radi, kopirajte ovu poveznicu u svoj preglednik:
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-reset-body-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Assets/Assets/Emails/password-reset.html'
+      </Metadata>
+      <Value>
+        Zaprimili smo zahtjev za ponovno postavljanje lozinke vašeg OZDS
+        računa. Kliknite gumb u nastavku kako biste odabrali novu lozinku.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-reset-button-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Assets/Assets/Emails/password-reset.html'
+      </Metadata>
+      <Value>
+        Postavi novu lozinku
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-reset-footer-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Assets/Assets/Emails/password-reset.html'
+      </Metadata>
+      <Value>
+        Poveznica se može iskoristiti samo jednom i ubrzo istječe. Ako niste
+        zatražili ponovno postavljanje lozinke, možete zanemariti ovu poruku.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-reset-subject-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Reactors/Implementations/PasswordResetRequestedReactor.cs'
+      </Metadata>
+      <Value>
+        Ponovno postavljanje lozinke
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-reset-title-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Assets/Assets/Emails/password-reset.html'
+      </Metadata>
+      <Value>
+        Ponovno postavljanje lozinke
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-set-body-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Assets/Assets/Emails/password-set.html'
+      </Metadata>
+      <Value>
+        Vaš OZDS račun prijavljuje se putem povezanog računa, poput
+        Microsofta, i još nema lozinku. Kliknite gumb u nastavku kako biste je
+        dodali i mogli se prijaviti i adresom e-pošte. Povezana prijava ostaje
+        povezana i nastavlja raditi. Postavljanje lozinke može vas odjaviti na
+        drugim uređajima.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-set-button-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Assets/Assets/Emails/password-set.html'
+      </Metadata>
+      <Value>
+        Postavi lozinku
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-set-footer-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Assets/Assets/Emails/password-set.html'
+      </Metadata>
+      <Value>
+        Poveznica se može iskoristiti samo jednom i ubrzo istječe. Ako ovo
+        niste zatražili, možete zanemariti ovu poruku.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-set-subject-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Reactors/Implementations/PasswordResetRequestedReactor.cs'
+      </Metadata>
+      <Value>
+        Postavite lozinku
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-set-title-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Assets/Assets/Emails/password-set.html'
+      </Metadata>
+      <Value>
+        Postavite lozinku
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-updated-body-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Assets/Assets/Emails/password-updated.html'
+      </Metadata>
+      <Value>
+        Lozinka vašeg OZDS računa upravo je promijenjena putem poveznice za
+        ponovno postavljanje lozinke. Ako ste to bili vi, ne trebate ništa
+        poduzeti.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-updated-footer-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Assets/Assets/Emails/password-updated.html'
+      </Metadata>
+      <Value>
+        Ako to niste bili vi, netko možda ima pristup vašoj e-pošti. Odmah
+        otvorite stranicu za prijavu u OZDS, zatražite novu poveznicu za
+        ponovno postavljanje lozinke i obratite se svom administratoru.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-updated-greeting-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Assets/Assets/Emails/password-updated.html'
+      </Metadata>
+      <Value>
+        Pozdrav, {{UserName}},
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-updated-subject-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Reactors/Implementations/PasswordResetFinalizedReactor.cs'
+      </Metadata>
+      <Value>
+        Lozinka je promijenjena
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-updated-title-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Assets/Assets/Emails/password-updated.html'
+      </Metadata>
+      <Value>
+        Vaša lozinka je promijenjena
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
         -shortened-energy-card-for-
       </Key>
       <Value>
@@ -1947,6 +2352,17 @@
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
       <Key>
+        A representative with this id already exists.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        Predstavnik s ovim ID-om već postoji.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
         A) ZDS NETWORK USAGE FEE
       </Key>
       <Metadata>
@@ -2030,6 +2446,17 @@
       </Metadata>
       <Value>
         Račun
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Account not found.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        Račun nije pronađen.
       </Value>
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
@@ -4496,6 +4923,28 @@
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
       <Key>
+        An account with this id already exists.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        Račun s ovim ID-om već postoji.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        An unexpected error occurred.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        Došlo je do neočekivane pogreške.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
         Analysis
       </Key>
       <Metadata>
@@ -5889,6 +6338,18 @@
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
       <Key>
+        Back to sign in
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+        Used in 'Ozds.Server/Views/AppPasswordReset/PasswordReset.cshtml'
+      </Metadata>
+      <Value>
+        Natrag na prijavu
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
         BEARER
       </Key>
       <Metadata>
@@ -6534,6 +6995,17 @@
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
       <Key>
+        Choose a password
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppPasswordReset/PasswordReset.cshtml'
+      </Metadata>
+      <Value>
+        Odaberite lozinku
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
         City
       </Key>
       <Metadata>
@@ -6741,6 +7213,17 @@
       </Metadata>
       <Value>
         Cjenik za korištenje mreže
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Confirm new password
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppPasswordReset/PasswordReset.cshtml'
+      </Metadata>
+      <Value>
+        Potvrdite novu lozinku
       </Value>
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
@@ -10031,6 +10514,17 @@
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
       <Key>
+        Email address is required
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+      </Metadata>
+      <Value>
+        Adresa e-pošte je obavezna
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
         End Date
       </Key>
       <Metadata>
@@ -10113,6 +10607,67 @@
       </Metadata>
       <Value>
         Angažirana radna snaga u doba više dnevne tarife
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Enter a new password
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppPasswordReset/PasswordReset.cshtml'
+      </Metadata>
+      <Value>
+        Unesite novu lozinku
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Enter a password for your OZDS account. If you also sign in with
+        Microsoft or another linked account, it stays linked and keeps
+        working.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppPasswordReset/PasswordReset.cshtml'
+      </Metadata>
+      <Value>
+        Unesite lozinku za svoj OZDS račun. Ako se prijavljujete i putem
+        Microsofta ili drugog povezanog računa, on ostaje povezan i nastavlja
+        raditi.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Enter the email address of your account and we'll send you a link to
+        choose a new password.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+      </Metadata>
+      <Value>
+        Unesite adresu e-pošte svog računa i poslat ćemo vam poveznicu za
+        odabir nove lozinke.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Enter your email address
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+      </Metadata>
+      <Value>
+        Unesite svoju adresu e-pošte
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Enter your password
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+      </Metadata>
+      <Value>
+        Unesite svoju lozinku
       </Value>
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
@@ -10449,6 +11004,17 @@
       </Metadata>
       <Value>
         Zaboravljanje
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Forgot password?
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+      </Metadata>
+      <Value>
+        Zaboravili ste lozinku?
       </Value>
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
@@ -12112,6 +12678,17 @@
       </Metadata>
       <Value>
         L3
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Language
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/Shared/_AuthCultureSelect.cshtml'
+      </Metadata>
+      <Value>
+        Jezik
       </Value>
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
@@ -17192,6 +17769,17 @@
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
       <Key>
+        New password
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppPasswordReset/PasswordReset.cshtml'
+      </Metadata>
+      <Value>
+        Nova lozinka
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
         NewPassword
       </Key>
       <Metadata>
@@ -17710,6 +18298,95 @@
       </Metadata>
       <Value>
         Lozinka
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Password is required
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+        Used in 'Ozds.Server/Views/AppPasswordReset/PasswordReset.cshtml'
+      </Metadata>
+      <Value>
+        Lozinka je obavezna
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Password must be at least 8 characters long.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        Lozinka mora imati najmanje 8 znakova.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Password must contain at least one digit.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        Lozinka mora sadržavati barem jednu znamenku.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Password must contain at least one lowercase letter.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        Lozinka mora sadržavati barem jedno malo slovo.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Password must contain at least one symbol or punctuation.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        Lozinka mora sadržavati barem jedan poseban znak.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Password must contain at least one uppercase letter.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        Lozinka mora sadržavati barem jedno veliko slovo.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Passwords do not match
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppPasswordReset/PasswordReset.cshtml'
+      </Metadata>
+      <Value>
+        Lozinke se ne podudaraju
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Passwords do not match.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        Lozinke se ne podudaraju.
       </Value>
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
@@ -20081,6 +20758,17 @@
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
       <Key>
+        Remember me
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+      </Metadata>
+      <Value>
+        Zapamti me
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
         RenewableEnergyFeePrice_EUR
       </Key>
       <Metadata>
@@ -20146,6 +20834,17 @@
       </Metadata>
       <Value>
         Naknada za OIEiK (EUR/kWh)
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Repeat the new password
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppPasswordReset/PasswordReset.cshtml'
+      </Metadata>
+      <Value>
+        Ponovite novu lozinku
       </Value>
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
@@ -20395,6 +21094,17 @@
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
       <Key>
+        Reset password
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+      </Metadata>
+      <Value>
+        Ponovno postavljanje lozinke
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
         Resolution
       </Key>
       <Metadata>
@@ -20590,6 +21300,28 @@
       </Metadata>
       <Value>
         RVT
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Save password
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppPasswordReset/PasswordReset.cshtml'
+      </Metadata>
+      <Value>
+        Spremi lozinku
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Saving...
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppPasswordReset/PasswordReset.cshtml'
+      </Metadata>
+      <Value>
+        Spremanje...
       </Value>
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
@@ -20837,6 +21569,28 @@
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
       <Key>
+        Send reset link
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+      </Metadata>
+      <Value>
+        Pošalji poveznicu
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Sending...
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+      </Metadata>
+      <Value>
+        Slanje...
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
         Server controls
       </Key>
       <Metadata>
@@ -20844,6 +21598,17 @@
       </Metadata>
       <Value>
         Kontrole poslužitelja
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Set a password before removing your last external login.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        Postavite lozinku prije uklanjanja posljednje vanjske prijave.
       </Value>
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
@@ -20894,6 +21659,39 @@
       </Metadata>
       <Value>
         Prikaži viđeno
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Sign in
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+      </Metadata>
+      <Value>
+        Prijava
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Sign in with {0}
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+      </Metadata>
+      <Value>
+        Prijava putem {0}
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Signing in...
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+      </Metadata>
+      <Value>
+        Prijava u tijeku...
       </Value>
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
@@ -22033,6 +22831,28 @@
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
       <Key>
+        That external account is linked to another account.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        Taj vanjski račun povezan je s drugim računom.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        The current password is incorrect.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        Trenutna lozinka nije ispravna.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
         The meaning of acronyms
       </Key>
       <Metadata>
@@ -22086,6 +22906,72 @@
       </Metadata>
       <Value>
         Ne postoje resursi vrste {0}
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        This email address contains invalid characters.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        Ova adresa e-pošte sadrži nedopuštene znakove.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        This email address is already taken.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        Ova adresa e-pošte je već zauzeta.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        This email address is not valid.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        Ova adresa e-pošte nije valjana.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        This link is invalid or has expired.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        Ova poveznica nije valjana ili je istekla.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        This provider is already linked to your account.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        Ovaj pružatelj prijave već je povezan s vašim računom.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        This provider is not linked to your account.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        Ovaj pružatelj prijave nije povezan s vašim računom.
       </Value>
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
@@ -22816,6 +23702,17 @@
       <Value>
         Dinamičko osvježavanje, osvježava prikaz nakon promjene parametra ili
         novog mjerenja
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Toggle password
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/Shared/_AuthPasswordInput.cshtml'
+      </Metadata>
+      <Value>
+        Prikaži ili sakrij lozinku
       </Value>
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
@@ -24092,6 +24989,17 @@
       </Metadata>
       <Value>
         Naknada za jalovu energiju na svim fazama u jednoj tarifi (EUR)
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Use your KONČAR HELB account.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+      </Metadata>
+      <Value>
+        Koristite svoj KONČAR HELB račun.
       </Value>
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>

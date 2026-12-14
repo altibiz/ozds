@@ -11,8 +11,10 @@
   <ItemGroup>
     <PackageReference Include="Altibiz.DependencyInjection.Extensions" />
     <PackageReference Include="Azure.Identity" />
+    <PackageReference Include="MySqlConnector" />
     <PackageReference Include="Swashbuckle.AspNetCore" />
     <PackageReference Include="Asp.Versioning.Mvc" />
     <PackageReference Include="Asp.Versioning.Mvc.ApiExplorer" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
   </ItemGroup>
 </Project>

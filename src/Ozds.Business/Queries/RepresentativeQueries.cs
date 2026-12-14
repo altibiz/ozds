@@ -19,11 +19,11 @@ public class RepresentativeQueries(
   UserAccountQueries accountQueries
 ) : IQueries
 {
-
   public async Task<bool> IsAccountCurrent(
     ClaimsPrincipal claims,
     CancellationToken cancellationToken
-  ) {
+  )
+  {
     return await accountQueries.IsSecurityStampCurrent(
       claims,
       cancellationToken
@@ -159,6 +159,7 @@ public class RepresentativeQueries(
   {
     return await accountQueries.ReadAuthenticatedAccountId(cancellationToken);
   }
+
   public async Task<ClaimsPrincipal?> ReadAuthenticatedPrincipal()
   {
     return await accountQueries.ReadAuthenticatedPrincipal();

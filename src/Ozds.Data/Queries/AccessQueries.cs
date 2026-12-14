@@ -37,6 +37,24 @@ public class AccessQueries(IDbContextFactory<DataDbContext> factory) : IQueries
       );
   }
 
+  public async Task<bool> CanRepresentLocation(
+    AccessScope scope,
+    string locationId,
+    CancellationToken cancellationToken
+  )
+  {
+    await using var context = await factory.CreateDbContextAsync(
+      cancellationToken
+    );
+
+    return await context
+      .RepresentedLocations(scope)
+      .AnyAsync(
+        context.PrimaryKeyEquals<LocationEntity>(locationId),
+        cancellationToken
+      );
+  }
+
   public async Task<bool> CanAccessNetworkUser(
     AccessScope scope,
     NetworkUserEntity networkUser,
@@ -76,7 +94,7 @@ public class AccessQueries(IDbContextFactory<DataDbContext> factory) : IQueries
 
     return await context
       .AccessibleNetworkUsers(scope)
-      .SelectMany(nuser => nuser.NetworkUserMeasurementLocations)
+      .SelectMany(networkUser => networkUser.NetworkUserMeasurementLocations)
       .AnyAsync(
         context.PrimaryKeyEquals<NetworkUserMeasurementLocationEntity>(
           measurementLocationId
@@ -168,7 +186,7 @@ public class AccessQueries(IDbContextFactory<DataDbContext> factory) : IQueries
     ).ToHashSet();
   }
 
-  public async Task<HashSet<string>> AccesibleNetworkUserIdsSet(
+  public async Task<HashSet<string>> AccessibleNetworkUserIdsSet(
     AccessScope scope,
     CancellationToken cancellationToken
   )
@@ -185,7 +203,7 @@ public class AccessQueries(IDbContextFactory<DataDbContext> factory) : IQueries
     ).ToHashSet();
   }
 
-  public async Task<HashSet<NetworkUserEntity>> AccesibleNetworkUserSet(
+  public async Task<HashSet<NetworkUserEntity>> AccessibleNetworkUserSet(
     AccessScope scope,
     CancellationToken cancellationToken
   )

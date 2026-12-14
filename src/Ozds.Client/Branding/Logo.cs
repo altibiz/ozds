@@ -4,14 +4,11 @@ public static class Logo
 {
   private const string Root = "/logo/helb-koncar-main-logo";
 
-  public const string FullWhite =
-    $"{Root}/KONCAR%20Helb%20bijela-cropped.png";
+  public const string FullWhite = $"{Root}/KONCAR%20Helb%20bijela-cropped.png";
 
-  public const string FullBlue =
-    $"{Root}/KONCAR%20Helb%20plava-cropped.png";
+  public const string FullBlue = $"{Root}/KONCAR%20Helb%20plava-cropped.png";
 
-  public const string FullBlack =
-    $"{Root}/KONCAR%20Helb%20crna-cropped.png";
+  public const string FullBlack = $"{Root}/KONCAR%20Helb%20crna-cropped.png";
 
   public const string CompactWhite =
     $"{Root}/KONCAR%20bijela-compact-cropped.png";

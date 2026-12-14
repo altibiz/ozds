@@ -19,7 +19,6 @@ public class UserAccountQueries(
   IOptions<IdentityOptions> options
 ) : IQueries
 {
-
   public async Task<bool> IsSecurityStampCurrent(
     ClaimsPrincipal principal,
     CancellationToken cancellationToken
@@ -36,7 +35,7 @@ public class UserAccountQueries(
     }
 
     return principal.FindFirstValue(
-      options.Value.ClaimsIdentity.SecurityStampClaimType
+        options.Value.ClaimsIdentity.SecurityStampClaimType
       ) == await accounts.GetSecurityStampAsync(account);
   }
 
@@ -65,6 +64,34 @@ public class UserAccountQueries(
     return await context
       .Users.AsNoTracking()
       .FirstOrDefaultAsync(account => account.Id == id, cancellationToken);
+  }
+
+  public async Task<
+    List<(string Id, string Email)>
+  > ReadRepresentativesWithoutAccount(CancellationToken cancellationToken)
+  {
+    await using var context = await factory.CreateDbContextAsync(
+      cancellationToken
+    );
+
+    var representatives = await context
+      .Representatives.AsNoTracking()
+      .Where(representative => !representative.IsDeleted)
+      .Where(representative =>
+        !context.Users.Any(account =>
+          account.Id == EF.Property<string>(representative, "_stringId")
+        )
+      )
+      .Select(representative => new
+      {
+        Id = EF.Property<string>(representative, "_stringId"),
+        representative.PhysicalPerson.Email,
+      })
+      .ToListAsync(cancellationToken);
+
+    return representatives
+      .Select(representative => (representative.Id, representative.Email))
+      .ToList();
   }
 
   public async Task<(List<OzdsAccount> Items, int TotalCount)> ReadAccounts(
@@ -99,13 +126,13 @@ public class UserAccountQueries(
 
     var totalCount = await query.CountAsync(cancellationToken);
 
-    var accounts = await query
+    var queriedAccounts = await query
       .OrderBy(account => account.UserName)
       .Skip(pageNumber * pageSize)
       .Take(pageSize)
       .ToListAsync(cancellationToken);
 
-    return (accounts, totalCount);
+    return (queriedAccounts, totalCount);
   }
 
   public async Task<string?> ReadAuthenticatedAccountId(
@@ -115,11 +142,13 @@ public class UserAccountQueries(
     return await ReadAuthenticatedClaim(ClaimTypes.NameIdentifier);
   }
 
-  public async Task<ClaimsPrincipal?> ReadAuthenticatedPrincipal() {
-
-    // Check for overriden principal service for system actions first
-    if (serviceProvider.GetService<PrincipalOverride>() is { } principalOverride
-      && await principalOverride.Read() is { } overridden)
+  public async Task<ClaimsPrincipal?> ReadAuthenticatedPrincipal()
+  {
+    // Check for overridden principal service for system actions first
+    if (
+      serviceProvider.GetService<PrincipalOverride>() is { } principalOverride
+      && await principalOverride.Read() is { } overridden
+    )
     {
       return overridden;
     }
@@ -127,18 +156,22 @@ public class UserAccountQueries(
     var authenticationStateProvider =
       serviceProvider.GetService<AuthenticationStateProvider>();
 
-    if (authenticationStateProvider is not null) {
+    if (authenticationStateProvider is not null)
+    {
       try
       {
         var authenticationState =
           await authenticationStateProvider.GetAuthenticationStateAsync();
         return authenticationState.User;
       }
-      catch (InvalidOperationException) {
+      catch (InvalidOperationException)
+      {
         // NOTE: omitted operational exception, falls back to HTTP context accessor anyways
       }
     }
-    return serviceProvider.GetService<IHttpContextAccessor>()?.HttpContext?.User;
+    return serviceProvider
+      .GetService<IHttpContextAccessor>()
+      ?.HttpContext?.User;
   }
 
   private async Task<string?> ReadAuthenticatedClaim(string claimType)

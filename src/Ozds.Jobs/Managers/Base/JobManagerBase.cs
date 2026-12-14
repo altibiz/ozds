@@ -175,16 +175,16 @@ public abstract class JobManagerBase<TContext> : IJobManager
   {
     var triggerKeys = CreateTriggerKeys(context);
 
-    var job = CreateJob(context);
-    var triggers = CreateTriggers(context);
-
     var scheduler = await SchedulerFactory.GetScheduler(cancellationToken);
 
-    await scheduler.ScheduleJob(job, triggers, true, cancellationToken);
+    await scheduler.UnscheduleJobs(triggerKeys, cancellationToken);
 
     if (Logger.IsEnabled(LogLevel.Debug))
     {
-      var json = ToJson(triggerKeys, triggers);
+      var json = JsonSerializer.Serialize(
+        triggerKeys,
+        JobManagerBaseExtensions.JsonOptions
+      );
       Logger.LogDebug("Unscheduled job for {TriggerKeys}", json);
     }
   }

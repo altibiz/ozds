@@ -1,8 +1,9 @@
 using System.Threading.RateLimiting;
-using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Microsoft.AspNetCore.RateLimiting;
 using Ozds.Business.Observers.Abstractions;
 using Ozds.Business.Observers.EventArgs;
+using Ozds.Server.Controllers.App;
+using Ozds.Server.Extensions;
 
 namespace Ozds.Server.RateLimiting;
 
@@ -11,33 +12,34 @@ public class LoginRateLimiterPolicy(IAccountPublisher accountPublisher)
 {
   public const string Name = "login";
 
+  private static readonly TimeSpan Window = TimeSpan.FromMinutes(1);
+
+  private static readonly RejectionAuditGate AuditGate = new(Window);
+
   public Func<OnRejectedContext, CancellationToken, ValueTask>? OnRejected =>
     (context, cancellationToken) =>
     {
       context.HttpContext.Response.Headers.RetryAfter = "60";
 
-      accountPublisher.Publish(
-        new AccountEventArgs
-        {
-          Kind = AccountEventKind.SignInThrottled,
-          RemoteIpAddress =
-            context.HttpContext.Connection.RemoteIpAddress?.ToString(),
-        }
-      );
-
-      if (context.HttpContext.Response.HasStarted)
+      if (
+        AuditGate.TryEnter(RateLimitPartitionKeys.RemoteIp(context.HttpContext))
+      )
       {
-        return ValueTask.CompletedTask;
+        accountPublisher.Publish(
+          new AccountEventArgs
+          {
+            Kind = AccountEventKind.SignInThrottled,
+            RemoteIpAddress =
+              context.HttpContext.Connection.RemoteIpAddress?.ToString(),
+          }
+        );
       }
 
-      var tempData = context
-        .HttpContext.RequestServices.GetRequiredService<ITempDataDictionaryFactory>()
-        .GetTempData(context.HttpContext);
-      tempData["Error"] =
-        "Too many sign-in attempts. Please wait a minute and try again.";
-      tempData.Save();
-
-      context.HttpContext.Response.Redirect("/app/auth/login");
+      context.RedirectWithTempData(
+        AppAuthRoutes.LoginPath,
+        AppAuthRoutes.ErrorTempDataKey,
+        context.HttpContext.Translate("-auth-sign-in-throttled-")
+      );
 
       return ValueTask.CompletedTask;
     };
@@ -45,11 +47,11 @@ public class LoginRateLimiterPolicy(IAccountPublisher accountPublisher)
   public RateLimitPartition<string> GetPartition(HttpContext httpContext)
   {
     return RateLimitPartition.GetFixedWindowLimiter(
-      httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+      RateLimitPartitionKeys.RemoteIp(httpContext),
       _ => new FixedWindowRateLimiterOptions
       {
         PermitLimit = 10,
-        Window = TimeSpan.FromMinutes(1),
+        Window = Window,
         QueueLimit = 0,
       }
     );

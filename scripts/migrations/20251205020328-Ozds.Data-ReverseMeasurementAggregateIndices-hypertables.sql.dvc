@@ -4,4 +4,3 @@ outs:
   hash: md5
   path: 
     20251205020328-Ozds.Data-ReverseMeasurementAggregateIndices-hypertables.sql
-  isexec: true

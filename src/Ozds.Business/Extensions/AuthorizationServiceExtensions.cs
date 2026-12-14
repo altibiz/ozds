@@ -13,13 +13,12 @@ public static class AuthorizationServiceExtensions
     this IAuthorizationService authorizationService,
     ClaimsPrincipal principal,
     params RoleModel[] roles
-  ) {
+  )
+  {
     return authorizationService.AuthorizeAsync(
       principal,
       null,
-      new RolesAuthorizationRequirement(
-        roles.Select(r => r.ToClaimValue())
-      )
+      new RolesAuthorizationRequirement(roles.Select(r => r.ToClaimValue()))
     );
   }
 }

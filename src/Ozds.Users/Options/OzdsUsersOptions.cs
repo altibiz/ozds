@@ -9,7 +9,7 @@ public class OzdsUsersOptions
   public bool SeedOnStartup { get; set; } = true;
 }
 
-public sealed record MicrosoftAuthenication(
+public sealed record MicrosoftAuthentication(
   string ClientId,
   string ClientSecret,
   string TenantId
@@ -28,15 +28,21 @@ public class ConfigureOzdsUsersOptions(IConfiguration configuration)
     return configuration.GetValue<bool?>("Ozds:Users:WithAuth") ?? true;
   }
 
-  public static MicrosoftAuthenication? Microsoft(IConfiguration configuration) {
-    var section = configuration.GetSection("Ozds:Users:Authentication:Microsoft");
+  public static MicrosoftAuthentication? Microsoft(IConfiguration configuration)
+  {
+    var section = configuration.GetSection(
+      "Ozds:Users:Authentication:Microsoft"
+    );
 
-    return section.GetValue<string>("ClientId") is { Length: > 0 } clientId
-      && section.GetValue<string>("ClientSecret") is { Length: > 0} clientSecret
-      ? new MicrosoftAuthenication(
+    return
+      section.GetValue<string>("ClientId") is { Length: > 0 } clientId
+      && section.GetValue<string>("ClientSecret")
+        is { Length: > 0 } clientSecret
+      ? new MicrosoftAuthentication(
         clientId,
         clientSecret,
         section.GetValue<string>("TenantId") ?? string.Empty
-      ) : null;
+      )
+      : null;
   }
 }

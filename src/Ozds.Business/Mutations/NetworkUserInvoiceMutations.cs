@@ -32,9 +32,7 @@ public class NetworkUserInvoiceMutations(
     CancellationToken cancellationToken
   )
   {
-    await authorizationGuard.Demand(
-      OzdsPermissions.InvoicesIssue
-    );
+    await authorizationGuard.Demand(OzdsPermissions.InvoicesIssue);
 
     await mutations.UpdateBillId(id, registrationId, cancellationToken);
   }
@@ -46,9 +44,7 @@ public class NetworkUserInvoiceMutations(
     CancellationToken cancellationToken
   )
   {
-    await authorizationGuard.Demand(
-      OzdsPermissions.InvoicesIssue
-    );
+    await authorizationGuard.Demand(OzdsPermissions.InvoicesIssue);
 
     var basis = await billingQueries.ReadInvoiceBasisByNetworkUser(
       networkUserId,
@@ -82,9 +78,7 @@ public class NetworkUserInvoiceMutations(
     CancellationToken cancellationToken
   )
   {
-    await authorizationGuard.Demand(
-      OzdsPermissions.InvoicesIssue
-    );
+    await authorizationGuard.Demand(OzdsPermissions.InvoicesIssue);
 
     var basis = await billingQueries.ReadInvoiceBasisByNetworkUser(
       networkUserId,

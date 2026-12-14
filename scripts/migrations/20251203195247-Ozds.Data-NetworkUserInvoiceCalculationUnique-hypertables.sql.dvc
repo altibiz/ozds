@@ -4,4 +4,3 @@ outs:
   hash: md5
   path: 
     20251203195247-Ozds.Data-NetworkUserInvoiceCalculationUnique-hypertables.sql
-  isexec: true

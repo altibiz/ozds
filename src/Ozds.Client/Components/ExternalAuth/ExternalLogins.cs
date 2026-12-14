@@ -2,7 +2,6 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.WebUtilities;
-using MudBlazor;
 using Ozds.Business.Queries;
 using Ozds.Client.Components.Base;
 using Ozds.Client.State;
@@ -75,8 +74,8 @@ public partial class ExternalLogins : OzdsComponentBase
     var query = QueryHelpers.ParseQuery(new Uri(Navigation.Uri).Query);
 
     Status = query.TryGetValue("linkStatus", out var status)
-    ? status.ToString()
-    : null;
+      ? status.ToString()
+      : null;
 
     Error = query.TryGetValue("linkError", out var error)
       ? error.ToString()
@@ -103,18 +102,6 @@ public partial class ExternalLogins : OzdsComponentBase
       UserState.Account.Id,
       CancellationToken
     );
-  }
-
-  private static string ProviderIcon(string provider)
-  {
-    return provider.ToLowerInvariant() switch
-    {
-      "microsoft" => Icons.Custom.Brands.Microsoft,
-      "github" => Icons.Custom.Brands.GitHub,
-      "stub" => Icons.Material.Filled.Science,
-      "linkedin" => Icons.Custom.Brands.LinkedIn,
-      _ => Icons.Material.Filled.AccountCircle,
-    };
   }
 
   private string ProviderTitle(UserLoginInfo login)

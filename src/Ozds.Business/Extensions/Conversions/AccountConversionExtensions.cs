@@ -41,6 +41,20 @@ public static class AccountConversionExtensions
     };
   }
 
+  public static PasswordResetRequestModel ToModel(
+    this PasswordResetRequestEntity entity
+  )
+  {
+    return new PasswordResetRequestModel(
+      entity.AccountId,
+      entity.Email,
+      entity.Token,
+      entity.HasPassword
+        ? PasswordResetKindModel.Reset
+        : PasswordResetKindModel.Set
+    );
+  }
+
   public static AccountErrorModel ToModel(this AccountErrorEntity entity)
   {
     return new AccountErrorModel(

@@ -95,7 +95,9 @@ public class ReportQueries(
     CancellationToken cancellationToken
   )
   {
-    if (!await resourceAccess.CanReadLocation(locationId, cancellationToken))
+    if (
+      !await resourceAccess.CanReadLocationReport(locationId, cancellationToken)
+    )
     {
       return null;
     }
@@ -123,7 +125,9 @@ public class ReportQueries(
     CancellationToken cancellationToken
   )
   {
-    if (!await resourceAccess.CanReadLocation(locationId, cancellationToken))
+    if (
+      !await resourceAccess.CanReadLocationReport(locationId, cancellationToken)
+    )
     {
       return null;
     }

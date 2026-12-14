@@ -9,6 +9,7 @@ using Ozds.Business.Mutations;
 using Ozds.Business.Observers.Abstractions;
 using Ozds.Business.Observers.EventArgs;
 using Ozds.Data.Entities;
+using Ozds.Server.Extensions;
 
 namespace Ozds.Server.Controllers.App;
 
@@ -194,7 +195,10 @@ public class AppExternalAuthController(
 
     if (remoteError is { Length: > 0 })
     {
-      return RedirectToLogin(returnUrl, "The provider reported an error.");
+      return RedirectToLogin(
+        returnUrl,
+        HttpContext.Translate("-auth-external-provider-error-")
+      );
     }
 
     var info = await signInManager.GetExternalLoginInfoAsync();
@@ -202,7 +206,7 @@ public class AppExternalAuthController(
     {
       return RedirectToLogin(
         returnUrl,
-        "Could not read the external login information."
+        HttpContext.Translate("-auth-external-login-unreadable-")
       );
     }
 
@@ -242,10 +246,11 @@ public class AppExternalAuthController(
     return RedirectToLogin(
       returnUrl,
       result.IsLockedOut
-        ? "Account locked out. Please try again later."
-        : $"That {info.ProviderDisplayName ?? info.LoginProvider} account is "
-          + "not linked to an OZDS account. Sign in with your email address "
-          + "and password, then link it from your account page."
+        ? HttpContext.Translate("-auth-external-locked-out-")
+        : HttpContext.Translate(
+          "-auth-external-not-linked-",
+          info.ProviderDisplayName ?? info.LoginProvider
+        )
     );
   }
 
@@ -297,10 +302,10 @@ public class AppExternalAuthController(
 
   private IActionResult RedirectToLogin(string returnUrl, string error)
   {
-    TempData["Error"] = error;
+    TempData[AppAuthRoutes.ErrorTempDataKey] = error;
 
     return Redirect(
-      $"/app/auth/login?returnUrl={Uri.EscapeDataString(returnUrl)}"
+      $"{AppAuthRoutes.LoginPath}?returnUrl={Uri.EscapeDataString(returnUrl)}"
     );
   }
 }

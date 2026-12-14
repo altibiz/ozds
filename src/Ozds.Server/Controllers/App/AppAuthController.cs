@@ -2,9 +2,11 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
+using Ozds.Business.Models;
 using Ozds.Business.Observers.Abstractions;
 using Ozds.Business.Observers.EventArgs;
 using Ozds.Data.Entities;
+using Ozds.Server.Extensions;
 using Ozds.Server.RateLimiting;
 
 namespace Ozds.Server.Controllers.App;
@@ -17,10 +19,6 @@ public class AppAuthController(
   IAccountPublisher accountPublisher
 ) : Controller
 {
-  private const string FailureMessage =
-    "Invalid email address or password. After several failed attempts an "
-    + "account is locked for 15 minutes.";
-
   private static readonly string DummyPasswordHash =
     new PasswordHasher<OzdsAccount>().HashPassword(
       new OzdsAccount(),
@@ -46,7 +44,10 @@ public class AppAuthController(
       await signInManager.SignOutAsync();
     }
 
-    ViewData["Error"] = TempData["Error"] as string;
+    ViewData["Error"] = TempData[AppAuthRoutes.ErrorTempDataKey] as string;
+    ViewData["Info"] = TempData[AppAuthRoutes.InfoTempDataKey] as string;
+    ViewData["ResetError"] =
+      TempData[AppAuthRoutes.ResetErrorTempDataKey] as string;
     await PopulateLoginView(returnUrl);
     return View();
   }
@@ -56,8 +57,8 @@ public class AppAuthController(
   [ValidateAntiForgeryToken]
   [EnableRateLimiting(LoginRateLimiterPolicy.Name)]
   public async Task<IActionResult> Login(
-    [FromForm] string email,
-    [FromForm] string password,
+    [FromForm] string? email,
+    [FromForm] string? password,
     [FromForm] bool rememberMe = false,
     [FromQuery] string returnUrl = "/"
   )
@@ -65,6 +66,15 @@ public class AppAuthController(
     if (!Url.IsLocalUrl(returnUrl))
     {
       returnUrl = "/";
+    }
+
+    if (
+      email is not { Length: > 0 and <= AccountModel.MaxEmailLength }
+      || string.IsNullOrEmpty(password)
+    )
+    {
+      Publish(AccountEventKind.SignInFailed);
+      return await Failed(returnUrl);
     }
 
     if (await userManager.FindByEmailAsync(email) is not { } account)
@@ -105,38 +115,6 @@ public class AppAuthController(
     return await Failed(returnUrl);
   }
 
-  private void Publish(
-    AccountEventKind kind,
-    string? email = null,
-    string? accountId = null
-  )
-  {
-    accountPublisher.Publish(
-      new AccountEventArgs
-      {
-        Kind = kind,
-        AccountId = accountId,
-        Email = email,
-        RemoteIpAddress = HttpContext.Connection.RemoteIpAddress?.ToString(),
-      }
-    );
-  }
-
-  private async Task<IActionResult> Failed(string returnUrl)
-  {
-    ViewData["Error"] = FailureMessage;
-    await PopulateLoginView(returnUrl);
-    return View("Login");
-  }
-
-  private async Task PopulateLoginView(string returnUrl)
-  {
-    ViewData["ReturnUrl"] = returnUrl;
-    ViewData["Providers"] = (
-      await signInManager.GetExternalAuthenticationSchemesAsync()
-    ).ToList();
-  }
-
   [HttpPost]
   [Route("logout")]
   [Authorize]
@@ -164,5 +142,37 @@ public class AppAuthController(
     return LocalRedirect(
       $"/app/{AppIndexController.LocalStorageCulture}/access-denied"
     );
+  }
+
+  private void Publish(
+    AccountEventKind kind,
+    string? email = null,
+    string? accountId = null
+  )
+  {
+    accountPublisher.Publish(
+      new AccountEventArgs
+      {
+        Kind = kind,
+        AccountId = accountId,
+        Email = email,
+        RemoteIpAddress = HttpContext.Connection.RemoteIpAddress?.ToString(),
+      }
+    );
+  }
+
+  private async Task<IActionResult> Failed(string returnUrl)
+  {
+    ViewData["Error"] = HttpContext.Translate("-auth-sign-in-failed-");
+    await PopulateLoginView(returnUrl);
+    return View("Login");
+  }
+
+  private async Task PopulateLoginView(string returnUrl)
+  {
+    ViewData["ReturnUrl"] = returnUrl;
+    ViewData["Providers"] = (
+      await signInManager.GetExternalAuthenticationSchemesAsync()
+    ).ToList();
   }
 }

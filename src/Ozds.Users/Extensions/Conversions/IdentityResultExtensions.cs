@@ -48,6 +48,8 @@ internal static class IdentityResultExtensions
         AccountErrorKind.PasswordRequiresLower,
       nameof(IdentityErrorDescriber.PasswordRequiresUpper) =>
         AccountErrorKind.PasswordRequiresUpper,
+      nameof(IdentityErrorDescriber.InvalidToken) =>
+        AccountErrorKind.InvalidToken,
       _ => AccountErrorKind.Unknown,
     };
   }
