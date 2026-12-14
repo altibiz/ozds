@@ -64,6 +64,8 @@ and adheres to [Semantic Versioning](https://semver.org/).
   in `/home/playwright-browsers`
 - `lfs` just recipe split into `lfs-addonly` and `lfs`
 - Commented out the translation step in the `generate` workflow
+- `generate` workflow pushes with the `GENERATE_PUSH_TOKEN` secret instead of a
+  personal token
 - Fix, PDF documents were misaligned and offset on export
 - Fix, full-screen navigation drawer leaked onto the page on scaled viewports
 - Fix, messenger push failure notifications had no title
