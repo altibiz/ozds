@@ -190,9 +190,24 @@
     "hash": "sha256-pWRZ4ZEDmljvUsfm0lFRoniDmAGnap2SlbgviuBSChE="
   },
   {
-    "pname": "Microsoft.AspNetCore.Authentication.OpenIdConnect",
+    "pname": "Microsoft.AspNetCore.Authentication.Facebook",
     "version": "8.0.17",
-    "hash": "sha256-gEgL2CJl2NqI0WA6P7dukowBYuhKBjUn0OoViWFuRU4="
+    "hash": "sha256-ml7ZHohI5G1r0FmfRh6MVe3c7k+Y5nqBxBwD4J238IU="
+  },
+  {
+    "pname": "Microsoft.AspNetCore.Authentication.Google",
+    "version": "8.0.17",
+    "hash": "sha256-bFwrIlHPxXIfnS4sad/RAEnTmfg0EHCMmzGfQ6Fs/IU="
+  },
+  {
+    "pname": "Microsoft.AspNetCore.Authentication.MicrosoftAccount",
+    "version": "8.0.17",
+    "hash": "sha256-nfPu5RJZVp/hzCgLa+FrdGEaPdyOQnOhLgRMIJ7QsSw="
+  },
+  {
+    "pname": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+    "version": "8.0.17",
+    "hash": "sha256-0Jk+Yz0JoZSL27LuBax9Mn8Mrg0VIZ59r66XDFduPGk="
   },
   {
     "pname": "Microsoft.Azure.Amqp",
@@ -271,6 +286,11 @@
   },
   {
     "pname": "Microsoft.EntityFrameworkCore",
+    "version": "8.0.17",
+    "hash": "sha256-6f2IXeC0yCRELBjq99gw83whWOJ4/85mHzkHCqT2RRQ="
+  },
+  {
+    "pname": "Microsoft.EntityFrameworkCore",
     "version": "8.0.2",
     "hash": "sha256-PL4LwpXFSCxerFcPtAjTmQ8i+VKyfYvAmpDmK9aWDSc="
   },
@@ -286,8 +306,28 @@
   },
   {
     "pname": "Microsoft.EntityFrameworkCore.Abstractions",
+    "version": "8.0.17",
+    "hash": "sha256-Rx6S8YrfR1yc41AkdcThGzlfhqvti6ow2Ne3n0M5L5w="
+  },
+  {
+    "pname": "Microsoft.EntityFrameworkCore.Abstractions",
+    "version": "8.0.3",
+    "hash": "sha256-88mQ3G+i2jsvhlQx5yn+mF3EC1fj2W7V9JEhGUAjAFM="
+  },
+  {
+    "pname": "Microsoft.EntityFrameworkCore.Abstractions",
     "version": "8.0.4",
     "hash": "sha256-ywVWOje6duVcJ8gSSC5HER2UO0mAzfg6VMtqloRmQfc="
+  },
+  {
+    "pname": "Microsoft.EntityFrameworkCore.Analyzers",
+    "version": "8.0.17",
+    "hash": "sha256-e3RbRQHsP2J1SDcvjqSiiVfJ3M0nvGxhgfxqxH12cKk="
+  },
+  {
+    "pname": "Microsoft.EntityFrameworkCore.Analyzers",
+    "version": "8.0.3",
+    "hash": "sha256-cjAzP+epezvxdHGPmg36m7RNPc1rO5+6FLAHjaSwRFU="
   },
   {
     "pname": "Microsoft.EntityFrameworkCore.Analyzers",
@@ -313,6 +353,11 @@
     "pname": "Microsoft.EntityFrameworkCore.Relational",
     "version": "8.0.0",
     "hash": "sha256-ga+Qp4dZpmxVEmIIn8AcC92HrhVQBaDICyHqE87s+lk="
+  },
+  {
+    "pname": "Microsoft.EntityFrameworkCore.Relational",
+    "version": "8.0.17",
+    "hash": "sha256-qkPA05jmdl09aGb2tpYhnmuAQ65zGC9qQth7CVwUhbI="
   },
   {
     "pname": "Microsoft.EntityFrameworkCore.Relational",
@@ -386,11 +431,6 @@
   },
   {
     "pname": "Microsoft.IdentityModel.Abstractions",
-    "version": "7.1.2",
-    "hash": "sha256-QN2btwsc8XnOp8RxwSY4ntzpqFIrWRZg6ZZEGBZ6TQY="
-  },
-  {
-    "pname": "Microsoft.IdentityModel.Abstractions",
     "version": "8.14.0",
     "hash": "sha256-bkCuz1Wj56N+LHWLvHKLcCtIRqBK+3k5vD2qfB7xXKk="
   },
@@ -400,19 +440,9 @@
     "hash": "sha256-yqouDt+bjNFhAA4bPXLoRRSXAZ07idIZ8xvThJDeDxE="
   },
   {
-    "pname": "Microsoft.IdentityModel.JsonWebTokens",
-    "version": "7.1.2",
-    "hash": "sha256-kVTS9i3khR7/0JBk52jzv4FUmBsbqntqVyqkDA/APvk="
-  },
-  {
     "pname": "Microsoft.IdentityModel.Logging",
     "version": "6.35.0",
     "hash": "sha256-mpaoCmRwD6+3OLK3xOA8uw3QsQCUexpjSgpg65N60Zs="
-  },
-  {
-    "pname": "Microsoft.IdentityModel.Logging",
-    "version": "7.1.2",
-    "hash": "sha256-6M7Y1u2cBVsO/dP+qrgkMLisXbZgMgyWoRs5Uq/QJ/o="
   },
   {
     "pname": "Microsoft.IdentityModel.Protocols",
@@ -420,29 +450,14 @@
     "hash": "sha256-qcS6GPdbMrjq5e/pKFKBSc+1CafU8TsINaVvK2QYvwQ="
   },
   {
-    "pname": "Microsoft.IdentityModel.Protocols",
-    "version": "7.1.2",
-    "hash": "sha256-6OXP0vQ6bQ3Xvj3I73eqng6NqqMC4htWKuM8cchZhWI="
-  },
-  {
     "pname": "Microsoft.IdentityModel.Protocols.OpenIdConnect",
     "version": "6.35.0",
     "hash": "sha256-G9a7NBa88COg437cWoasqFv+j+doJ7033ytvb9lCfc4="
   },
   {
-    "pname": "Microsoft.IdentityModel.Protocols.OpenIdConnect",
-    "version": "7.1.2",
-    "hash": "sha256-cAwwCti+/ycdjqNy8PrBNEeuF7u5gYtCX8vBb2qIKRs="
-  },
-  {
     "pname": "Microsoft.IdentityModel.Tokens",
     "version": "6.35.0",
     "hash": "sha256-rdiQoREUyKGopmLtFcMrHamRi0D/3bwJ+u60Qj8rxis="
-  },
-  {
-    "pname": "Microsoft.IdentityModel.Tokens",
-    "version": "7.1.2",
-    "hash": "sha256-qf8y8KCo1ysrK+jCrnR+ARHwlfMWPXLxe7a41FVg4OA="
   },
   {
     "pname": "Microsoft.OpenApi",
@@ -486,8 +501,8 @@
   },
   {
     "pname": "MySqlConnector",
-    "version": "2.3.5",
-    "hash": "sha256-Ol+Sm4YA5723Iq62RzVV8SV7vNW4Xc/Uuy1x8P+SU2c="
+    "version": "2.6.2",
+    "hash": "sha256-PYdY0p0rGaXvqfeM+snK6CSocKr4ji463EC8483ax0g="
   },
   {
     "pname": "NetTopologySuite",
@@ -513,11 +528,6 @@
     "pname": "Newtonsoft.Json",
     "version": "13.0.3",
     "hash": "sha256-hy/BieY4qxBWVVsDqqOPaLy1QobiIapkbrESm6v2PHc="
-  },
-  {
-    "pname": "Novell.Directory.Ldap.NETStandard",
-    "version": "3.6.0",
-    "hash": "sha256-gXJimDjCeWzBOdrVBm/OTyHPcA5i+Q+/HqK6ZatiYrA="
   },
   {
     "pname": "Npgsql",
@@ -675,11 +685,6 @@
     "hash": "sha256-ODv81KABKCayVipP+ONCw2GV/vxAHXdigTzPWGt2nmU="
   },
   {
-    "pname": "System.IdentityModel.Tokens.Jwt",
-    "version": "7.1.2",
-    "hash": "sha256-EBVWd0gyU8QM23xclTQAHE/yGbXvHKqZfZ80b1VHuiU="
-  },
-  {
     "pname": "System.Interactive.Async",
     "version": "7.0.0",
     "hash": "sha256-s3wva/HMTPiTRhoo93z16/XB7xjBu72dudIUNPbalOE="
@@ -706,8 +711,8 @@
   },
   {
     "pname": "System.Security.Cryptography.Pkcs",
-    "version": "10.0.0",
-    "hash": "sha256-d3sLG+LZ3+N/h/6gdJcVKOgbBO6wYb66NfXalAEDqnE="
+    "version": "10.0.14",
+    "hash": "sha256-k1RCkYhTIV19QLXvWUCnZKQ4f0+YVK4nAJLjSSxQ2aI="
   },
   {
     "pname": "System.Security.Cryptography.ProtectedData",

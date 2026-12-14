@@ -117,8 +117,8 @@ PostgreSQL (with TimescaleDB for time-series), and serves a Blazor web UI.
   before DB upsert, because TimescaleDB continuous aggregates require a paid
   license).
 - **`Conversion`** — converters between: DB entities ↔ business models
-  (`AgnosticModelEntityConverter`), push requests ↔ measurements, measurements →
-  aggregates.
+  (`AgnosticModelEntityConverter`), push requests ↔ measurements, measurements
+  → aggregates.
 - **`Finance`** — billing: `NetworkUserInvoiceCalculator` →
   `AgnosticNetworkUserCalculationCalculator` →
   `AgnosticCalculationItemCalculator`.
