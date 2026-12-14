@@ -66,8 +66,8 @@ and adheres to [Semantic Versioning](https://semver.org/).
 - Commented out the translation step in the `generate` workflow
 - `generate` workflow pushes with the `GENERATE_PUSH_TOKEN` secret instead of a
   personal token
-- `check` workflow frees runner disk space before building, so tests no longer
-  run out of space
+- `check` workflow frees runner disk space and pulls the TimescaleDB test image
+  once before tests, instead of every parallel test pulling it at the same time
 - Fix, PDF documents were misaligned and offset on export
 - Fix, full-screen navigation drawer leaked onto the page on scaled viewports
 - Fix, messenger push failure notifications had no title
