@@ -318,7 +318,7 @@ and adheres to [Semantic Versioning](https://semver.org/).
   mapped records without titles
 - update dotnet repl tool
 
-## [1.8.0] - 2025-02-19
+## [1.8.0] - 2026-02-19
 
 ### Added
 
@@ -926,8 +926,8 @@ and adheres to [Semantic Versioning](https://semver.org/).
 [1.8.3]: https://github.com/altibiz/ozds/compare/1.8.2...1.8.3
 [1.8.2]: https://github.com/altibiz/ozds/compare/1.8.1...1.8.2
 [1.8.1]: https://github.com/altibiz/ozds/compare/1.8.0...1.8.1
-[1.8.0]: https://github.com/altibiz/ozds/compare/1.7.1...1.8.0
-[1.7.1]: https://github.com/altibiz/ozds/compare/1.7.0...1.7.1
+[1.8.0]: https://github.com/altibiz/ozds/compare/eea0905c...1.8.0
+[1.7.1]: https://github.com/altibiz/ozds/compare/1.7.0...eea0905c
 [1.7.0]: https://github.com/altibiz/ozds/compare/1.6.1...1.7.0
 [1.6.1]: https://github.com/altibiz/ozds/compare/1.6.0...1.6.1
 [1.6.0]: https://github.com/altibiz/ozds/compare/1.5.1...1.6.0
