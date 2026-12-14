@@ -18,6 +18,8 @@ public class OzdsJobsOptions
 public class OzdsJobsArchivalOptions
 {
   public string DailyMeasurementDeletionCron { get; set; } = "0 0 0 * * ?"; // NOTE: on the first second of every day
+
+  public string DailyTokenCleanupCron { get; set; } = "0 30 0 * * ?";
 }
 
 public class OzdsJobsBillingOptions

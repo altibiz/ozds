@@ -1,3 +1,4 @@
+using Ozds.Business.Authorization;
 using Ozds.Business.Conversion;
 using Ozds.Business.Models;
 using Ozds.Business.Models.Base;
@@ -10,7 +11,8 @@ namespace Ozds.Business.Queries;
 
 public class AnalysisQueries(
   DataAnalysisQueries queries,
-  ModelEntityConverter modelEntityConverter
+  ModelEntityConverter modelEntityConverter,
+  AccessScopeProvider accessScopeProvider
 ) : IQueries
 {
   public async Task<List<AnalysisBasisModel>> ReadByLocationIdAndRepresentative(
@@ -21,12 +23,15 @@ public class AnalysisQueries(
     CancellationToken cancellationToken
   )
   {
+    var scope = await accessScopeProvider.Current();
+
     var representativeEntity = representative is null
       ? null
       : modelEntityConverter.ToEntity<RepresentativeEntity>(representative);
 
     var entities = await queries.ReadByLocationIdAndRepresentative(
       locationId,
+      scope,
       representativeEntity,
       fromDate,
       toDate,

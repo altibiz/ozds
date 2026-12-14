@@ -21,6 +21,12 @@
     <PackageReference Include="Altibiz.DependencyInjection.Extensions" />
     <PackageReference Include="Azure.Identity" />
     <PackageReference Include="HtmlSanitizer" />
+    <PackageReference Include="MySqlConnector" />
     <PackageReference Include="System.Linq.Async" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Authorization\Policies\Requirements\" />
   </ItemGroup>
 </Project>

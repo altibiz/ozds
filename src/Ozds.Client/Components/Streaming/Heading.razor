@@ -6,46 +6,52 @@
 
 @if (State is LoadingTitleState { LoadingState: { } LoadingState })
 {
-  if (LoadingState.Stage == LoadingStage.Created)
-  {
-    if (LoadingState.ObjectValue is IIdentifiable identifiable)
+    if (LoadingState.Stage == LoadingStage.Created)
     {
-      <MudText Typo="Typo.h5">@Translate("New") @Translate(LoadingState.Type): @identifiable.Title</MudText>
+        if (LoadingState.ObjectValue is IIdentifiable identifiable)
+        {
+            <MudText Typo="Typo.h5">@Translate("New") @Translate(LoadingState.Type): @identifiable.Title</MudText>
+        }
+        else
+        {
+            <MudText Typo="Typo.h5">@Translate("New") @Translate(LoadingState.Type)</MudText>
+        }
     }
-    else
+    else if (LoadingState.Stage == LoadingStage.Found)
     {
-      <MudText Typo="Typo.h5">@Translate("New") @Translate(LoadingState.Type)</MudText>
+        if (LoadingState.ObjectValue is IIdentifiable identifiable)
+        {
+            <MudText Typo="Typo.h5">@Translate(LoadingState.Type): @identifiable.Title</MudText>
+        }
+        else
+        {
+            <MudText Typo="Typo.h5">@Translate(LoadingState.Type)</MudText>
+        }
     }
-  }
-  else if (LoadingState.Stage == LoadingStage.Found)
-  {
-    if (LoadingState.ObjectValue is IIdentifiable identifiable)
+    else if (LoadingState.Stage == LoadingStage.Loading)
     {
-      <MudText Typo="Typo.h5">@Translate(LoadingState.Type): @identifiable.Title</MudText>
+        <MudText Typo="Typo.h5">
+            @Translate("Loading") @(Translate(LoadingState.Type) + "...")
+        </MudText>
     }
-    else
+    else if (LoadingState.Stage == LoadingStage.Unauthorized)
     {
-      <MudText Typo="Typo.h5">@Translate(LoadingState.Type)</MudText>
+      <MudText Typo="Typo.h5">
+        @Translate("Unauthorized")
+      </MudText>
     }
-  }
-  else if (LoadingState.Stage == LoadingStage.Loading)
-  {
-    <MudText Typo="Typo.h5">
-      @Translate("Loading") @(Translate(LoadingState.Type) + "...")
-    </MudText>
-  }
-  else if (LoadingState.Stage == LoadingStage.Unfound)
-  {
-    <MudText Typo="Typo.h5">
-      @Translate(LoadingState.Type) @Translate("not found")
-    </MudText>
-  }
-  else if (LoadingState.Stage == LoadingStage.Error)
-  {
-    <MudText Typo="Typo.h5">
-      @Translate("Error loading") @Translate(LoadingState.Type)
-    </MudText>
-  }
+    else if (LoadingState.Stage == LoadingStage.Unfound)
+    {
+        <MudText Typo="Typo.h5">
+            @Translate(LoadingState.Type) @Translate("not found")
+        </MudText>
+    }
+    else if (LoadingState.Stage == LoadingStage.Error)
+    {
+        <MudText Typo="Typo.h5">
+            @Translate("Error loading") @Translate(LoadingState.Type)
+        </MudText>
+    }
 
   return;
 }

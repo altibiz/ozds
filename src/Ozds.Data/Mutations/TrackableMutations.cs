@@ -16,6 +16,7 @@ public class TrackableMutations(IDbContextFactory<DataDbContext> factory)
     await using var context = await factory.CreateDbContextAsync(
       cancellationToken
     );
+
     context.Add(entity);
     await context.SaveChangesAsync(cancellationToken);
   }

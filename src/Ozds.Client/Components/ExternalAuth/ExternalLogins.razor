@@ -1,0 +1,228 @@
+@namespace Ozds.Client.Components.ExternalAuth
+@using MudBlazor
+@inherits Ozds.Client.Components.Base.OzdsComponentBase
+
+<MudPaper Class="pa-6 mt-6" Elevation="0" Outlined="true">
+  <div class="d-flex flex-row align-center justify-space-between gap-4">
+    <div class="d-flex flex-row align-center gap-2">
+      <MudIcon Icon="@Icons.Material.Filled.Link" Color="Color.Primary"/>
+      <MudText Typo="Typo.h5">
+        @Translate("Linked accounts")
+      </MudText>
+    </div>
+  </div>
+
+  @if (Status is { Length: > 0 } status)
+  {
+    <MudAlert Severity="Severity.Success" Dense="true" Class="mt-4">
+      @status
+    </MudAlert>
+  }
+
+  @if (Error is { Length: > 0 } error)
+  {
+    <MudAlert Severity="Severity.Error" Dense="true" Class="mt-4">
+      @error
+    </MudAlert>
+  }
+
+  @if (Logins is null)
+  {
+    <div class="d-flex flex-row align-center gap-2 mt-6">
+      <MudProgressCircular Indeterminate="true" Size="Size.Small"/>
+      <MudText Typo="Typo.body2" Class="mud-text-secondary">
+        @Translate("Loading sign-in methods")
+      </MudText>
+    </div>
+  }
+  else
+  {
+    <MudDivider Class="my-4"/>
+
+    @if (Logins.Count is 0)
+    {
+      <div
+        class="d-flex flex-column align-center justify-center gap-2 py-6 rounded"
+        style="border: 1px dashed var(--mud-palette-lines-default);">
+        <MudIcon
+          Icon="@Icons.Material.Outlined.LinkOff"
+          Size="Size.Large"
+          Class="mud-text-disabled"/>
+        <MudText Typo="Typo.body2" Class="mud-text-secondary">
+          @Translate("No external accounts are linked yet")
+        </MudText>
+      </div>
+    }
+    else
+    {
+      <MudText Typo="Typo.h6">
+        @Translate("Currently linked")
+      </MudText>
+
+      @for (var index = 0; index < Logins.Count; index++)
+      {
+        var login = Logins[index];
+
+        @if (index > 0)
+        {
+          <MudDivider/>
+        }
+
+        <div class="d-flex flex-row align-center gap-4 py-3">
+          <MudIcon
+            Icon="@ExternalProviderIcons.For(login.LoginProvider)"
+            Class="mud-text-secondary"/>
+
+          <div class="d-flex flex-column flex-grow-1" style="min-width: 0;">
+            <div class="d-flex flex-row align-center flex-wrap gap-2">
+              <MudText Typo="Typo.body1">
+                @ProviderTitle(login)
+              </MudText>
+
+              @if (IsOnlySignInMethod)
+              {
+                <MudChip
+                  T="string"
+                  Size="Size.Small"
+                  Color="Color.Warning"
+                  Variant="Variant.Text"
+                  Icon="@Icons.Material.Filled.Key"
+                  Class="ma-0">
+                  @Translate("Only sign-in method")
+                </MudChip>
+              }
+
+              @if (!IsProviderAvailable(login))
+              {
+                <MudTooltip
+                  Text="@UnavailableProviderHint"
+                  Placement="Placement.Bottom">
+                  <MudChip
+                    T="string"
+                    Size="Size.Small"
+                    Color="Color.Default"
+                    Variant="Variant.Outlined"
+                    Icon="@Icons.Material.Filled.ErrorOutline"
+                    Class="ma-0">
+                    @Translate("Unavailable")
+                  </MudChip>
+                </MudTooltip>
+              }
+            </div>
+
+            <MudTooltip Text="@login.ProviderKey" Placement="Placement.Bottom">
+              <MudText Typo="Typo.caption" Class="mud-text-secondary">
+                @ProviderDetails(login)
+              </MudText>
+            </MudTooltip>
+          </div>
+
+          @if (CanUnlink)
+          {
+            <MudForm method="post" action="/app/auth/external/unlink">
+              <input
+                type="hidden"
+                name="__RequestVerificationToken"
+                value="@UserState.LogoutToken"/>
+              <input
+                type="hidden"
+                name="provider"
+                value="@login.LoginProvider"/>
+              <input
+                type="hidden"
+                name="providerKey"
+                value="@login.ProviderKey"/>
+              <input type="hidden" name="returnUrl" value="@ReturnUrl"/>
+              <MudButton
+                ButtonType="ButtonType.Submit"
+                Variant="Variant.Outlined"
+                Color="Color.Error"
+                Size="Size.Small"
+                StartIcon="@Icons.Material.Filled.LinkOff"
+                DropShadow="false"
+                Ripple="false">
+                @Translate("Unlink")
+              </MudButton>
+            </MudForm>
+          }
+        </div>
+      }
+
+      @if (!CanUnlink)
+      {
+        <MudAlert
+          Severity="Severity.Info"
+          Variant="Variant.Text"
+          Dense="true"
+          Class="mt-3">
+          @UnlinkBlockedHint
+        </MudAlert>
+      }
+    }
+
+    <MudDivider Class="my-4"/>
+
+    <MudText Typo="Typo.h6">
+      @Translate("Available providers")
+    </MudText>
+
+    @if (!LinkableProviders.Any())
+    {
+      <MudText Typo="Typo.body2" Class="mud-text-secondary py-3">
+        @(Providers.Count is 0
+          ? Translate("No external providers are configured on this server")
+          : Translate("Every available provider is already linked"))
+      </MudText>
+    }
+    else
+    {
+      @foreach (var provider in LinkableProviders)
+      {
+        <MudForm
+          method="post"
+          action="/app/auth/external/link"
+          Class="d-flex flex-row align-center gap-4 py-3">
+          <input
+            type="hidden"
+            name="__RequestVerificationToken"
+            value="@UserState.LogoutToken"/>
+          <input type="hidden" name="provider" value="@provider.Name"/>
+          <input type="hidden" name="returnUrl" value="@ReturnUrl"/>
+
+          <MudIcon
+            Icon="@ExternalProviderIcons.For(provider.Name)"
+            Class="mud-text-secondary"/>
+
+          <MudText Typo="Typo.body1" Class="flex-grow-1">
+            @(provider.DisplayName ?? provider.Name)
+          </MudText>
+
+          <MudButton
+            ButtonType="ButtonType.Submit"
+            Variant="Variant.Filled"
+            Color="Color.Primary"
+            Size="Size.Small"
+            StartIcon="@Icons.Material.Filled.AddLink"
+            DropShadow="false"
+            Ripple="false">
+            @Translate("Link")
+          </MudButton>
+        </MudForm>
+      }
+    }
+
+    <MudDivider Class="my-4"/>
+
+    <div class="d-flex flex-row align-center gap-2">
+      <MudIcon
+        Icon="@Icons.Material.Filled.Password"
+        Size="Size.Small"
+        Color="@(HasPassword ? Color.Success : Color.Warning)"/>
+      <MudText Typo="Typo.caption" Class="mud-text-secondary">
+        @(HasPassword
+          ? Translate("Password sign-in is enabled for this account")
+          : Translate("This account has no password set"))
+      </MudText>
+    </div>
+  }
+</MudPaper>

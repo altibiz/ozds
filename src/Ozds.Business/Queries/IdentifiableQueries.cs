@@ -1,3 +1,4 @@
+using Ozds.Business.Authorization;
 using Ozds.Business.Conversion;
 using Ozds.Business.Models.Abstractions;
 using Ozds.Business.Queries.Abstractions;
@@ -13,7 +14,8 @@ public class IdentifiableQueries(
   ModelEntityConverter modelEntityConverter,
   CachingIdentifiableMutations cachingMutations,
   CachingIdentifiableQueries cachingQueries,
-  ModelCachingEntityConverter modelCachingEntityConverter
+  ModelCachingEntityConverter modelCachingEntityConverter,
+  ResourceAccess resourceAccess
 ) : IQueries
 {
   public async Task<T?> ReadById<T>(
@@ -27,6 +29,24 @@ public class IdentifiableQueries(
   }
 
   public async Task<object?> ReadById(
+    Type modelType,
+    string id,
+    CancellationToken cancellationToken
+  )
+  {
+    var model = await ReadByIdUnchecked(modelType, id, cancellationToken);
+    if (
+      model is null
+      || !await resourceAccess.CanRead(model, cancellationToken)
+    )
+    {
+      return default;
+    }
+
+    return model;
+  }
+
+  private async Task<object?> ReadByIdUnchecked(
     Type modelType,
     string id,
     CancellationToken cancellationToken

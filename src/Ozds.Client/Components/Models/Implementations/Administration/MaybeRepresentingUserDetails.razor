@@ -1,14 +1,13 @@
 @namespace Ozds.Client.Components.Models.Implementations.Administration
 @using MudBlazor
+@using Ozds.Business.Models.Enums
 @inherits Ozds.Client.Components.Models.Base.OzdsDetailsComponentBase<Ozds.Business.Models.Composite.MaybeRepresentingUserModel>
 
 <MudText Typo="Typo.h5">
-  @Model.User.Name
+  @(Model.Representative?.PhysicalPerson.Name ?? Model.Account.Email)
 </MudText>
 
-@Field(x => x.User.Id)
-
-@Field(x => x.User.Email)
+@Field(x => x.Account.Email)
 
 @if (Model.Representative is { } representative)
 {
@@ -16,7 +15,10 @@
 
   @Field(x => x.Representative!.Role)
 
-  @Field(x => x.Representative!.Topics)
+  @if (representative.Role is RoleModel.OperatorRepresentative)
+  {
+    @Field(x => x.Representative!.Topics)
+  }
 }
 else
 {

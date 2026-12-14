@@ -24,8 +24,8 @@ public partial class RepresentativeStateProvider : OzdsComponentBase
     var representativeQueries =
       ScopedServices.GetRequiredService<RepresentativeQueries>();
 
-    var representative = await representativeQueries.ReadRepresentativeByUserId(
-      UserState.User.Id,
+    var representative = await representativeQueries.ReadRepresentativeById(
+      UserState.Account.Id,
       CancellationToken
     );
     if (representative is null)

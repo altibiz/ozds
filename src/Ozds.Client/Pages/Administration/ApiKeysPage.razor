@@ -6,10 +6,8 @@
 Order = 3,
 Title = "API keys",
 Icon = Icons.Material.Filled.Key,
-Parent = typeof(AdministrationPage),
-Allows = [
-RoleModel.OperatorRepresentative
-])]
+Parent = typeof(AdministrationPage))]
+@attribute [AuthorizeRoles(RoleModel.OperatorRepresentative)]
 @using Ozds.Business.Models
 @using Ozds.Client.Attributes
 @using Ozds.Client.Components.Streaming

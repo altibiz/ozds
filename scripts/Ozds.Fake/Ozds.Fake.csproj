@@ -16,6 +16,7 @@
   <ItemGroup>
     <PackageReference Include="Azure.Identity" />
     <PackageReference Include="CsvHelper" />
+    <PackageReference Include="MySqlConnector" />
     <PackageReference Include="System.Linq.Async" />
     <PackageReference Include="CommandLineParser" />
     <PackageReference Include="Altibiz.DependencyInjection.Extensions" />
@@ -26,5 +27,6 @@
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
     <PackageReference Include="EFCore.NamingConventions" />
     <PackageReference Include="Bogus" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
   </ItemGroup>
 </Project>

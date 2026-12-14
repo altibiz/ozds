@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Ozds.Business.Authorization;
 using Ozds.Business.Models.Enums;
 using Ozds.Business.Mutations;
 using Ozds.Business.Queries;
@@ -19,6 +20,10 @@ public class AppReportController(
 {
   [HttpGet]
   [Route("location-energy-card/{culture}/{locationId}/{year:int}/{month:int}")]
+  [AuthorizeRoles(
+    RoleModel.OperatorRepresentative,
+    RoleModel.LocationRepresentative
+  )]
   public async Task<IActionResult> LocationEnergyCard(
     CultureInfo culture,
     string locationId,
@@ -63,6 +68,10 @@ public class AppReportController(
   [HttpGet]
   [Route(
     "shortened-location-energy-card/{culture}/{locationId}/{year:int}/{month:int}"
+  )]
+  [AuthorizeRoles(
+    RoleModel.OperatorRepresentative,
+    RoleModel.LocationRepresentative
   )]
   public async Task<IActionResult> ShortenedLocationEnergyCard(
     CultureInfo culture,
@@ -287,6 +296,7 @@ public class AppReportController(
 
   [HttpGet]
   [Route("meter-accounting-period/{culture}/{meterId}/{year:int}/{month:int}")]
+  [AuthorizeRoles(RoleModel.OperatorRepresentative)]
   public async Task<IActionResult> MeterAccountingPeriod(
     CultureInfo culture,
     string meterId,
@@ -333,6 +343,7 @@ public class AppReportController(
   [Route(
     "meter-load-curve/{culture}/{meterId}/{obisString}/{year:int}/{month:int}"
   )]
+  [AuthorizeRoles(RoleModel.OperatorRepresentative)]
   public async Task<IActionResult> MeterLoadCurve(
     CultureInfo culture,
     string meterId,

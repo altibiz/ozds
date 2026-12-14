@@ -9,59 +9,79 @@ and adheres to [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+### Added
+
+- ASP.NET Core Identity accounts (`OzdsAccount`) in `DataDbContext`, linked to
+  representatives (`IdentityAccountsAdded` migration)
+- Email and password sign-in with "Remember me", lockout after 5 failed attempts
+  and session revalidation every 5 minutes
+- Microsoft account sign-in (`Ozds:Users:Authentication:Microsoft`) and a stub
+  provider for development
+- Linking and unlinking external providers on the account page, with provider
+  icons on the sign-in and account pages
+- Password reset by email with single-use links valid for one hour, built from
+  the new `Ozds:Business:BaseUrl` setting (`TokensAdded` migration)
+- Password reset, set and updated emails in Croatian and English
+- HR/EN language select on the sign-in and password reset pages
+- Sign-in and password reset hardening: rate limits, email length limit, at most
+  one reset link per account every five minutes and reset requests that don't
+  reveal whether an email is registered
+- Account audit events for sign-ins, sign-outs, password and account changes
+- Account creation and password changes on the users pages
+- `AccountBackfillService` creates password-less accounts for existing
+  representatives on startup, so they can set a password via "Forgot password"
+- Development accounts seeded on startup (`Ozds:Users:SeedOnStartup`)
+- Daily cleanup of expired and used tokens
+  (`Ozds:Jobs:Archival:DailyTokenCleanupCron`)
+- Row-level access: representatives only see the locations, network users,
+  invoices, reports and documents they represent
+- Permission policies and role-gated pages and navigation, with an access-denied
+  page and not-authorized screens
+- System principal for background jobs, reactors and scripts
+- New KONČAR HELB logo, favicon and user avatar
+- `remove-isexec` just recipe that strips WSL `isexec` flags from `.dvc` files
+- `AGENTS.md` and `CLAUDE.md` with instructions for coding agents
+
 ### Changed
 
-- Updated `AngleSharp` from version `0.17.0` to version `1.5.0` | `1.6.0`
-  (transitive dep within `HtmlSanitizer` lib)
-- Updated `HtmlSanitizer` from version `9.0.892` to `9.1.974`
-- Commented out translation step in `generate` workflow
-- New `MeasurementValidationResult` (sealed, extends `ValidationResult`)
-  attaches the source `IMeter` and nullable `IMeasurementLocation` to each
-  validation error so downstream consumers can attribute the error to its meter
-  and location
-- `MeasurementValidator` now wraps every underlying `ValidationResult` in a
-  `MeasurementValidationResult` carrying the meter and its resolved measurement
-  location
-- `IotPushHandler.FormatValidationResults` replaces the previous flat
-  `member: message` join used for both `MessengerEventModel.Content.Error` and
-  `MessengerNotificationModel.Content` - it groups `MeasurementValidationResult`
-  items by `(meter.Id, measurementLocation?.Title)`
-- `SearchableSelectField<T>` now combines its dropdown list with `MudVirtualize`
-  instead of a `MudList` + `@foreach`, so dropdowns with thousands of items
-  render only the visible window plus an additional buffer of 6 rows for more
-  smooth transitions without loading
-- `SearchableSelectField<T>` filtered-items cache now stores
-  `List<(int Index, T Value)>` tuples directly, removing the per-render list
-  projection in the razor
-- internal text field now adds `AutoFocus` parameter so the user can start
-  typing as soon as the dropdown opens
-- `.ozds-searchable-select__list-wrap` now sets `overscroll-behavior: none` so
-  wheel scrolling inside the dropdown no longer chains to the page beneath
-- `SearchableSelectField<T>` keyboard scroll alignment no longer relies on
-  `document.getElementById` against per-item ids, since `MudVirtualize` is used,
-  now it uses fixed list item heights times index of the next highlighted item
-- `SearchableSelectField<T>` now inherits `OzdsComponentBase` instead of
-  implementing `IAsyncDisposable` directly
-- Fix, PDF document layout misalignment in `DocumentLayout.razor`: added
-  `box-sizing: border-box`
-- Fix, body offset on PDF export in `DocumentLayout.razor`: added
-  `html, body { margin: 0; padding: 0 }` inside `@@media print` to neutralize
-  Chromium's default 8px user-agent body margin during Playwright PDF rendering
-- Fix, full-screen navigation drawer leaking onto the page on scaled viewports
-  in `NavigationDrawer.razor`
-- Removed `MudDrawerContainer` from `MudDrawer` since it's supposed to be a
-  parent container for `MudDrawer` component
-- `IdentifiableColumns` now renders a localized `[No title exists]` placeholder
-  for items without a title instead
-- Fix, messenger push-failure notifications now set a `Title`
-  (`Messenger push failed`) in `IotPushHandler`
-- Updated `Testcontainers` from version `4.5.0` to version `4.15.0`
-- Replaced the deprecated `new ContainerBuilder().WithImage(...)` chain with
-  `new ContainerBuilder("repository:tag")` in every test container wrapper
-- Removed the Windows wait-strategy branches from the same wrappers, leaving an
-  unconditional `Wait.ForUnixContainer()`, since every image used is Linux
-- Fix, dropped `LldapContainer`'s effectively infinite
-  `TimeSpan.FromSeconds(30_000)` readiness timeout with its Windows branch
+- Replaced Authelia and lldap (OIDC + LDAP) with ASP.NET Core Identity and
+  cookie authentication
+- Sign-in page is now an MVC view with a shared `_AuthLayout`
+- Issuing invoices requires the `Invoices.Issue` permission
+- API keys validate the `Authorization` header format
+- Measurement validation errors name their meter and measurement location, and
+  push failure messages are grouped by them
+- `SearchableSelectField<T>` renders its list with `MudVirtualize`, focuses
+  search on open and no longer scrolls the page beneath
+- `IdentifiableColumns` shows `[No title exists]` for items without a title
+- Updated `HtmlSanitizer` to `9.1.974` (transitive `AngleSharp` to `1.5.0` |
+  `1.6.0`) and `Testcontainers` to `4.15.0`
+- Pinned `MySqlConnector` to `2.6.2` and `System.Security.Cryptography.Pkcs` to
+  `10.0.14`
+- Test containers use the `ContainerBuilder("image:tag")` constructor and only
+  wait for Linux containers
+- `ozds-server.sh` installs Chromium dependencies and keeps Playwright browsers
+  in `/home/playwright-browsers`
+- `lfs` just recipe split into `lfs-addonly` and `lfs`
+- Commented out the translation step in the `generate` workflow
+- `generate` workflow pushes with the `GENERATE_PUSH_TOKEN` secret instead of a
+  personal token
+- `check` workflow frees runner disk space and pulls the TimescaleDB test image
+  once before tests, instead of every parallel test pulling it at the same time
+- Fix, PDF documents were misaligned and offset on export
+- Fix, full-screen navigation drawer leaked onto the page on scaled viewports
+- Fix, messenger push failure notifications had no title
+- Fix, `JobManagerBase.Unschedule` rescheduled the job instead of removing its
+  triggers
+- Fix, edited or deleted API keys stayed valid until their cache entry expired
+- Fix, `EntityReflector` didn't resolve lazy-loading proxies to their entity
+  type
+
+### Removed
+
+- Authelia and lldap services, their test containers and the OIDC, cookie and
+  LDAP packages
+- `UserModel`, `IUser` and the user entity converters in favor of `AccountModel`
 
 ## [1.8.5] - 2026-05-13
 
@@ -300,7 +320,7 @@ and adheres to [Semantic Versioning](https://semver.org/).
   mapped records without titles
 - update dotnet repl tool
 
-## [1.8.0] - 2025-02-19
+## [1.8.0] - 2026-02-19
 
 ### Added
 
@@ -908,8 +928,8 @@ and adheres to [Semantic Versioning](https://semver.org/).
 [1.8.3]: https://github.com/altibiz/ozds/compare/1.8.2...1.8.3
 [1.8.2]: https://github.com/altibiz/ozds/compare/1.8.1...1.8.2
 [1.8.1]: https://github.com/altibiz/ozds/compare/1.8.0...1.8.1
-[1.8.0]: https://github.com/altibiz/ozds/compare/1.7.1...1.8.0
-[1.7.1]: https://github.com/altibiz/ozds/compare/1.7.0...1.7.1
+[1.8.0]: https://github.com/altibiz/ozds/compare/eea0905c...1.8.0
+[1.7.1]: https://github.com/altibiz/ozds/compare/1.7.0...eea0905c
 [1.7.0]: https://github.com/altibiz/ozds/compare/1.6.1...1.7.0
 [1.6.1]: https://github.com/altibiz/ozds/compare/1.6.0...1.6.1
 [1.6.0]: https://github.com/altibiz/ozds/compare/1.5.1...1.6.0

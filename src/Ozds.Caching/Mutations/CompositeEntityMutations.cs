@@ -21,6 +21,16 @@ public class CompositeEntityMutations(
     await cache.CreateObject(key, entity, cancellationToken);
   }
 
+  public async Task Delete<T>(string id, CancellationToken cancellationToken)
+    where T : ICompositeEntity
+  {
+    var cache = cacheFactory.Create(typeof(T));
+    await cache.DeleteObject(
+      entityReflector.ResolveEntityKeyFromId(typeof(T), id),
+      cancellationToken
+    );
+  }
+
   public async Task Delete(
     ICompositeEntity entity,
     CancellationToken cancellationToken

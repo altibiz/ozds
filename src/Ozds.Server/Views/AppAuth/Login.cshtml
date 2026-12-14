@@ -1,0 +1,221 @@
+@using Microsoft.AspNetCore.Authentication
+@using Ozds.Server.RateLimiting
+@using Ozds.Business.Models
+@using Ozds.Client.Components.ExternalAuth
+@using Ozds.Server.ViewModels
+@{
+  Layout = "_AuthLayout";
+  ViewData["Title"] = Context.Translate("Sign in");
+  var error = ViewData["Error"] as string;
+  var info = ViewData["Info"] as string;
+  var resetError = ViewData["ResetError"] as string;
+  var showReset = !string.IsNullOrEmpty(resetError);
+  var returnUrl = ViewData["ReturnUrl"] as string ?? "/";
+  var providers =
+    ViewData["Providers"] as List<AuthenticationScheme> ?? [];
+}
+
+<section id="signin-section" hidden="@showReset">
+  <h1 class="login-title">@Context.Translate("Sign in")</h1>
+  <p class="login-subtitle">@Context.Translate("Use your KONČAR HELB account.")</p>
+
+  @if (!string.IsNullOrEmpty(info))
+  {
+    @await Html.PartialAsync("_AuthAlert", new AuthAlertViewModel(info, IsError: false))
+  }
+
+  @if (!string.IsNullOrEmpty(error))
+  {
+    @await Html.PartialAsync("_AuthAlert", new AuthAlertViewModel(error))
+  }
+
+  <form id="login-form" method="post"
+        action="/app/auth/login?returnUrl=@(Uri.EscapeDataString(returnUrl))"
+        novalidate>
+
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+      <label for="email">@Context.Translate("Email")</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        maxlength="@AccountModel.MaxEmailLength"
+        placeholder="@Context.Translate("Enter your email address")"
+        autocomplete="username"
+        autofocus="@(!showReset)"
+        required/>
+      <div class="validation-error" id="email-error"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="password">@Context.Translate("Password")</label>
+      @await Html.PartialAsync(
+        "_AuthPasswordInput",
+        new AuthPasswordInputViewModel(
+          "password",
+          Context.Translate("Enter your password"),
+          "current-password"))
+      <div class="validation-error" id="password-error"></div>
+    </div>
+
+    <div class="login-options">
+      <div class="form-group-checkbox">
+        <input type="checkbox" id="rememberMe" name="rememberMe" value="true"/>
+        <label for="rememberMe">@Context.Translate("Remember me")</label>
+      </div>
+      <button type="button" class="link-button" id="forgot-password">
+        @Context.Translate("Forgot password?")
+      </button>
+    </div>
+
+    <button type="submit" class="login-button" id="submit-btn">
+      @Context.Translate("Sign in")
+    </button>
+  </form>
+
+  @if (providers.Count > 0)
+  {
+    <div class="login-divider"><span>@Context.Translate("or")</span></div>
+
+    @foreach (var provider in providers)
+    {
+      <form
+        class="provider-form"
+        method="post"
+        action="/app/auth/external/login?returnUrl=@(Uri.EscapeDataString(returnUrl))">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="provider" value="@provider.Name"/>
+        <button type="submit" class="provider-button">
+          <svg class="provider-icon" xmlns="http://www.w3.org/2000/svg"
+               viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            @Html.Raw(ExternalProviderIcons.For(provider.Name))
+          </svg>
+          <span>@Context.Translate("Sign in with {0}", provider.DisplayName ?? provider.Name)</span>
+        </button>
+      </form>
+    }
+  }
+</section>
+
+<section id="reset-section" hidden="@(!showReset)">
+  <h1 class="login-title">@Context.Translate("Reset password")</h1>
+  <p class="login-subtitle">
+    @Context.Translate("Enter the email address of your account and we'll send you a link to choose a new password.")
+  </p>
+
+  @if (!string.IsNullOrEmpty(resetError))
+  {
+    @await Html.PartialAsync("_AuthAlert", new AuthAlertViewModel(resetError))
+  }
+
+  <form id="reset-form" method="post" action="/app/auth/password-reset"
+        novalidate>
+
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+      <label for="reset-email">@Context.Translate("Email")</label>
+      <input
+        type="email"
+        id="reset-email"
+        maxlength="@AccountModel.MaxEmailLength"
+        name="@PasswordResetRequestRateLimiterPolicy.EmailFormField"
+        placeholder="@Context.Translate("Enter your email address")"
+        autocomplete="username"
+        autofocus="@showReset"
+        required/>
+      <div class="validation-error" id="reset-email-error"></div>
+    </div>
+
+    <button type="submit" class="login-button" id="reset-submit-btn">
+      @Context.Translate("Send reset link")
+    </button>
+  </form>
+
+  <div class="login-back">
+    <button type="button" class="link-button" id="back-to-signin">
+      @Context.Translate("Back to sign in")
+    </button>
+  </div>
+</section>
+
+@section Scripts {
+  <script>
+    var text = @Json.Serialize(new
+    {
+      emailRequired = Context.Translate("Email address is required"),
+      passwordRequired = Context.Translate("Password is required"),
+      signingIn = Context.Translate("Signing in..."),
+      sending = Context.Translate("Sending..."),
+    });
+
+    var signinSection = document.getElementById('signin-section');
+    var resetSection = document.getElementById('reset-section');
+
+    function showSection(show, hide, focusId) {
+      hide.hidden = true;
+      show.hidden = false;
+      document.getElementById(focusId).focus();
+    }
+
+    document.getElementById('forgot-password').addEventListener('click', function () {
+      var email = document.getElementById('email').value.trim();
+      var resetEmail = document.getElementById('reset-email');
+      if (email && !resetEmail.value) {
+        resetEmail.value = email;
+      }
+      showSection(resetSection, signinSection, 'reset-email');
+    });
+
+    document.getElementById('back-to-signin').addEventListener('click', function () {
+      showSection(signinSection, resetSection, 'email');
+    });
+
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+      var email = document.getElementById('email');
+      var password = document.getElementById('password');
+      var emailError = document.getElementById('email-error');
+      var passwordError = document.getElementById('password-error');
+      var valid = true;
+
+      emailError.textContent = '';
+      passwordError.textContent = '';
+
+      if (!email.value.trim()) {
+        emailError.textContent = text.emailRequired;
+        valid = false;
+      }
+
+      if (!password.value) {
+        passwordError.textContent = text.passwordRequired;
+        valid = false;
+      }
+
+      if (!valid) {
+        e.preventDefault();
+        return;
+      }
+
+      document.getElementById('submit-btn').disabled = true;
+      document.getElementById('submit-btn').textContent = text.signingIn;
+    });
+
+    document.getElementById('reset-form').addEventListener('submit', function (e) {
+      var email = document.getElementById('reset-email');
+      var emailError = document.getElementById('reset-email-error');
+
+      emailError.textContent = '';
+
+      if (!email.value.trim()) {
+        emailError.textContent = text.emailRequired;
+        e.preventDefault();
+        return;
+      }
+
+      document.getElementById('reset-submit-btn').disabled = true;
+      document.getElementById('reset-submit-btn').textContent = text.sending;
+    });
+  </script>
+}

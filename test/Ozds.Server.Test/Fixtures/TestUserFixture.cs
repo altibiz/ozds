@@ -1,9 +1,11 @@
+using Microsoft.AspNetCore.Identity;
 using Ozds.Business.Activation;
 using Ozds.Business.Models;
 using Ozds.Business.Models.Complex;
 using Ozds.Business.Models.Enums;
 using Ozds.Business.Models.Joins;
 using Ozds.Business.Mutations;
+using Ozds.Data.Entities;
 using Ozds.Server.Test.Containers;
 
 namespace Ozds.Server.Test.Fixtures;
@@ -61,26 +63,30 @@ public class TestUserFixture(ServiceComposition composition)
 
     var activator = scope.ServiceProvider.GetRequiredService<ModelActivator>();
 
-    var user = activator.Activate<UserModel>();
-    TestUserToUserModel(testUser, user);
-
-    var password = activator.Activate<PasswordModel>();
-    TestUserToPasswordModel(testUser, password);
-
     var representative = activator.Activate<RepresentativeModel>();
     TestUserToRepresentativeModel(testUser, representative);
-
-    var userMutations =
-      scope.ServiceProvider.GetRequiredService<UserMutations>();
-    await userMutations.Create(user, cancellationToken);
-
-    var passwordMutations =
-      scope.ServiceProvider.GetRequiredService<PasswordMutations>();
-    await passwordMutations.Update(password, cancellationToken);
 
     var trackableMutations =
       scope.ServiceProvider.GetRequiredService<TrackableMutations>();
     await trackableMutations.Create(representative, cancellationToken);
+
+    var userManager = scope.ServiceProvider.GetRequiredService<
+      UserManager<OzdsAccount>
+    >();
+    var account = new OzdsAccount
+    {
+      Id = testUser.Id,
+      UserName = testUser.Email,
+      Email = testUser.Email,
+    };
+    var result = await userManager.CreateAsync(account, testUser.Password);
+    if (!result.Succeeded)
+    {
+      var errors = string.Join(", ", result.Errors.Select(e => e.Description));
+      throw new InvalidOperationException(
+        $"Failed to create test account '{testUser.Id}': {errors}"
+      );
+    }
 
     var modelMutations =
       scope.ServiceProvider.GetRequiredService<ModelMutations>();
@@ -112,22 +118,21 @@ public class TestUserFixture(ServiceComposition composition)
     }
   }
 
-  public UserModel TestUserToUserModel(
+  public AccountModel TestUserToAccountModel(
     TestUser testUser,
-    UserModel? user = null
+    AccountModel? account = null
   )
   {
-    if (user is null)
+    if (account is null)
     {
       var activator =
         composition.Ozds.Services.GetRequiredService<ModelActivator>();
-      user = activator.Activate<UserModel>();
+      account = activator.Activate<AccountModel>();
     }
 
-    user.Id = testUser.Id;
-    user.Name = testUser.Name;
-    user.Email = testUser.Email;
-    return user;
+    account.Id = testUser.Id;
+    account.Email = testUser.Email;
+    return account;
   }
 
   public PasswordModel TestUserToPasswordModel(
@@ -142,7 +147,7 @@ public class TestUserFixture(ServiceComposition composition)
       password = activator.Activate<PasswordModel>();
     }
 
-    password.UserId = testUser.Id;
+    password.AccountId = testUser.Id;
     password.OldPassword = testUser.Password;
     password.NewPassword = testUser.Password;
     password.ConfirmNewPassword = testUser.Password;
@@ -176,17 +181,12 @@ public class TestUserFixture(ServiceComposition composition)
 
   public async Task LoginOnLoginPage(TestUser @as, CancellationToken _)
   {
+    await composition.Playwright.Page.FillAsync("input[id=username]", @as.Name);
     await composition.Playwright.Page.FillAsync(
-      "input[id=username-textfield]",
-      @as.Name
-    );
-    await composition.Playwright.Page.FillAsync(
-      "input[id=password-textfield]",
+      "input[id=password]",
       @as.Password
     );
-    await composition.Playwright.Page.ClickAsync("button[id=sign-in-button]");
-    await composition.Playwright.Page.ClickAsync(
-      "button[id=openid-consent-accept]"
-    );
+    await composition.Playwright.Page.ClickAsync("button[id=submit-btn]");
+    await composition.Playwright.Page.WaitForURLAsync("**/app/_");
   }
 }

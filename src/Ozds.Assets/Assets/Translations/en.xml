@@ -6,6 +6,409 @@
   <Translations>
     <TranslationDictionaryItem>
       <Key>
+        -auth-external-locked-out-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppExternalAuthController.cs'
+      </Metadata>
+      <Value>
+        Account locked out. Please try again later.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-external-login-unreadable-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppExternalAuthController.cs'
+      </Metadata>
+      <Value>
+        Could not read the external login information.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-external-not-linked-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppExternalAuthController.cs'
+      </Metadata>
+      <Value>
+        That {0} account is not linked to an OZDS account. Sign in with your
+        email address and password, then link it from your account page.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-external-provider-error-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppExternalAuthController.cs'
+      </Metadata>
+      <Value>
+        The provider reported an error.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-password-required-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppPasswordResetController.cs'
+      </Metadata>
+      <Value>
+        Password is required.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-password-requirement-digit-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppPasswordResetController.cs'
+      </Metadata>
+      <Value>
+        a digit
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-password-requirement-length-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppPasswordResetController.cs'
+      </Metadata>
+      <Value>
+        At least {0} characters
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-password-requirement-lowercase-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppPasswordResetController.cs'
+      </Metadata>
+      <Value>
+        a lowercase letter
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-password-requirement-symbol-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppPasswordResetController.cs'
+      </Metadata>
+      <Value>
+        a symbol
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-password-requirement-uppercase-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppPasswordResetController.cs'
+      </Metadata>
+      <Value>
+        an uppercase letter
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-password-requirements-many-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppPasswordResetController.cs'
+      </Metadata>
+      <Value>
+        {0}, including {1} and {2}.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-password-requirements-one-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppPasswordResetController.cs'
+      </Metadata>
+      <Value>
+        {0}, including {1}.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-password-reset-completed-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppPasswordResetController.cs'
+      </Metadata>
+      <Value>
+        Your password has been saved. Sign in with your email address and
+        password.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-password-reset-invalid-link-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppPasswordResetController.cs'
+      </Metadata>
+      <Value>
+        This password reset link is invalid or has expired. Request a new one
+        below.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-password-reset-request-throttled-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/RateLimiting/PasswordResetRequestRateLimiterPolicy.cs'
+      </Metadata>
+      <Value>
+        Too many password reset requests. Please try again later.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-password-reset-requested-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppPasswordResetController.cs'
+      </Metadata>
+      <Value>
+        If an account exists for that email address, a password reset link has
+        been sent to it. Check your inbox; if it hasn't arrived, wait a few
+        minutes before requesting another.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-password-reset-submit-throttled-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/RateLimiting/PasswordResetSubmitRateLimiterPolicy.cs'
+      </Metadata>
+      <Value>
+        Too many password reset attempts. Please wait 15 minutes, then open
+        the link from your email again.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-sign-in-failed-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Controllers/App/AppAuthController.cs'
+      </Metadata>
+      <Value>
+        Invalid email address or password. After several failed attempts an
+        account is locked for 15 minutes.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -auth-sign-in-throttled-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/RateLimiting/LoginRateLimiterPolicy.cs'
+      </Metadata>
+      <Value>
+        Too many sign-in attempts. Please wait a minute and try again.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-link-fallback-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Assets/Assets/Emails/password-reset.html'
+        Used in 'Ozds.Assets/Assets/Emails/password-set.html'
+      </Metadata>
+      <Value>
+        If the button doesn't work, copy this link into your browser:
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-reset-body-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Assets/Assets/Emails/password-reset.html'
+      </Metadata>
+      <Value>
+        We received a request to reset the password for your OZDS account.
+        Click the button below to choose a new password.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-reset-button-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Assets/Assets/Emails/password-reset.html'
+      </Metadata>
+      <Value>
+        Reset password
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-reset-footer-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Assets/Assets/Emails/password-reset.html'
+      </Metadata>
+      <Value>
+        The link can only be used once and expires after a short time. If you
+        didn't request a password reset, you can ignore this email.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-reset-subject-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Reactors/Implementations/PasswordResetRequestedReactor.cs'
+      </Metadata>
+      <Value>
+        Password reset
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-reset-title-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Assets/Assets/Emails/password-reset.html'
+      </Metadata>
+      <Value>
+        Reset your password
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-set-body-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Assets/Assets/Emails/password-set.html'
+      </Metadata>
+      <Value>
+        Your OZDS account signs in with a linked account such as Microsoft and
+        doesn't have a password yet. Click the button below to add one, so you
+        can also sign in with your email address. Your linked sign-in stays
+        connected and keeps working. Setting a password may sign you out on
+        other devices.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-set-button-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Assets/Assets/Emails/password-set.html'
+      </Metadata>
+      <Value>
+        Set password
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-set-footer-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Assets/Assets/Emails/password-set.html'
+      </Metadata>
+      <Value>
+        The link can only be used once and expires after a short time. If you
+        didn't request this, you can ignore this email.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-set-subject-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Reactors/Implementations/PasswordResetRequestedReactor.cs'
+      </Metadata>
+      <Value>
+        Set a password
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-set-title-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Assets/Assets/Emails/password-set.html'
+      </Metadata>
+      <Value>
+        Set a password
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-updated-body-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Assets/Assets/Emails/password-updated.html'
+      </Metadata>
+      <Value>
+        The password for your OZDS account was just changed using a password
+        reset link. If this was you, there's nothing else to do.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-updated-footer-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Assets/Assets/Emails/password-updated.html'
+      </Metadata>
+      <Value>
+        If you didn't do this, someone may have access to your email. Go to
+        the OZDS sign-in page, request a new password reset link right away
+        and contact your administrator.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-updated-greeting-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Assets/Assets/Emails/password-updated.html'
+      </Metadata>
+      <Value>
+        Hello, {{UserName}},
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-updated-subject-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Reactors/Implementations/PasswordResetFinalizedReactor.cs'
+      </Metadata>
+      <Value>
+        Password updated
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        -email-password-updated-title-
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Assets/Assets/Emails/password-updated.html'
+      </Metadata>
+      <Value>
+        Your password was updated
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
         -shortened-energy-card-for-
       </Key>
       <Value>
@@ -1946,6 +2349,17 @@
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
       <Key>
+        A representative with this id already exists.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        A representative with this id already exists.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
         A) ZDS NETWORK USAGE FEE
       </Key>
       <Metadata>
@@ -2029,6 +2443,17 @@
       </Metadata>
       <Value>
         Account
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Account not found.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        Account not found.
       </Value>
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
@@ -4497,6 +4922,28 @@
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
       <Key>
+        An account with this id already exists.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        An account with this id already exists.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        An unexpected error occurred.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        An unexpected error occurred.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
         Analysis
       </Key>
       <Metadata>
@@ -5890,6 +6337,18 @@
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
       <Key>
+        Back to sign in
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+        Used in 'Ozds.Server/Views/AppPasswordReset/PasswordReset.cshtml'
+      </Metadata>
+      <Value>
+        Back to sign in
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
         BEARER
       </Key>
       <Metadata>
@@ -6535,6 +6994,17 @@
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
       <Key>
+        Choose a password
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppPasswordReset/PasswordReset.cshtml'
+      </Metadata>
+      <Value>
+        Choose a password
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
         City
       </Key>
       <Metadata>
@@ -6742,6 +7212,17 @@
       </Metadata>
       <Value>
         Concrete usage network user catalogue
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Confirm new password
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppPasswordReset/PasswordReset.cshtml'
+      </Metadata>
+      <Value>
+        Confirm new password
       </Value>
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
@@ -10032,6 +10513,17 @@
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
       <Key>
+        Email address is required
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+      </Metadata>
+      <Value>
+        Email address is required
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
         End Date
       </Key>
       <Metadata>
@@ -10114,6 +10606,67 @@
       </Metadata>
       <Value>
         Power consumption during higher tariff period
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Enter a new password
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppPasswordReset/PasswordReset.cshtml'
+      </Metadata>
+      <Value>
+        Enter a new password
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Enter a password for your OZDS account. If you also sign in with
+        Microsoft or another linked account, it stays linked and keeps
+        working.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppPasswordReset/PasswordReset.cshtml'
+      </Metadata>
+      <Value>
+        Enter a password for your OZDS account. If you also sign in with
+        Microsoft or another linked account, it stays linked and keeps
+        working.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Enter the email address of your account and we'll send you a link to
+        choose a new password.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+      </Metadata>
+      <Value>
+        Enter the email address of your account and we'll send you a link to
+        choose a new password.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Enter your email address
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+      </Metadata>
+      <Value>
+        Enter your email address
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Enter your password
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+      </Metadata>
+      <Value>
+        Enter your password
       </Value>
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
@@ -10450,6 +11003,17 @@
       </Metadata>
       <Value>
         Forgetting
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Forgot password?
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+      </Metadata>
+      <Value>
+        Forgot password?
       </Value>
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
@@ -12113,6 +12677,17 @@
       </Metadata>
       <Value>
         L3
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Language
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/Shared/_AuthCultureSelect.cshtml'
+      </Metadata>
+      <Value>
+        Language
       </Value>
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
@@ -17192,6 +17767,17 @@
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
       <Key>
+        New password
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppPasswordReset/PasswordReset.cshtml'
+      </Metadata>
+      <Value>
+        New password
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
         NewPassword
       </Key>
       <Metadata>
@@ -17662,6 +18248,95 @@
       </Metadata>
       <Value>
         Password
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Password is required
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+        Used in 'Ozds.Server/Views/AppPasswordReset/PasswordReset.cshtml'
+      </Metadata>
+      <Value>
+        Password is required
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Password must be at least 8 characters long.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        Password must be at least 8 characters long.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Password must contain at least one digit.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        Password must contain at least one digit.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Password must contain at least one lowercase letter.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        Password must contain at least one lowercase letter.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Password must contain at least one symbol or punctuation.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        Password must contain at least one symbol or punctuation.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Password must contain at least one uppercase letter.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        Password must contain at least one uppercase letter.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Passwords do not match
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppPasswordReset/PasswordReset.cshtml'
+      </Metadata>
+      <Value>
+        Passwords do not match
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Passwords do not match.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        Passwords do not match.
       </Value>
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
@@ -20037,6 +20712,17 @@
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
       <Key>
+        Remember me
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+      </Metadata>
+      <Value>
+        Remember me
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
         RenewableEnergyFeePrice_EUR
       </Key>
       <Metadata>
@@ -20102,6 +20788,17 @@
       </Metadata>
       <Value>
         Renewable energy fee price (EUR)
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Repeat the new password
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppPasswordReset/PasswordReset.cshtml'
+      </Metadata>
+      <Value>
+        Repeat the new password
       </Value>
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
@@ -20351,6 +21048,17 @@
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
       <Key>
+        Reset password
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+      </Metadata>
+      <Value>
+        Reset password
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
         Resolution
       </Key>
       <Metadata>
@@ -20546,6 +21254,28 @@
       </Metadata>
       <Value>
         RVT
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Save password
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppPasswordReset/PasswordReset.cshtml'
+      </Metadata>
+      <Value>
+        Save password
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Saving...
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppPasswordReset/PasswordReset.cshtml'
+      </Metadata>
+      <Value>
+        Saving...
       </Value>
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
@@ -20793,6 +21523,28 @@
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
       <Key>
+        Send reset link
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+      </Metadata>
+      <Value>
+        Send reset link
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Sending...
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+      </Metadata>
+      <Value>
+        Sending...
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
         Server controls
       </Key>
       <Metadata>
@@ -20800,6 +21552,17 @@
       </Metadata>
       <Value>
         Server controls
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Set a password before removing your last external login.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        Set a password before removing your last external login.
       </Value>
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
@@ -20850,6 +21613,39 @@
       </Metadata>
       <Value>
         Show viewed
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Sign in
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+      </Metadata>
+      <Value>
+        Sign in
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Sign in with {0}
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+      </Metadata>
+      <Value>
+        Sign in with {0}
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        Signing in...
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+      </Metadata>
+      <Value>
+        Signing in...
       </Value>
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
@@ -21987,6 +22783,28 @@
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
       <Key>
+        That external account is linked to another account.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        That external account is linked to another account.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        The current password is incorrect.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        The current password is incorrect.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
         The meaning of acronyms
       </Key>
       <Metadata>
@@ -22040,6 +22858,72 @@
       </Metadata>
       <Value>
         There are no {0} resources
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        This email address contains invalid characters.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        This email address contains invalid characters.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        This email address is already taken.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        This email address is already taken.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        This email address is not valid.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        This email address is not valid.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        This link is invalid or has expired.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        This link is invalid or has expired.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        This provider is already linked to your account.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        This provider is already linked to your account.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        This provider is not linked to your account.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Business/Models/Enums/AccountErrorKindModel.cs'
+      </Metadata>
+      <Value>
+        This provider is not linked to your account.
       </Value>
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
@@ -22774,6 +23658,17 @@
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
       <Key>
+        Toggle password
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/Shared/_AuthPasswordInput.cshtml'
+      </Metadata>
+      <Value>
+        Toggle password
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
         Topic
       </Key>
       <Metadata>
@@ -23432,6 +24327,19 @@
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
       <Key>
+        Unauthorized
+      </Key>
+      <Metadata>
+        From file 'Ozds.Client/Components/Streaming/Heading.razor' line 40 column 10
+        From file 'Ozds.Client/Components/Streaming/NotAuthorized.razor' line 6 column 18
+        From file 'Ozds.Client/Components/Streaming/Title.razor' line 40 column 17
+      </Metadata>
+      <Value>
+        Unauthorised
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
         Unit
       </Key>
       <Metadata>
@@ -24040,6 +24948,17 @@
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
       <Key>
+        Use your KONČAR HELB account.
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Server/Views/AppAuth/Login.cshtml'
+      </Metadata>
+      <Value>
+        Use your KONČAR HELB account.
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
         User
       </Key>
       <Metadata>
@@ -24059,6 +24978,20 @@
       </Metadata>
       <Value>
         User
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        UserName
+      </Key>
+      <Metadata>
+        Property 'UserName' of type 'Ozds.Business.Models.AccountModel' with overrides:
+        ~AccountModel.UserName
+        MaybeRepresentingUserModel.Account.UserName
+        ~MaybeRepresentingUserModel.Account.UserName
+      </Metadata>
+      <Value>
+        Username
       </Value>
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
@@ -24621,7 +25554,7 @@
         You are not authorized to view this resource.
       </Key>
       <Metadata>
-        From file 'Ozds.Client/Components/Streaming/NotAuthorized.razor' line 6 column 4
+        From file 'Ozds.Client/Components/Streaming/NotAuthorized.razor' line 10 column 4
       </Metadata>
       <Value>
         You are not authorised to view this resource.

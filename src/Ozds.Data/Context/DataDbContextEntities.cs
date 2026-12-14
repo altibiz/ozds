@@ -5,7 +5,7 @@ using Ozds.Data.Entities.Joins;
 
 namespace Ozds.Data.Context;
 
-public partial class DataDbContext : DbContext
+public partial class DataDbContext
 {
   public DbSet<RepresentativeEntity> Representatives { get; set; } = default!;
 
@@ -66,4 +66,6 @@ public partial class DataDbContext : DbContext
 
   public DbSet<NotificationRecipientEntity> NotificationRecipients { get; set; } =
     default!;
+
+  public DbSet<TokenEntity> Tokens { get; set; } = default!;
 }

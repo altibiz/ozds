@@ -1,6 +1,7 @@
 @namespace Ozds.Client.Pages
 @using Ozds.Business.Models.Composite
 @using Ozds.Client.Attributes
+@using Ozds.Client.Components.ExternalAuth
 @using Ozds.Client.Components.Models
 @using Ozds.Client.State
 @inherits Ozds.Client.Components.Base.OzdsComponentBase
@@ -10,12 +11,12 @@
 @attribute [Navigation(
 Order = 1,
 Title = "Account",
-Icon = Icons.Material.Filled.Person,
-Allows = [
+Icon = Icons.Material.Filled.Person)]
+@attribute [AuthorizeRoles(
 RoleModel.OperatorRepresentative,
 RoleModel.LocationRepresentative,
 RoleModel.NetworkUserRepresentative
-])]
+)]
 
 <HeadContent>
   <title>OZDS - @Translate("Account")</title>
@@ -24,12 +25,14 @@ RoleModel.NetworkUserRepresentative
 @{
   var model = new MaybeRepresentingUserModel
   {
-    User = UserState.User,
+    Account = UserState.Account,
     Representative = RepresentativeState?.Representative
   };
 }
 
 <Details Model="@model"/>
+
+<ExternalLogins/>
 
 @code {
 

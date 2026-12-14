@@ -1,0 +1,28 @@
+@inject Ozds.Business.Queries.LocalizationQueries LocalizationQueries
+@{
+  var current = LocalizationQueries.CultureToId(Context.AuthCulture());
+}
+
+<select id="culture-select" class="culture-select"
+        aria-label="@Context.Translate("Language")">
+  @foreach (var culture in Context.AuthCultures())
+  {
+    var id = LocalizationQueries.CultureToId(culture);
+    <option value="@id"
+            title="@LocalizationQueries.CultureToName(culture)"
+            selected="@(id == current)">
+      @id.ToUpperInvariant()
+    </option>
+  }
+</select>
+
+<script>
+  document.getElementById('culture-select').addEventListener('change', function (e) {
+    var id = e.target.value;
+    document.cookie = '@(HttpContextLocalizationExtensions.CultureCookie)=' + id
+      + '; path=/; max-age=31536000; samesite=lax'
+      + (location.protocol === 'https:' ? '; secure' : '');
+    localStorage.setItem('culture', JSON.stringify(id));
+    location.replace(location.pathname + location.search);
+  });
+</script>

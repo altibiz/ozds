@@ -68,6 +68,9 @@ public partial class MappedLoading<T, TMapped> : OzdsComponentBase
   public RenderFragment? NotFound { get; set; }
 
   [Parameter]
+  public RenderFragment? Unauthorized { get; set; }
+
+  [Parameter]
   public RenderFragment<T>? Found { get; set; }
 
   [Parameter]
@@ -137,6 +140,10 @@ public partial class MappedLoading<T, TMapped> : OzdsComponentBase
       {
         _state = _state.WithValue(Load());
       }
+      catch (UnauthorizedAccessException)
+      {
+        _state = _state.UnAuthorized();
+      }
       catch (Exception e)
       {
         _state = _state.WithError(e.ToString());
@@ -153,6 +160,10 @@ public partial class MappedLoading<T, TMapped> : OzdsComponentBase
       try
       {
         _state = _state.WithCreated(New());
+      }
+      catch (UnauthorizedAccessException)
+      {
+        _state = _state.UnAuthorized();
       }
       catch (Exception e)
       {
@@ -184,6 +195,10 @@ public partial class MappedLoading<T, TMapped> : OzdsComponentBase
 
         _state = _state.WithCreated(created);
       }
+      catch (UnauthorizedAccessException)
+      {
+        _state = _state.UnAuthorized();
+      }
       catch (Exception e)
       {
         _state = _state.WithError(e.ToString());
@@ -210,6 +225,10 @@ public partial class MappedLoading<T, TMapped> : OzdsComponentBase
       {
         _state = _state.WithValue(await LoadAsync());
       }
+      catch (UnauthorizedAccessException)
+      {
+        _state = _state.UnAuthorized();
+      }
       catch (Exception e)
       {
         _state = _state.WithError(e.ToString());
@@ -233,6 +252,10 @@ public partial class MappedLoading<T, TMapped> : OzdsComponentBase
               .ReadById(typeof(T), Id, CancellationToken)
         );
       }
+      catch (UnauthorizedAccessException)
+      {
+        _state = _state.UnAuthorized();
+      }
       catch (Exception e)
       {
         _state = _state.WithError(e.ToString());
@@ -250,6 +273,10 @@ public partial class MappedLoading<T, TMapped> : OzdsComponentBase
               .ReadById(typeof(T), Id, CancellationToken)
         );
       }
+      catch (UnauthorizedAccessException)
+      {
+        _state = _state.UnAuthorized();
+      }
       catch (Exception e)
       {
         _state = _state.WithError(e.ToString());
@@ -266,6 +293,10 @@ public partial class MappedLoading<T, TMapped> : OzdsComponentBase
       try
       {
         _state = _state.WithCreated(await NewAsync());
+      }
+      catch (UnauthorizedAccessException)
+      {
+        _state = _state.UnAuthorized();
       }
       catch (Exception e)
       {
@@ -296,6 +327,10 @@ public partial class MappedLoading<T, TMapped> : OzdsComponentBase
         }
 
         _state = _state.WithCreated(created);
+      }
+      catch (UnauthorizedAccessException)
+      {
+        _state = _state.UnAuthorized();
       }
       catch (Exception e)
       {
@@ -339,6 +374,10 @@ public partial class MappedLoading<T, TMapped> : OzdsComponentBase
 
         _state = _state.WithCreated(created);
       }
+      catch (UnauthorizedAccessException)
+      {
+        _state = _state.UnAuthorized();
+      }
       catch (Exception e)
       {
         _state = _state.WithError(e.ToString());
@@ -362,6 +401,10 @@ public partial class MappedLoading<T, TMapped> : OzdsComponentBase
         }
 
         _state = _state.WithCreated(created);
+      }
+      catch (UnauthorizedAccessException)
+      {
+        _state = _state.UnAuthorized();
       }
       catch (Exception e)
       {

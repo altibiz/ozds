@@ -6,23 +6,15 @@
 Order = 1,
 Title = "Locations",
 Icon = Icons.Material.Filled.Domain,
-Parent = typeof(AdministrationPage),
-Allows = [
+Parent = typeof(AdministrationPage))]
+@attribute [AuthorizeRoles(
 RoleModel.OperatorRepresentative,
 RoleModel.LocationRepresentative
-])]
+)]
 @using MudBlazor
 @using Ozds.Client.Attributes
 @using Ozds.Client.Components.Streaming
 @inherits Ozds.Client.Components.Base.OzdsComponentBase
-
-@if (RepresentativeState.Representative.Role
-  is not (RoleModel.OperatorRepresentative
-  or RoleModel.LocationRepresentative))
-{
-  <NotFound/>
-  return;
-}
 
 @if (RepresentativeState.Representative.Role
   == RoleModel.OperatorRepresentative)

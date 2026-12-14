@@ -1,9 +1,9 @@
 using System.Globalization;
 using Microsoft.AspNetCore.Components;
+using Ozds.Business.Authorization;
 using Ozds.Business.Models;
 using Ozds.Business.Queries;
 using Ozds.Client.Components.Models.Base;
-using Ozds.Client.State;
 
 namespace Ozds.Client.Pages;
 
@@ -16,11 +16,10 @@ public partial class LocationPage
       .Parse("2000-01-01T00:00:00Z", CultureInfo.InvariantCulture)
       .DateTime;
 
+  private bool canReadReport;
+
   [Parameter]
   public string? Id { get; set; }
-
-  [CascadingParameter]
-  private RepresentativeState RepresentativeState { get; set; } = default!;
 
   [Inject]
   private ClockQueries ClockQueries { get; set; } = default!;
@@ -44,12 +43,17 @@ public partial class LocationPage
 
     var queries = ScopedServices.GetRequiredService<LocationQueries>();
 
-    var location = await queries.ReadIndirectByRepresentativeIdAndId(
-      RepresentativeState.Representative.Id,
-      RepresentativeState.Representative.Role,
-      Id,
-      CancellationToken
-    );
+    var location = await queries.ReadAccessibleById(Id, CancellationToken);
+
+    if (location is not null)
+    {
+      var resourceAccess = ScopedServices.GetRequiredService<ResourceAccess>();
+
+      canReadReport = await resourceAccess.CanReadLocationReport(
+        location.Id,
+        CancellationToken
+      );
+    }
 
     return location;
   }

@@ -29,7 +29,10 @@ public class ApiKeyAuthAttribute : Attribute, IAsyncAuthorizationFilter
 
     if (
       string.IsNullOrWhiteSpace(header)
-      || !header.StartsWith(ApiKeyHeaderScheme)
+      || !header.StartsWith(
+        ApiKeyHeaderScheme + " ",
+        StringComparison.OrdinalIgnoreCase
+      )
     )
     {
       context.Result = new ForbidResult();
@@ -41,7 +44,11 @@ public class ApiKeyAuthAttribute : Attribute, IAsyncAuthorizationFilter
     var manager =
       context.HttpContext.RequestServices.GetRequiredService<ApiKeyManager>();
 
-    var (keyId, provided) = manager.Split(token);
+    if (!manager.TrySplit(token, out var keyId, out var provided))
+    {
+      context.Result = new ForbidResult();
+      return;
+    }
 
     var apiKeyAuthCache =
       context.HttpContext.RequestServices.GetRequiredService<ApiKeyAuthQueries>();

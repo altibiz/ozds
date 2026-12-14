@@ -2,6 +2,7 @@
 
 @inherits Ozds.Client.Components.Base.OzdsComponentBase
 @using MudBlazor
+@using Ozds.Client.Branding
 @implements IDisposable
 
 <MudDrawer
@@ -18,9 +19,9 @@
       Class="@($"d-flex flex-row {Class}")"
       Style="@($"width: 100%; {Style}")">
       <MudImage
-        Src="/favicon.png"
-        Alt="Helb"
-        Style="height: calc(var(--mud-appbar-height) - 24px);"/>
+        Src="@Logo.Compact(ThemeState.IsDarkMode)"
+        Alt="KONČAR HELB"
+        Style="height: 26px; width: auto; align-self: center;"/>
       <MudSpacer/>
       <MudButton
         OnClick="ToggleNavigationDrawer"

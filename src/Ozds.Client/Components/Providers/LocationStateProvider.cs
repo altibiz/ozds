@@ -56,9 +56,7 @@ public partial class LocationStateProvider : OzdsComponentBase
 
     if (!locationSet)
     {
-      var locations = await locationQueries.ReadAllIndirectByRepresentativeId(
-        RepresentativeState.Representative.Id,
-        RepresentativeState.Representative.Role,
+      var locations = await locationQueries.ReadAllAccessible(
         CancellationToken
       );
 
@@ -69,9 +67,7 @@ public partial class LocationStateProvider : OzdsComponentBase
     LocationModel? location = null;
     if (locationId is not null)
     {
-      location = await locationQueries.ReadIndirectByRepresentativeIdAndId(
-        RepresentativeState.Representative.Id,
-        RepresentativeState.Representative.Role,
+      location = await locationQueries.ReadAccessibleById(
         locationId,
         CancellationToken
       );
@@ -94,9 +90,7 @@ public partial class LocationStateProvider : OzdsComponentBase
     {
       var locationQueries =
         ScopedServices.GetRequiredService<LocationQueries>();
-      var locations = await locationQueries.ReadAllIndirectByRepresentativeId(
-        RepresentativeState.Representative.Id,
-        RepresentativeState.Representative.Role,
+      var locations = await locationQueries.ReadAllAccessible(
         CancellationToken
       );
       _representativeLocations = locations;

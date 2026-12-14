@@ -5,19 +5,17 @@ using Ozds.Business.Validation.Base;
 
 namespace Ozds.Business.Validation.Implementations;
 
-public class MeasurementValidator(IServiceProvider serviceProvider)
-  : ConcreteModelValidator<IMeasurement>(serviceProvider)
+public class MeasurementValidator(
+  IServiceProvider serviceProvider,
+  TrackableQueries trackableQueries,
+  MeasurementLocationQueries measurementLocationQueries
+) : ConcreteModelValidator<IMeasurement>(serviceProvider)
 {
   public override async Task<List<ValidationResult>> ValidateAsync(
     IMeasurement model,
     CancellationToken cancellationToken
   )
   {
-    await using var scope = serviceProvider.CreateAsyncScope();
-
-    var trackableQueries =
-      scope.ServiceProvider.GetRequiredService<TrackableQueries>();
-
     var meter = await trackableQueries.ReadById<IMeter>(
       model.MeterId,
       cancellationToken
@@ -48,9 +46,6 @@ public class MeasurementValidator(IServiceProvider serviceProvider)
     {
       return validationResults;
     }
-
-    var measurementLocationQueries =
-      scope.ServiceProvider.GetRequiredService<MeasurementLocationQueries>();
 
     var measurementLocation = await measurementLocationQueries.ReadByMeterId(
       model.MeterId,

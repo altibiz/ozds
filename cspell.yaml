@@ -32,6 +32,7 @@ flagWords:
   - ./deps.nix
 words:
   - activatable
+  - addonly
   - agnostic
   - altibiz
   - ampq
@@ -39,11 +40,14 @@ words:
   - apexcharts
   - appbar
   - applicationname
+  - appname
   - appsettings
   - aspnetcore
   - authelia
+  - autofocus
   - axllent
   - backchannel
+  - bijela
   - blazor
   - blazored
   - blockquote
@@ -60,8 +64,12 @@ words:
   - colspan
   - contentfiles
   - contentroot
+  - cooldown
+  - crna
   - cumulative
   - cumulatives
+  - cursorrules
+  - cutover
   - datetime
   - deca
   - deci
@@ -83,8 +91,10 @@ words:
   - hmac
   - hmacsha
   - horvat
+  - hostable
   - hsts
   - hypertable
+  - hypertables
   - iban
   - identifiables
   - industrijska
@@ -94,14 +104,28 @@ words:
   - issetuprecipe
   - justfile
   - kilo
+  - koncar
+  - končar
   - kvarh
   - lber
   - lbrack
+  - libasound
+  - libatk
+  - libatspi
+  - libgbm
+  - libnspr
+  - libnss
+  - libxcomposite
+  - libxdamage
+  - libxfixes
+  - libxkbcommon
+  - libxrandr
   - linq
   - lldap
   - maildir
   - mailkit
   - mailpit
+  - maxlength
   - mdbook
   - mega
   - mermaid
@@ -122,6 +146,7 @@ words:
   - nonull
   - nosioc
   - notnull
+  - novalidate
   - npgsql
   - nushell
   - oieik
@@ -134,11 +159,13 @@ words:
   - ondrop
   - onpointerdown
   - onpointerup
+  - openiddict
   - ozds
   - partitioner
   - pidgeon
   - pkcs
   - plantuml
+  - plava
   - plpgsql
   - portin
   - portout
@@ -196,6 +223,7 @@ words:
   - upserts
   - validatable
   - varh
+  - warnaserror
   - xaxis
   - xmin
   - xunit

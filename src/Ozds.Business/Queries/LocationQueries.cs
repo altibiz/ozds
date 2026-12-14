@@ -1,6 +1,6 @@
+using Ozds.Business.Authorization;
 using Ozds.Business.Conversion;
 using Ozds.Business.Models;
-using Ozds.Business.Models.Enums;
 using Ozds.Business.Queries.Abstractions;
 using DataLocationQueries = Ozds.Data.Queries.LocationQueries;
 
@@ -8,7 +8,8 @@ namespace Ozds.Business.Queries;
 
 public class LocationQueries(
   DataLocationQueries dataLocationQueries,
-  ModelEntityConverter modelEntityConverter
+  ModelEntityConverter modelEntityConverter,
+  AccessScopeProvider accessScopeProvider
 ) : IQueries
 {
   public async Task<PaginatedList<LocationModel>> ReadByRepresentativeId(
@@ -36,17 +37,16 @@ public class LocationQueries(
     return models;
   }
 
-  public async Task<LocationModel?> ReadIndirectByRepresentativeIdAndId(
-    string representativeId,
-    RoleModel role,
+  public async Task<LocationModel?> ReadAccessibleById(
     string locationId,
     CancellationToken cancellationToken,
     bool deleted = false
   )
   {
-    var entity = await dataLocationQueries.ReadIndirectByRepresentativeIdAndId(
-      representativeId,
-      role.ToEntity(),
+    var scope = await accessScopeProvider.Current();
+
+    var entity = await dataLocationQueries.ReadAccessibleById(
+      scope,
       locationId,
       cancellationToken,
       deleted
@@ -59,11 +59,7 @@ public class LocationQueries(
     return model;
   }
 
-  public async Task<
-    PaginatedList<LocationModel>
-  > ReadIndirectByRepresentativeId(
-    string representativeId,
-    RoleModel role,
+  public async Task<PaginatedList<LocationModel>> ReadAccessible(
     int pageNumber,
     CancellationToken cancellationToken,
     int pageSize = QueryConstants.DefaultPageCount,
@@ -71,9 +67,10 @@ public class LocationQueries(
     string? title = null
   )
   {
-    var entities = await dataLocationQueries.ReadIndirectByRepresentativeId(
-      representativeId,
-      role.ToEntity(),
+    var scope = await accessScopeProvider.Current();
+
+    var entities = await dataLocationQueries.ReadAccessible(
+      scope,
       pageNumber,
       cancellationToken,
       pageSize,
@@ -88,15 +85,14 @@ public class LocationQueries(
     return models;
   }
 
-  public async Task<List<LocationModel>> ReadAllIndirectByRepresentativeId(
-    string representativeId,
-    RoleModel role,
+  public async Task<List<LocationModel>> ReadAllAccessible(
     CancellationToken cancellationToken
   )
   {
-    var entities = await dataLocationQueries.ReadAllIndirectByRepresentativeId(
-      representativeId,
-      role.ToEntity(),
+    var scope = await accessScopeProvider.Current();
+
+    var entities = await dataLocationQueries.ReadAllAccessible(
+      scope,
       cancellationToken
     );
 

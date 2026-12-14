@@ -60,7 +60,7 @@ public partial class IndexPageTest : OzdsServerTestBase
 
     var pageAssertions = Assertions.Expect(Page);
     await pageAssertions.ToHaveURLAsync(IndexRegex());
-    var logoLocator = Page.Locator("img[src=\"/logo.svg\"]");
+    var logoLocator = Page.Locator("img[alt*=\"HELB\"]").First;
     var logoAssertions = Assertions.Expect(logoLocator);
     await logoAssertions.ToBeVisibleAsync();
   }

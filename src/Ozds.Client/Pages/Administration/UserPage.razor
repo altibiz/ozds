@@ -1,12 +1,15 @@
 @namespace Ozds.Client.Pages
 
-@page "/administration/user/{id}"
+@page "/administration/user/{id?}"
+@attribute [AuthorizeRoles(RoleModel.OperatorRepresentative)]
 @using Microsoft.AspNetCore.Components.Forms
 @using MudBlazor
 @using Ozds.Business.Models
+@using Ozds.Business.Models.Complex
 @using Ozds.Business.Models.Composite
 @using Ozds.Business.Models.Joins
 @using Ozds.Business.Reflection
+@using Ozds.Client.Components.Fields
 @using Ozds.Client.Components.Models
 @using Ozds.Client.Components.Streaming
 @inherits Ozds.Client.Components.Models.Base.OzdsIdentifiableModelPageComponentBase<Ozds.Business.Models.RepresentativeModel>
@@ -15,16 +18,20 @@
 
 <MappedMutating
   T="MaybeRepresentingUserModel"
-  TMapped="UserModel"
+  TMapped="AccountModel"
   LoadAsync="OnUserLoadAsync"
+  NewAsync="OnNewAsync"
+  CreateAsync="OnUserCreateAsync"
   UpdateAsync="OnUserUpdateAsync"
   DeleteAsync="OnUserDeleteAsync"
-  Map="@(model => model.User)"
+  Map="@(model => model.Account)"
   WithHeading
   WithTitle
   WithPreview>
   <Details>
-    <Details Model="@context.Model.User"/>
+    <FieldSection Title="@Translate(typeof(AccountModel))">
+      <Details Model="@context.Model.Account"/>
+    </FieldSection>
 
     @if (context.Model.Representative is { } representative)
     {
@@ -32,74 +39,104 @@
     }
   </Details>
   <Edit>
-    <PrefixedEdit Model="@context.Model" Prefix="@(x => x.User)"/>
+    <FieldSection Title="@Translate(typeof(AccountModel))">
+      <PrefixedEdit Model="@context.Model" Prefix="@(x => x.Account)"/>
 
-    <PrefixedEdit Model="@context.Model" Prefix="@(x => x.Representative)"/>
+      @if (context.Created)
+      {
+        <PrefixedEdit
+          Model="@context.Model"
+          Prefix="@(x => x.NewPassword)"/>
+      }
+    </FieldSection>
+
+    @if (context.Model.Representative is { } representative)
+    {
+      <FieldSection Title="@Translate(typeof(PhysicalPersonModel))">
+        <PrefixedEdit
+          Model="@representative"
+          Prefix="@(x => x.PhysicalPerson)"/>
+      </FieldSection>
+    }
+
+    <FieldSection Title="@Translate(typeof(RepresentativeModel))">
+      <PrefixedEdit Model="@context.Model" Prefix="@(x => x.Representative)"/>
+    </FieldSection>
   </Edit>
   <Footer>
     @if (!context.Created)
     {
       @if (password is not null)
       {
-        <MudText Class="my-4" Typo="Typo.h5">
-          @Translate("Change password")
-        </MudText>
-
         <EditForm
           Model="@password"
           OnValidSubmit="OnPasswordUpdateAsync"
           Context="editContext">
           <DataAnnotationsValidator/>
 
-          <Edit Model="@password"/>
+          <FieldSection Title="@Translate("Change password")">
+            <Edit Model="@password"/>
 
-          <MudText Color="Color.Error" Class="ml-4">
-            <ValidationSummary/>
-          </MudText>
+            <MudText Color="Color.Error" Class="ml-4">
+              <ValidationSummary/>
+            </MudText>
 
-          <MudButton
-            Variant="Variant.Filled"
-            Color="Color.Success"
-            Class="mt-4"
-            ButtonType="ButtonType.Submit">
-            @Translate("Update password")
-          </MudButton>
+            <MudButton
+              Variant="Variant.Filled"
+              Color="Color.Success"
+              Class="mt-4"
+              ButtonType="ButtonType.Submit">
+              @Translate("Update password")
+            </MudButton>
+          </FieldSection>
         </EditForm>
       }
 
+      <MudDivider Class="my-8"/>
+
       <Table
-        Class="mt-4"
+        WithHeading
         PageAsync="OnLocationsPageAsync"/>
 
       @if (RepresentativeState.Representative.Role
         == RoleModel.OperatorRepresentative)
       {
-        <Mutating
-          T="LocationRepresentativeModel"
-          JoinActivationSide="@typeof(RepresentativeModel)"
-          JoinActivationId="@Id"
-          Reload
-          Class="mt-4"/>
+        <FieldSection
+          Title="@($"{Translate("Create")} {Translate(typeof(LocationRepresentativeModel))}")"
+          TitleTypo="Typo.subtitle1">
+          <Mutating
+            T="LocationRepresentativeModel"
+            JoinActivationSide="@typeof(RepresentativeModel)"
+            JoinActivationId="@representativeId"
+            Reload/>
+        </FieldSection>
       }
 
+      <MudDivider Class="my-8"/>
+
       <Table
-        Class="mt-4"
+        WithHeading
         PageAsync="OnNetworkUsersPageAsync"/>
 
       @if (RepresentativeState.Representative.Role
         == RoleModel.OperatorRepresentative)
       {
-        <Mutating
-          T="NetworkUserRepresentativeModel"
-          JoinActivationSide="@typeof(RepresentativeModel)"
-          JoinActivationId="@Id"
-          Reload
-          Class="mt-4"/>
+        <FieldSection
+          Title="@($"{Translate("Create")} {Translate(typeof(NetworkUserRepresentativeModel))}")"
+          TitleTypo="Typo.subtitle1">
+          <Mutating
+            T="NetworkUserRepresentativeModel"
+            JoinActivationSide="@typeof(RepresentativeModel)"
+            JoinActivationId="@representativeId"
+            Reload/>
+        </FieldSection>
       }
 
+      <MudDivider Class="my-8"/>
+
       <Table
-        PageAsync="OnApiKeysPageAsync"
-        Class="mt-4"/>
+        WithHeading
+        PageAsync="OnApiKeysPageAsync"/>
 
       @if (RepresentativeState.Representative.Role
         == RoleModel.OperatorRepresentative)
@@ -108,7 +145,7 @@
           Class="mt-4"
           Variant="Variant.Outlined"
           Color="Color.Primary"
-          Href="@(PageHref<ApiKeyPage>(queryParameters: new Dictionary<string, object?> { { nameof(ApiKeyPage.PrincipalModelType), ModelReflector.ResolveModelName(typeof(RepresentativeModel)) }, { nameof(ApiKeyPage.PrincipalModelId), Id } }))">
+          Href="@(PageHref<ApiKeyPage>(queryParameters: new Dictionary<string, object?> { { nameof(ApiKeyPage.PrincipalModelType), ModelReflector.ResolveModelName(typeof(RepresentativeModel)) }, { nameof(ApiKeyPage.PrincipalModelId), representativeId } }))">
           @Translate("Create") @Translate(typeof(ApiKeyModel))
         </MudButton>
       }

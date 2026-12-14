@@ -1,7 +1,9 @@
 using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Ozds.Business.Queries;
+using Ozds.Data.Entities;
 using Ozds.Server.ViewModels;
 
 namespace Ozds.Server.Controllers.App;
@@ -9,7 +11,8 @@ namespace Ozds.Server.Controllers.App;
 [Route("app")]
 public class AppIndexController(
   IAntiforgery antiforgery,
-  LocalizationQueries localizationQueries
+  LocalizationQueries localizationQueries,
+  SignInManager<OzdsAccount> signInManager
 ) : Controller
 {
   public const string LocalStorageCulture = "_";
@@ -24,11 +27,17 @@ public class AppIndexController(
   [HttpGet]
   [Route("{culture}/{**catchall}")]
   [Authorize]
-  public IActionResult Index(string culture, string? catchall)
+  public async Task<IActionResult> Index(string culture, string? catchall)
   {
     if (catchall?.StartsWith("_content") ?? false)
     {
       return Redirect($"/{catchall}");
+    }
+
+    if (await signInManager.ValidateSecurityStampAsync(User) is null)
+    {
+      await signInManager.SignOutAsync();
+      return Challenge();
     }
 
     var cultureInfo = localizationQueries.IdToCulture(culture);

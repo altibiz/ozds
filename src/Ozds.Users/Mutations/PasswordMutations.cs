@@ -1,99 +1,171 @@
-using System.Text;
-using Microsoft.Extensions.Options;
-using Novell.Directory.Ldap;
-using Novell.Directory.Ldap.Asn1;
-using Ozds.Users.Entities;
+using Microsoft.AspNetCore.Identity;
+using Ozds.Data.Entities;
+using Ozds.Data.Entities.Enums;
+using Ozds.Data.Mutations;
+using Ozds.Data.Queries;
+using Ozds.Users.Authentication;
+using Ozds.Users.Extensions.Conversions;
 using Ozds.Users.Mutations.Abstractions;
-using Ozds.Users.Options;
 
 namespace Ozds.Users.Mutations;
 
 public class PasswordMutations(
-  IServiceProvider serviceProvider,
-  ILogger<PasswordMutations> logger,
-  IOptions<OzdsUsersOptions> options
+  IServiceScopeFactory scopeFactory,
+  TokenIssuer tokenIssuer,
+  TokenValidator tokenValidator,
+  TokenMutations tokenMutations,
+  TokenQueries tokenQueries
 ) : IMutations
 {
-  private const string PasswordModifyExtendedOperation =
-    "1.3.6.1.4.1.4203.1.11.1";
+  private static readonly TimeSpan ResetTokenLifetime = TimeSpan.FromHours(1);
 
-  public async Task Update(
+  private static readonly TimeSpan ResetCooldown = TimeSpan.FromMinutes(5);
+
+  public async Task<AccountResultEntity> Update(
     PasswordEntity entity,
     CancellationToken cancellationToken
   )
   {
-    using var scope = serviceProvider.CreateAsyncScope();
-    var ldapConnection =
-      scope.ServiceProvider.GetRequiredService<LdapConnection>();
+    await using var scope = scopeFactory.CreateAsyncScope();
+    var accounts = scope.ServiceProvider.GetRequiredService<
+      UserManager<OzdsAccount>
+    >();
 
-    try
+    var account = await accounts.FindByIdAsync(entity.AccountId);
+    if (account is null)
     {
-      var idFilter = $"{options.Value.Ldap.UserIdAttribute}={entity.UserId}";
-      var ouFilter = $"objectClass={options.Value.Ldap.UserFilterObjectClass}";
-      var filter = $"(&({ouFilter})({idFilter}))";
-
-      string[] attributes =
-      {
-        options.Value.Ldap.UserIdAttribute,
-        options.Value.Ldap.UserNameAttribute,
-        options.Value.Ldap.UserEmailAttribute,
-      };
-
-      var searchResults = await Task.Run(
-        () =>
-          ldapConnection.Search(
-            options.Value.Ldap.BaseDn,
-            LdapConnection.ScopeSub,
-            filter,
-            attributes,
-            false
-          ),
-        cancellationToken
+      return AccountResultEntity.Failure(
+        entity.AccountId,
+        AccountErrorKind.UserNotFound,
+        $"Account with id '{entity.AccountId}' not found"
       );
+    }
 
-      if (!searchResults.HasMore())
+    var result = await accounts.ChangePasswordAsync(
+      account,
+      entity.OldPassword,
+      entity.NewPassword
+    );
+
+    return result.ToAccountResultEntity(account.Id);
+  }
+
+  public async Task<PasswordResetRequestEntity?> IssueReset(
+    string email,
+    CancellationToken cancellationToken
+  )
+  {
+    await using var scope = scopeFactory.CreateAsyncScope();
+    var accounts = scope.ServiceProvider.GetRequiredService<
+      UserManager<OzdsAccount>
+    >();
+
+    var account = await accounts.FindByEmailAsync(email);
+    if (account?.Email is not { } accountEmail)
+    {
+      return null;
+    }
+
+    if (
+      await tokenQueries.HasRecentlyIssued(
+        account.Id,
+        TokenPurposeEntity.PasswordReset,
+        ResetCooldown,
+        cancellationToken
+      )
+    )
+    {
+      return null;
+    }
+
+    var token = await tokenIssuer.Issue(
+      new TokenEntity
       {
-        throw new InvalidOperationException(
-          $"User with id '{entity.UserId}' not found"
-        );
+        Purpose = TokenPurposeEntity.PasswordReset,
+        AccountId = account.Id,
+        NormalizedEmail = account.NormalizedEmail,
+        SecurityStamp = await accounts.GetSecurityStampAsync(account),
+      },
+      ResetTokenLifetime,
+      cancellationToken
+    );
+
+    return new PasswordResetRequestEntity(
+      account.Id,
+      accountEmail,
+      token,
+      await accounts.HasPasswordAsync(account)
+    );
+  }
+
+  public async Task<AccountResultEntity> Reset(
+    string rawToken,
+    string newPassword,
+    CancellationToken cancellationToken
+  )
+  {
+    await using var scope = scopeFactory.CreateAsyncScope();
+    var accounts = scope.ServiceProvider.GetRequiredService<
+      UserManager<OzdsAccount>
+    >();
+
+    if (
+      await tokenValidator.Validate(
+        accounts,
+        rawToken,
+        TokenPurposeEntity.PasswordReset,
+        cancellationToken
+      )
+      is not { } validated
+    )
+    {
+      return InvalidToken();
+    }
+
+    var account = validated.account;
+
+    foreach (var validator in accounts.PasswordValidators)
+    {
+      var validation = await validator.ValidateAsync(
+        accounts,
+        account,
+        newPassword
+      );
+      if (!validation.Succeeded)
+      {
+        return validation.ToAccountResultEntity(account.Id);
       }
+    }
 
-      var entry = searchResults.Next();
-      var userDn = entry.Dn;
-
-      var sequence = new Asn1Sequence();
-      var idTag = new Asn1Tagged(
-        new Asn1Identifier(Asn1Identifier.Context, false, 0),
-        new Asn1OctetString(Encoding.UTF8.GetBytes(userDn)),
-        false
-      );
-      sequence.Add(idTag);
-      var oldPasswordTag = new Asn1Tagged(
-        new Asn1Identifier(Asn1Identifier.Context, false, 1),
-        new Asn1OctetString(Encoding.UTF8.GetBytes(entity.OldPassword)),
-        false
-      );
-      sequence.Add(oldPasswordTag);
-      var newPasswordTag = new Asn1Tagged(
-        new Asn1Identifier(Asn1Identifier.Context, false, 2),
-        new Asn1OctetString(Encoding.UTF8.GetBytes(entity.NewPassword)),
-        false
-      );
-      sequence.Add(newPasswordTag);
-      var value = sequence.GetEncoding(new LberEncoder());
-      var passwordOperation = new LdapExtendedOperation(
-        PasswordModifyExtendedOperation,
-        value
-      );
-
-      await Task.Run(
-        () => ldapConnection.ExtendedOperation(passwordOperation),
+    if (
+      !await tokenMutations.Consume(
+        validated.Id,
+        TokenPurposeEntity.PasswordReset,
         cancellationToken
-      );
-    }
-    catch (Exception ex)
+      )
+    )
     {
-      logger.LogError(ex, "LDAP error during password update");
+      return InvalidToken();
     }
+
+    account.PasswordHash = accounts.PasswordHasher.HashPassword(
+      account,
+      newPassword
+    );
+    account.AccessFailedCount = 0;
+    account.LockoutEnd = null;
+
+    var result = await accounts.UpdateSecurityStampAsync(account);
+
+    return result.ToAccountResultEntity(account.Id);
+  }
+
+  private static AccountResultEntity InvalidToken()
+  {
+    return AccountResultEntity.Failure(
+      null,
+      AccountErrorKind.InvalidToken,
+      "Invalid token"
+    );
   }
 }

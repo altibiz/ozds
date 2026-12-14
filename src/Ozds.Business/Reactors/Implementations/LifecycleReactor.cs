@@ -6,6 +6,7 @@ using Ozds.Business.Models.Enums;
 using Ozds.Business.Mutations;
 using Ozds.Business.Queries;
 using Ozds.Business.Reactors.Abstractions;
+using Ozds.Users.Extensions;
 
 namespace Ozds.Business.Reactors.Implementations;
 
@@ -26,7 +27,7 @@ public class LifecycleReactor(
     var factory = serviceProvider.GetRequiredService<IServiceScopeFactory>();
 
     {
-      await using var scope = factory.CreateAsyncScope();
+      await using var scope = factory.CreateSystemScope();
       try
       {
         var mutations =
@@ -49,7 +50,7 @@ public class LifecycleReactor(
     await Task.Delay(Timeout.Infinite, stoppingToken);
 
     {
-      await using var scope = factory.CreateAsyncScope();
+      await using var scope = factory.CreateSystemScope();
       try
       {
         var mutations =

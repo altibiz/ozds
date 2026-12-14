@@ -19,5 +19,6 @@
     <PackageReference Include="CommandLineParser" />
     <PackageReference Include="Altibiz.DependencyInjection.Extensions" />
     <PackageReference Include="OpenAI" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
   </ItemGroup>
 </Project>

@@ -4,6 +4,7 @@ using MudBlazor;
 using Ozds.Business.Mutations;
 using Ozds.Client.Components.Base;
 using Ozds.Client.Components.Dialogs;
+using Ozds.Client.Components.Streaming;
 
 namespace Ozds.Client.Components.Fields;
 
@@ -73,8 +74,10 @@ public partial class UploadField : OzdsComponentBase
         {
           {
             nameof(MutatingResult.Body),
-            $"{Translate("Failed importing")}"
-              + $" {Translate(Type)} - {ex.Message}"
+            Fragment.String(
+              $"{Translate("Failed importing")}"
+                + $" {Translate(Type)} - {ex.Message}"
+            )
           },
         },
         new DialogOptions { CloseOnEscapeKey = true }

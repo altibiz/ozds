@@ -7,12 +7,12 @@
 @attribute [Navigation(
 Order = -1000,
 Title = "Dashboard",
-Icon= Icons.Material.Outlined.Home,
-Allows = [
+Icon= Icons.Material.Outlined.Home)]
+@attribute [AuthorizeRoles(
 RoleModel.OperatorRepresentative,
 RoleModel.LocationRepresentative,
 RoleModel.NetworkUserRepresentative
-])]
+)]
 @using Ozds.Business.Analysis
 @using Ozds.Business.Models.Abstractions
 @using Ozds.Client.Attributes

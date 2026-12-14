@@ -37,6 +37,17 @@ public static class RoleModelExtensions
     };
   }
 
+  // NOTE: unused, but keeping if it will be needed in future
+  public static string ToClaimValue(this RoleModel model)
+  {
+    return model.ToEntity().ToClaimValue();
+  }
+
+  public static RoleModel? FromClaimValue(this string claimValue)
+  {
+    return RoleEntityExtensions.FromClaimValue(claimValue)?.ToModel();
+  }
+
   public static List<TopicModel> ToTopics(this RoleModel model)
   {
     return model switch

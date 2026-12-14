@@ -6,8 +6,8 @@
 Order = 11,
 Title = "Meters",
 Icon = Icons.Material.Filled.Memory,
-Parent = typeof(MeasurementsPage),
-Allows = [RoleModel.OperatorRepresentative])]
+Parent = typeof(MeasurementsPage))]
+@attribute [AuthorizeRoles(RoleModel.OperatorRepresentative)]
 @using Ozds.Business.Analysis
 @using Ozds.Business.Models.Abstractions
 @using Ozds.Client.Attributes
@@ -15,13 +15,6 @@ Allows = [RoleModel.OperatorRepresentative])]
 @using Ozds.Client.Components.Streaming
 @using Ozds.Client.State
 @inherits Ozds.Client.Components.Base.OzdsComponentBase
-
-@if (RepresentativeState.Representative.Role
-  is not RoleModel.OperatorRepresentative)
-{
-  <NotFound/>
-  return;
-}
 
 @{
   var analyses = Analyzer.AnalyzeByMeter(AnalysisState.AnalysisBases.Value);

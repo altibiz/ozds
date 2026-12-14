@@ -15,7 +15,7 @@ jobs:
       - name: checkout
         uses: actions/checkout@v4
         with:
-          token: ${{ secrets.PERSONAL_ACCESS_TOKEN_HRVOJE }}
+          token: ${{ secrets.GENERATE_PUSH_TOKEN }}
 
       - name: install-nix
         uses: cachix/install-nix-action@v30

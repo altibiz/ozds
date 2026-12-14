@@ -2,6 +2,65 @@
 
 ```mermaid
 erDiagram
+    AspNetRoleClaims {
+        text claim_type
+        text claim_value
+        integer id PK
+        text role_id FK
+    }
+
+    AspNetRoles {
+        text concurrency_stamp
+        text id PK
+        character_varying name
+        character_varying normalized_name
+    }
+
+    AspNetUserClaims {
+        text claim_type
+        text claim_value
+        integer id PK
+        text user_id FK
+    }
+
+    AspNetUserLogins {
+        text login_provider PK
+        text provider_display_name
+        text provider_key PK
+        text user_id FK
+    }
+
+    AspNetUserRoles {
+        text role_id PK,FK
+        text user_id PK,FK
+    }
+
+    AspNetUserTokens {
+        text login_provider PK
+        text name PK
+        text user_id PK,FK
+        text value
+    }
+
+    AspNetUsers {
+        integer access_failed_count
+        text concurrency_stamp
+        text display_name
+        character_varying email
+        boolean email_confirmed
+        text id PK
+        boolean lockout_enabled
+        timestamp_with_time_zone lockout_end
+        character_varying normalized_email
+        character_varying normalized_user_name
+        text password_hash
+        text phone_number
+        boolean phone_number_confirmed
+        text security_stamp
+        boolean two_factor_enabled
+        character_varying user_name
+    }
+
     __OzdsDataDbContext {
         character_varying migration_id PK
         character_varying product_version
@@ -13,6 +72,11 @@ erDiagram
     }
 
     __OzdsMessagingDbContext {
+        character_varying migration_id PK
+        character_varying product_version
+    }
+
+    __OzdsUsersDbContext {
         character_varying migration_id PK
         character_varying product_version
     }
@@ -1072,6 +1136,12 @@ erDiagram
         text title
     }
 
+    AspNetRoleClaims }o--|| AspNetRoles : "role_id"
+    AspNetUserRoles }o--|| AspNetRoles : "role_id"
+    AspNetUserClaims }o--|| AspNetUsers : "user_id"
+    AspNetUserLogins }o--|| AspNetUsers : "user_id"
+    AspNetUserRoles }o--|| AspNetUsers : "user_id"
+    AspNetUserTokens }o--|| AspNetUsers : "user_id"
     abb_b2x_aggregates }o--|| measurement_locations : "measurement_location_id"
     abb_b2x_aggregates }o--|| meters : "meter_id"
     abb_b2x_measurements }o--|| measurement_locations : "measurement_location_id"

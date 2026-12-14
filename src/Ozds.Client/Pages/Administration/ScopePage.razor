@@ -1,6 +1,7 @@
 @namespace Ozds.Client.Pages
 
 @page "/administration/scope/{id?}"
+@attribute [AuthorizeRoles(RoleModel.OperatorRepresentative)]
 @using Ozds.Business.Models.Abstractions
 @using Ozds.Client.Components.Streaming
 @inherits Ozds.Client.Components.Models.Base.OzdsIdentifiableModelPageComponentBase<Ozds.Business.Models.Abstractions.IScope>

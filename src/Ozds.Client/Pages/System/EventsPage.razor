@@ -5,8 +5,8 @@
 @attribute [Navigation(
 Title = "Events",
 Icon = Icons.Material.Filled.EditNotifications,
-Parent = typeof(SystemPage),
-Allows = [RoleModel.OperatorRepresentative])]
+Parent = typeof(SystemPage))]
+@attribute [AuthorizeRoles(RoleModel.OperatorRepresentative)]
 @using Ozds.Business.Models.Enums
 @using Ozds.Client.Attributes
 @using Ozds.Client.Components.Fields
@@ -14,13 +14,6 @@ Allows = [RoleModel.OperatorRepresentative])]
 @inherits Ozds.Client.Components.Base.OzdsComponentBase
 
 @inject IHostEnvironment Environment
-
-@if (RepresentativeState.Representative.Role
-  is not RoleModel.OperatorRepresentative)
-{
-  <NotFound/>
-  return;
-}
 
 <Table
   Class="mt-4"

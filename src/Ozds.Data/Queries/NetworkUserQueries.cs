@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
+using Ozds.Data.Access;
 using Ozds.Data.Context;
 using Ozds.Data.Entities;
-using Ozds.Data.Entities.Enums;
 using Ozds.Data.Entities.Joins;
 using Ozds.Data.Extensions;
 using Ozds.Data.Queries.Abstractions;
@@ -57,9 +57,8 @@ public class NetworkUserQueries(IDbContextFactory<DataDbContext> factory)
     return items.ToPaginatedList(count);
   }
 
-  public async Task<NetworkUserEntity?> ReadIndirectByRepresentativeIdAndId(
-    string representativeId,
-    RoleEntity role,
+  public async Task<NetworkUserEntity?> ReadAccessibleById(
+    AccessScope scope,
     string networkUserId,
     CancellationToken cancellationToken,
     bool deleted = false
@@ -69,42 +68,9 @@ public class NetworkUserQueries(IDbContextFactory<DataDbContext> factory)
       cancellationToken
     );
 
-    var filtered = role switch
-    {
-      RoleEntity.NetworkUserRepresentative => context
-        .NetworkUserRepresentatives.Where(
-          context.ForeignKeyEquals<NetworkUserRepresentativeEntity>(
-            nameof(NetworkUserRepresentativeEntity.Representative),
-            representativeId
-          )
-        )
-        .Include(x => x.NetworkUser)
-        .Select(x => x.NetworkUser),
-      RoleEntity.LocationRepresentative => context
-        .Representatives.Where(
-          context.PrimaryKeyEquals<RepresentativeEntity>(representativeId)
-        )
-        .Include(x => x.Locations)
-          .ThenInclude(x => x.NetworkUsers)
-        .SelectMany(x => x.Locations.SelectMany(x => x.NetworkUsers))
-        .Concat(
-          context
-            .NetworkUserRepresentatives.Where(
-              context.ForeignKeyEquals<NetworkUserRepresentativeEntity>(
-                nameof(NetworkUserRepresentativeEntity.Representative),
-                representativeId
-              )
-            )
-            .Include(x => x.NetworkUser)
-            .Select(x => x.NetworkUser)
-        ),
-      RoleEntity.OperatorRepresentative => context.NetworkUsers,
-      _ => throw new ArgumentOutOfRangeException(nameof(role)),
-    };
-
-    filtered = filtered.Where(
-      context.PrimaryKeyEquals<NetworkUserEntity>(networkUserId)
-    );
+    var filtered = context
+      .AccessibleNetworkUsers(scope)
+      .Where(context.PrimaryKeyEquals<NetworkUserEntity>(networkUserId));
 
     if (!deleted)
     {
@@ -120,11 +86,8 @@ public class NetworkUserQueries(IDbContextFactory<DataDbContext> factory)
     return item;
   }
 
-  public async Task<
-    PaginatedList<NetworkUserEntity>
-  > ReadIndirectByRepresentativeId(
-    string representativeId,
-    RoleEntity role,
+  public async Task<PaginatedList<NetworkUserEntity>> ReadAccessible(
+    AccessScope scope,
     int pageNumber,
     CancellationToken cancellationToken,
     int pageCount = QueryConstants.DefaultPageCount,
@@ -136,38 +99,7 @@ public class NetworkUserQueries(IDbContextFactory<DataDbContext> factory)
       cancellationToken
     );
 
-    var filtered = role switch
-    {
-      RoleEntity.NetworkUserRepresentative => context
-        .NetworkUserRepresentatives.Where(
-          context.ForeignKeyEquals<NetworkUserRepresentativeEntity>(
-            nameof(NetworkUserRepresentativeEntity.Representative),
-            representativeId
-          )
-        )
-        .Include(x => x.NetworkUser)
-        .Select(x => x.NetworkUser),
-      RoleEntity.LocationRepresentative => context
-        .Representatives.Where(
-          context.PrimaryKeyEquals<RepresentativeEntity>(representativeId)
-        )
-        .Include(x => x.Locations)
-          .ThenInclude(x => x.NetworkUsers)
-        .SelectMany(x => x.Locations.SelectMany(x => x.NetworkUsers))
-        .Concat(
-          context
-            .NetworkUserRepresentatives.Where(
-              context.ForeignKeyEquals<NetworkUserRepresentativeEntity>(
-                nameof(NetworkUserRepresentativeEntity.Representative),
-                representativeId
-              )
-            )
-            .Include(x => x.NetworkUser)
-            .Select(x => x.NetworkUser)
-        ),
-      RoleEntity.OperatorRepresentative => context.NetworkUsers,
-      _ => throw new ArgumentOutOfRangeException(nameof(role)),
-    };
+    var filtered = context.AccessibleNetworkUsers(scope);
 
     if (!deleted)
     {

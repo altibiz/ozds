@@ -1,35 +1,33 @@
 using Altibiz.DependencyInjection.Extensions;
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Authentication.OpenIdConnect;
-using Microsoft.IdentityModel.Protocols.OpenIdConnect;
-using Novell.Directory.Ldap;
+using Microsoft.AspNetCore.Identity;
+using Ozds.Data.Context;
+using Ozds.Data.Entities;
+using Ozds.Users.Authentication;
 using Ozds.Users.Mutations.Abstractions;
 using Ozds.Users.Options;
 using Ozds.Users.Queries.Abstractions;
+using Ozds.Users.Testing;
 
 namespace Ozds.Users.Extensions;
 
 public static class HostExtensions
 {
-  public const string AuthenticationScheme =
-    CookieAuthenticationDefaults.AuthenticationScheme;
-
-  public const string ChallengeScheme =
-    OpenIdConnectDefaults.AuthenticationScheme;
+  public static readonly string AuthenticationScheme =
+    IdentityConstants.ApplicationScheme;
 
   public static IHostApplicationBuilder AddOzdsUsers(
     this IHostApplicationBuilder builder
   )
   {
     builder.AddOptions();
+    builder.AddHttp();
+    builder.AddIdentityServices();
     builder.AddQueries();
     builder.AddMutations();
-    builder.AddHttp();
-    builder.AddLdap();
+
     if (ConfigureOzdsUsersOptions.WithAuth(builder.Configuration))
     {
-      builder.AddOidc();
+      builder.AddAuthenticationSchemes();
     }
 
     return builder;
@@ -67,162 +65,127 @@ public static class HostExtensions
     return builder;
   }
 
-  private static IHostApplicationBuilder AddLdap(
-    this IHostApplicationBuilder builder
-  )
-  {
-    builder.Services.AddScoped(serviceProvider =>
-    {
-      var connectionString = ConfigureOzdsUsersOptions.LdapConnectionString(
-        builder.Configuration
-      );
-
-      var options = new LdapConnectionOptions();
-      if (builder.Environment.IsDevelopment())
-      {
-        options.ConfigureRemoteCertificateValidationCallback(
-          (sender, certificate, chain, errors) =>
-          {
-            return true;
-          }
-        );
-      }
-
-      var connection = new LdapConnection(options);
-      if (connectionString.Ssl)
-      {
-        connection.SecureSocketLayer = true;
-      }
-
-      connection.Connect(connectionString.Host, connectionString.Port);
-      connection.Bind(connectionString.User, connectionString.Password);
-
-      return connection;
-    });
-
-    return builder;
-  }
-
-  private static IHostApplicationBuilder AddOidc(
+  private static IHostApplicationBuilder AddIdentityServices(
     this IHostApplicationBuilder builder
   )
   {
     builder
       .Services.AddAuthentication(options =>
       {
-        options.DefaultScheme =
-          CookieAuthenticationDefaults.AuthenticationScheme;
-        options.DefaultChallengeScheme =
-          OpenIdConnectDefaults.AuthenticationScheme;
+        options.DefaultScheme = IdentityConstants.ApplicationScheme;
+        options.DefaultChallengeScheme = IdentityConstants.ApplicationScheme;
+        options.DefaultSignInScheme = IdentityConstants.ExternalScheme;
       })
-      .AddCookie()
-      .AddOpenIdConnect(options =>
+      .AddIdentityCookies();
+
+    builder
+      .Services.AddIdentityCore<OzdsAccount>(options =>
       {
-        var connectionString = ConfigureOzdsUsersOptions.OidcConnectionString(
-          builder.Configuration
-        );
-        var requireHttpsMetadata =
-          ConfigureOzdsUsersOptions.RequireHttpsMetadata(builder.Configuration);
-        var authLogoutSubpath = ConfigureOzdsUsersOptions.AuthLogoutSubpath(
-          builder.Configuration
-        );
-        var idKey = ConfigureOzdsUsersOptions.IdKey(builder.Configuration);
-        var idClaim = ConfigureOzdsUsersOptions.IdClaim(builder.Configuration);
-        var signInCallbackSubpath =
-          ConfigureOzdsUsersOptions.SignInCallbackSubpath(
-            builder.Configuration
-          );
-        var signOutCallbackSubpath =
-          ConfigureOzdsUsersOptions.SignOutCallbackSubpath(
-            builder.Configuration
-          );
+        options.Password.RequireDigit = true;
+        options.Password.RequireLowercase = true;
+        options.Password.RequireUppercase = true;
+        options.Password.RequireNonAlphanumeric = true;
+        options.Password.RequiredLength = 8;
+        options.Password.RequiredUniqueChars = 1;
 
-        options.Authority = connectionString.Authority;
-        options.RequireHttpsMetadata =
-          requireHttpsMetadata ?? !builder.Environment.IsDevelopment();
-        options.ClientId = connectionString.ClientId;
-        options.ClientSecret = connectionString.ClientSecret;
-        options.ResponseType = OpenIdConnectResponseType.Code;
-        options.Scope.Clear();
-        options.Scope.Add("openid");
-        options.Scope.Add("profile");
-        options.Scope.Add("email");
-        options.Scope.Add("offline_access");
+        options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
+        options.Lockout.MaxFailedAccessAttempts = 5;
+        options.Lockout.AllowedForNewUsers = true;
 
-        options.CallbackPath = $"/{signInCallbackSubpath}";
-        options.SignedOutCallbackPath = $"/{signOutCallbackSubpath}";
-        var events = new OpenIdConnectEvents();
-        if (authLogoutSubpath is { } logoutSubpath)
+        options.User.RequireUniqueEmail = true;
+
+        options.SignIn.RequireConfirmedEmail = false;
+        options.SignIn.RequireConfirmedAccount = false;
+      })
+      .AddEntityFrameworkStores<DataDbContext>()
+      .AddSignInManager()
+      .AddDefaultTokenProviders()
+      .AddClaimsPrincipalFactory<OzdsClaimsPrincipalFactory>();
+
+    builder.Services.Configure<SecurityStampValidatorOptions>(options =>
+      options.ValidationInterval = TimeSpan.FromMinutes(5)
+    );
+
+    // NOTE: system principal for background tasks and jobs (reactors...)
+    builder.Services.AddScoped<PrincipalOverride>();
+
+    builder.Services.AddScoped<TokenIssuer>();
+    builder.Services.AddScoped<TokenValidator>();
+
+    return builder;
+  }
+
+  private static IHostApplicationBuilder AddAuthenticationSchemes(
+    this IHostApplicationBuilder builder
+  )
+  {
+    builder.Services.ConfigureApplicationCookie(options =>
+    {
+      options.Cookie.Name = ".Ozds.Auth";
+      options.Cookie.HttpOnly = true;
+      options.Cookie.SameSite = SameSiteMode.Lax;
+      options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
+        ? CookieSecurePolicy.SameAsRequest
+        : CookieSecurePolicy.Always;
+
+      options.ExpireTimeSpan = TimeSpan.FromDays(7);
+      options.SlidingExpiration = true;
+
+      options.LoginPath = "/app/auth/login";
+      options.LogoutPath = "/app/auth/logout";
+      options.AccessDeniedPath = "/app/auth/access-denied";
+
+      options.Events.OnRedirectToLogin = context =>
+      {
+        if (context.Request.Path.StartsWithSegments("/api"))
         {
-          events.OnRedirectToIdentityProviderForSignOut = context =>
-          {
-            context.ProtocolMessage.IssuerAddress =
-              $"{connectionString.Authority}/{logoutSubpath}";
-            return Task.CompletedTask;
-          };
+          context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+          return Task.CompletedTask;
         }
 
-        if (builder.Environment.IsDevelopment())
-        {
-          events.OnUserInformationReceived = context =>
-          {
-            var logger = context.HttpContext.RequestServices.GetRequiredService<
-              ILogger<OpenIdConnectEvents>
-            >();
-            logger.LogDebug(
-              "User info received from user info endpoint: {User}",
-              context.User.ToString()
-            );
-            return Task.CompletedTask;
-          };
-          events.OnTokenValidated = context =>
-          {
-            var logger = context.HttpContext.RequestServices.GetRequiredService<
-              ILogger<OpenIdConnectEvents>
-            >();
-            logger.LogDebug("Token validated. Claims from ID token:");
-            foreach (var claim in context.Principal?.Claims ?? [])
-            {
-              logger.LogDebug(
-                "Type: {Type}, Value: {Value}",
-                claim.Type,
-                claim.Value
-              );
-            }
-
-            return Task.CompletedTask;
-          };
-          events.OnAuthenticationFailed = context =>
-          {
-            var logger = context.HttpContext.RequestServices.GetRequiredService<
-              ILogger<OpenIdConnectEvents>
-            >();
-            logger.LogDebug(context.Exception, "Authentication failed");
-            return Task.CompletedTask;
-          };
-        }
-
-        options.Events = events;
-
-        if (builder.Environment.IsDevelopment())
-        {
-          options.RequireHttpsMetadata = false;
-#pragma warning disable S4830 // Server certificates should be verified during SSL/TLS connections
-          options.BackchannelHttpHandler = new HttpClientHandler
-          {
-            ServerCertificateCustomValidationCallback =
-              HttpClientHandler.DangerousAcceptAnyServerCertificateValidator,
-          };
-#pragma warning restore S4830 // Server certificates should be verified during SSL/TLS connections
-        }
-
-        options.MapInboundClaims = true;
-        options.SaveTokens = true;
-        options.GetClaimsFromUserInfoEndpoint = true;
-        options.ClaimActions.MapJsonKey(idClaim, idKey);
-      });
+        context.Response.Redirect(context.RedirectUri);
+        return Task.CompletedTask;
+      };
+    });
 
     builder.Services.AddAuthorization();
+
+    var configuration = builder.Configuration;
+
+    if (
+      ConfigureOzdsUsersOptions.Microsoft(configuration) is
+      { } microsoftOAuthConfig
+    )
+    {
+      builder
+        .Services.AddAuthentication()
+        .AddMicrosoftAccount(options =>
+        {
+          options.ClientId = microsoftOAuthConfig.ClientId;
+          options.ClientSecret = microsoftOAuthConfig.ClientSecret;
+
+          if (builder.Environment.IsDevelopment())
+          {
+            options.CorrelationCookie.SecurePolicy =
+              CookieSecurePolicy.SameAsRequest;
+            options.CorrelationCookie.SameSite = SameSiteMode.Lax;
+          }
+        });
+    }
+
+    if (builder.Environment.IsDevelopment())
+    {
+      builder
+        .Services.AddAuthentication()
+        .AddScheme<StubExternalOptions, StubExternalHandler>(
+          StubExternalHandler.SchemeName,
+          displayName: "Stub provider",
+          configureOptions: options =>
+            configuration
+              .GetSection("Ozds:Users:Authentication:Stub")
+              .Bind(options)
+        );
+    }
 
     return builder;
   }

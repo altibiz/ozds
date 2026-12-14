@@ -10,6 +10,39 @@ public static class DbContextTableExtensions
     return context.Model.FindEntityType(type)?.GetTableName();
   }
 
+  public static string? GetUniqueConstraintProperty(
+    this DbContext context,
+    Type type,
+    string? constraintName
+  )
+  {
+    if (constraintName is null)
+    {
+      return null;
+    }
+
+    var entityType = context.Model.FindEntityType(type);
+    if (entityType is null)
+    {
+      return null;
+    }
+
+    if (
+      entityType.FindPrimaryKey() is { } key
+      && key.GetName() == constraintName
+    )
+    {
+      return key.Properties[0].Name;
+    }
+
+    return entityType
+      .GetIndexes()
+      .Where(index => index.IsUnique)
+      .FirstOrDefault(index => index.GetDatabaseName() == constraintName)
+      ?.Properties[0]
+      .Name;
+  }
+
   public static string? GetColumnName(
     this DbContext context,
     Type type,

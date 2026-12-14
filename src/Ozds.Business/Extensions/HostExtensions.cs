@@ -1,10 +1,13 @@
 using Altibiz.DependencyInjection.Extensions;
+using Microsoft.AspNetCore.Authorization;
 using Ozds.Business.Activation;
 using Ozds.Business.Activation.Abstractions;
 using Ozds.Business.Aggregation;
 using Ozds.Business.Aggregation.Abstractions;
 using Ozds.Business.Analysis;
 using Ozds.Business.Authorization;
+using Ozds.Business.Authorization.Permissions;
+using Ozds.Business.Authorization.Policies.Handlers;
 using Ozds.Business.Buffers.Abstractions;
 using Ozds.Business.Conversion;
 using Ozds.Business.Conversion.Abstractions;
@@ -19,6 +22,7 @@ using Ozds.Business.Options;
 using Ozds.Business.Queries.Abstractions;
 using Ozds.Business.Reactors.Abstractions;
 using Ozds.Business.Reflection;
+using Ozds.Business.Services;
 using Ozds.Business.Validation;
 using Ozds.Business.Validation.Abstractions;
 
@@ -44,12 +48,22 @@ public static class HostExtensions
     builder.AddQueries();
     builder.AddValidation();
     builder.AddBuffers();
+    builder.AddSeeding();
 
     if (ConfigureOzdsBusinessOptions.WithReactors(builder.Configuration))
     {
       builder.AddReactors();
     }
 
+    return builder;
+  }
+
+  private static IHostApplicationBuilder AddSeeding(
+    this IHostApplicationBuilder builder
+  )
+  {
+    builder.Services.AddHostedService<AccountSeedService>();
+    builder.Services.AddHostedService<AccountBackfillService>();
     return builder;
   }
 
@@ -100,10 +114,6 @@ public static class HostExtensions
       typeof(IModelReportEntityConverter)
     );
     builder.Services.AddSingleton(typeof(ModelReportEntityConverter));
-    builder.Services.AddTransientAssignableTo(
-      typeof(IModelUserEntityConverter)
-    );
-    builder.Services.AddSingleton(typeof(ModelUserEntityConverter));
     builder.Services.AddTransientAssignableTo(
       typeof(IModelCachingEntityConverter)
     );
@@ -184,7 +194,7 @@ public static class HostExtensions
   )
   {
     builder.Services.AddTransientAssignableTo(typeof(IValidator));
-    builder.Services.AddSingleton(typeof(ModelValidator));
+    builder.Services.AddScoped(typeof(ModelValidator));
     builder.Services.AddSingleton(typeof(HtmlSanitizer));
     return builder;
   }
@@ -219,6 +229,23 @@ public static class HostExtensions
   )
   {
     builder.Services.AddSingleton(typeof(ApiKeyManager));
+    builder.Services.AddScoped(typeof(AuthorizationGuard));
+    builder.Services.AddScoped(typeof(AccessScopeProvider));
+    builder.Services.AddScoped(typeof(ResourceAccess));
+
+    builder.Services.AddSingleton<
+      IAuthorizationHandler,
+      SystemAuthorizationHandler
+    >();
+
+    builder.Services.AddAuthorizationCore(options =>
+    {
+      foreach (var (permission, roles) in OzdsPermissionRoles.Map)
+      {
+        options.AddPolicy(permission, policy => policy.RequireRoles(roles));
+      }
+    });
+
     return builder;
   }
 }

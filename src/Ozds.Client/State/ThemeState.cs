@@ -15,13 +15,13 @@ public record ThemeState(
     {
       PaletteLight = new PaletteLight
       {
-        Primary = "#0072bc",
-        AppbarBackground = "#0072bc",
+        Primary = "#0082ca",
+        AppbarBackground = "#0082ca",
       },
       PaletteDark = new PaletteDark
       {
-        Primary = "#23a8ff",
-        AppbarBackground = "#0072bc",
+        Primary = "#3aafe0",
+        AppbarBackground = "#0082ca",
       },
       LayoutProperties = new LayoutProperties { DefaultBorderRadius = "0px" },
       Typography = new Typography

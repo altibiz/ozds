@@ -55,6 +55,17 @@
                                <NotFound Type="@typeof(T)"/>
                              }
                            }
+                           else if (_state.Stage is LoadingStage.Unauthorized)
+                           {
+                             if (Unauthorized is not null)
+                             {
+                               @Unauthorized
+                             }
+                             else
+                             {
+                               <NotAuthorized/>
+                             }
+                           }
                            else if (_state.Stage is LoadingStage.Created)
                            {
                              @if (Activate || ActivateAsync)

@@ -21,6 +21,7 @@ public class DailyMeasurementDeletionJob(
   {
     var eventArgs = new ArchivalJobEventArgs
     {
+      Kind = ArchivalJobKind.DailyMeasurementDeletion,
       ScheduledAt = ScheduledAt,
       StartedAt = context.Trigger.StartTimeUtc,
       ScheduledFireAt = context.ScheduledFireTimeUtc ?? default,

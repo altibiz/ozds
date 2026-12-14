@@ -6,22 +6,12 @@
 Order = 1000,
 Title = "Catalogues",
 Icon = Icons.Material.Filled.AddBusiness,
-Parent = typeof(FinancesPage),
-Allows = [
-RoleModel.OperatorRepresentative,
-])]
+Parent = typeof(FinancesPage))]
+@attribute [AuthorizeRoles(RoleModel.OperatorRepresentative)]
 @using Ozds.Business.Models.Abstractions
 @using Ozds.Client.Attributes
 @using Ozds.Client.Components.Streaming
-@using Ozds.Client.State
 @inherits Ozds.Client.Components.Base.OzdsComponentBase
-
-@if (RepresentativeState.Representative.Role
-  is not RoleModel.OperatorRepresentative)
-{
-  <NotFound/>
-  return;
-}
 
 <HeadContent>
   <title>OZDS - @Translate("Catalogues")</title>
@@ -40,10 +30,3 @@ RoleModel.OperatorRepresentative,
   WithDeleted
   WithCreate
   WithHeading/>
-
-@code {
-
-  [CascadingParameter]
-  private RepresentativeState RepresentativeState { get; set; } = default!;
-
-}

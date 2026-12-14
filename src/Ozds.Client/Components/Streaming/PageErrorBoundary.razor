@@ -1,0 +1,15 @@
+@namespace Ozds.Client.Components.Streaming
+@inherits Microsoft.AspNetCore.Components.Web.ErrorBoundary
+
+@if (CurrentException is null)
+{
+  @ChildContent
+}
+else if (CurrentException is UnauthorizedAccessException)
+{
+  <NotAuthorized/>
+}
+else
+{
+  <Error>@CurrentException</Error>
+}

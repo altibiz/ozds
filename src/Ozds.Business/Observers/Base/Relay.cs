@@ -1,5 +1,6 @@
 using System.Threading.Channels;
 using Ozds.Business.Observers.Abstractions;
+using Ozds.Users.Extensions;
 
 namespace Ozds.Business.Observers.Base;
 
@@ -72,7 +73,7 @@ public abstract class Relay<TInEventArgs, TOutEventArgs, TPipe>(
         var inEventArgs in inChannel.Reader.ReadAllAsync(stoppingToken)
       )
       {
-        await using var scope = factory.CreateAsyncScope();
+        await using var scope = factory.CreateSystemScope();
         var logger = scope.ServiceProvider.GetRequiredService<
           ILogger<Relay<TInEventArgs, TOutEventArgs, TPipe>>
         >();

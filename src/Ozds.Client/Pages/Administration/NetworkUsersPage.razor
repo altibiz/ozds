@@ -6,12 +6,12 @@
 Order = 2,
 Title = "Network users",
 Icon = Icons.Material.Filled.Store,
-Parent = typeof(AdministrationPage),
-Allows = [
+Parent = typeof(AdministrationPage))]
+@attribute [AuthorizeRoles(
 RoleModel.OperatorRepresentative,
 RoleModel.LocationRepresentative,
 RoleModel.NetworkUserRepresentative
-])]
+)]
 @using Ozds.Business.Analysis
 @using Ozds.Business.Models
 @using Ozds.Client.Attributes

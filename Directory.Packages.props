@@ -16,6 +16,11 @@
     />
     <PackageVersion Include="Azure.Identity" Version="1.19.0" />
     <PackageVersion Include="CsvHelper" Version="31.0.3" />
+    <PackageVersion Include="MySqlConnector" Version="2.6.2" />
+    <PackageVersion
+      Include="System.Security.Cryptography.Pkcs"
+      Version="10.0.14"
+    />
     <PackageVersion Include="Tomlyn" Version="0.19.0" />
     <PackageVersion Include="HtmlSanitizer" Version="9.1.974" />
     <PackageVersion Include="System.Linq.Async" Version="7.0.0" />
@@ -81,16 +86,20 @@
       Version="$(MassTransitVersion)"
     />
     <PackageVersion
-      Include="Microsoft.AspNetCore.Authentication.OpenIdConnect"
+      Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore"
       Version="8.0.17"
     />
     <PackageVersion
-      Include="Microsoft.AspNetCore.Authentication.Cookies"
-      Version="2.3.0"
+      Include="Microsoft.AspNetCore.Authentication.Google"
+      Version="8.0.17"
     />
     <PackageVersion
-      Include="Novell.Directory.Ldap.NETStandard"
-      Version="3.6.0"
+      Include="Microsoft.AspNetCore.Authentication.Facebook"
+      Version="8.0.17"
+    />
+    <PackageVersion
+      Include="Microsoft.AspNetCore.Authentication.MicrosoftAccount"
+      Version="8.0.17"
     />
     <PackageVersion Include="MudBlazor" Version="8.6.0" />
     <PackageVersion Include="MudBlazor.ThemeManager" Version="3.0.0" />
