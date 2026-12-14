@@ -32,6 +32,7 @@ flagWords:
   - ./deps.nix
 words:
   - activatable
+  - addonly
   - agnostic
   - altibiz
   - ampq
