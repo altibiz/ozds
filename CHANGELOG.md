@@ -9,6 +9,8 @@ and adheres to [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## [2.0.0] - 2026-12-15
+
 ### Added
 
 - ASP.NET Core Identity accounts (`OzdsAccount`) in `DataDbContext`, linked to
@@ -933,6 +935,7 @@ and adheres to [Semantic Versioning](https://semver.org/).
 
 - init
 
+[2.0.0]: https://github.com/altibiz/ozds/compare/1.8.5...2.0.0
 [1.8.5]: https://github.com/altibiz/ozds/compare/1.8.4...1.8.5
 [1.8.4]: https://github.com/altibiz/ozds/compare/1.8.3...1.8.4
 [1.8.3]: https://github.com/altibiz/ozds/compare/1.8.2...1.8.3
