@@ -41,9 +41,19 @@ and adheres to [Semantic Versioning](https://semver.org/).
 - New KONČAR HELB logo, favicon and user avatar
 - `remove-isexec` just recipe that strips WSL `isexec` flags from `.dvc` files
 - `AGENTS.md` and `CLAUDE.md` with instructions for coding agents
+- `ClipboardService` for clipboard access over JS interop
+- `CopyButton` component that copies its `Text` to the clipboard
+- `ScrollablePreField` with copy, expand/collapse and optional line numbers
+- `WrapText` option on `ScrollablePreField` to soft-wrap long lines
+- `MaxWidth` parameter on `DetailsField` (defaults to `36rem`)
+- `CopyButton` next to the generated key on `ApiKeyPage`
+- Component-scoped CSS (`.razor.css`) support in `Ozds.Client`
 
 ### Changed
 
+- `NotificationDetails` now renders `Content` via the new `ScrollablePreField`
+- `EventDetails` now renders `Content` via `ScrollablePreField`
+- Scoped CSS for `SearchableSelectField`, popover styles stay in `app.css`
 - Replaced Authelia and lldap (OIDC + LDAP) with ASP.NET Core Identity and
   cookie authentication
 - Sign-in page is now an MVC view with a shared `_AuthLayout`
