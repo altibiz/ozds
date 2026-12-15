@@ -42,7 +42,6 @@ namespace Ozds.Data.Migrations
                     "Npgsql:Enum:topic_entity",
                     "all,messenger,messenger_inactivity,meter,meter_inactivity,invalid_push,error,network_user_invoice_state"
                 )
-                .Annotation("Npgsql:PostgresExtension:timescaledb", ",,")
                 .OldAnnotation("Npgsql:Enum:action_entity", "read,list,create,update,delete,restore,forget")
                 .OldAnnotation("Npgsql:Enum:aggregation_entity", "min,max,avg")
                 .OldAnnotation(
@@ -71,8 +70,7 @@ namespace Ozds.Data.Migrations
                 .OldAnnotation(
                     "Npgsql:Enum:topic_entity",
                     "all,messenger,messenger_inactivity,meter,meter_inactivity,invalid_push,error,network_user_invoice_state"
-                )
-                .OldAnnotation("Npgsql:PostgresExtension:timescaledb", ",,");
+                );
 
             migrationBuilder.CreateTable(
                 name: "tokens",
@@ -150,7 +148,6 @@ namespace Ozds.Data.Migrations
                     "Npgsql:Enum:topic_entity",
                     "all,messenger,messenger_inactivity,meter,meter_inactivity,invalid_push,error,network_user_invoice_state"
                 )
-                .Annotation("Npgsql:PostgresExtension:timescaledb", ",,")
                 .OldAnnotation("Npgsql:Enum:action_entity", "read,list,create,update,delete,restore,forget")
                 .OldAnnotation("Npgsql:Enum:aggregation_entity", "min,max,avg")
                 .OldAnnotation(
@@ -180,8 +177,7 @@ namespace Ozds.Data.Migrations
                 .OldAnnotation(
                     "Npgsql:Enum:topic_entity",
                     "all,messenger,messenger_inactivity,meter,meter_inactivity,invalid_push,error,network_user_invoice_state"
-                )
-                .OldAnnotation("Npgsql:PostgresExtension:timescaledb", ",,");
+                );
         }
     }
 }
