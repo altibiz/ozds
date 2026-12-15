@@ -41,26 +41,19 @@ and adheres to [Semantic Versioning](https://semver.org/).
 - New KONČAR HELB logo, favicon and user avatar
 - `remove-isexec` just recipe that strips WSL `isexec` flags from `.dvc` files
 - `AGENTS.md` and `CLAUDE.md` with instructions for coding agents
-- `ClipboardService` (scoped) wrapping the browser `navigator.clipboard`
-  read/write over JS interop
-- `CopyButton` component (a `MudIconButton`) that copies its `Text` to the
-  clipboard via `ClipboardService`, with a `Size` parameter (defaults to
-  `Medium`) and `OnCopied` / `OnCopyFailed` callbacks
-- `ScrollablePreField<T>` helper on `OzdsDetailsComponentBase`, a wrapper around
-  `DetailsField` + `MudPaper` that renders preformatted content (notification
-  bodies, event JSON payloads) inside a fixed-height, vertically-scrollable,
-  horizontally-resizable card topped by a slightly darker `MudToolBar` header
-  that holds left-aligned expand/collapse and `CopyButton` triggers
-- `MaxWidth` parameter on `DetailsField` (defaults to `36rem`) so callers can
-  opt into a wider layout
-- `WrapText` bool parameter on `ScrollablePreField` (forwarded by both
-  `ScrollablePreField` helper overloads via `wrapText`, default `false`) that
-  switches the content `<pre>` from horizontal scroll to soft-wrap
+- `ClipboardService` for clipboard access over JS interop
+- `CopyButton` component that copies its `Text` to the clipboard
+- `ScrollablePreField` with copy, expand/collapse and optional line numbers
+- `WrapText` option on `ScrollablePreField` to soft-wrap long lines
+- `MaxWidth` parameter on `DetailsField` (defaults to `36rem`)
+- `CopyButton` next to the generated key on `ApiKeyPage`
+- Component-scoped CSS (`.razor.css`) support in `Ozds.Client`
 
 ### Changed
 
 - `NotificationDetails` now renders `Content` via the new `ScrollablePreField`
 - `EventDetails` now renders `Content` via `ScrollablePreField`
+- Scoped CSS for `SearchableSelectField`, popover styles stay in `app.css`
 - Replaced Authelia and lldap (OIDC + LDAP) with ASP.NET Core Identity and
   cookie authentication
 - Sign-in page is now an MVC view with a shared `_AuthLayout`
