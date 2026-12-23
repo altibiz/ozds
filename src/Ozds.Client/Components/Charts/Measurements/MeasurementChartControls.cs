@@ -173,15 +173,11 @@ public partial class MeasurementChartControls : OzdsComponentBase
     }
   }
 
-  private async Task OnResolutionChanged(ResolutionModel resolution)
+  private async Task OnSpanChanged(
+    (ResolutionModel Resolution, int Multiplier) span
+  )
   {
-    _parameters.Resolution = resolution;
-    await Fetch();
-  }
-
-  private async Task OnMultiplierChanged(int multiplier)
-  {
-    _parameters.Multiplier = multiplier;
+    (_parameters.Resolution, _parameters.Multiplier) = span;
     await Fetch();
   }
 

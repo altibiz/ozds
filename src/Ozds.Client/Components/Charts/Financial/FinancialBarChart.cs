@@ -61,8 +61,8 @@ public partial class FinancialBarChart : OzdsComponentBase
 
     options =
       Breakpoint <= Breakpoint.Sm
-        ? options.WithSmAndDown(Translate("finance"))
-        : options.WithMdAndUp(Translate("finance"));
+        ? options.WithSmAndDown(measure: null)
+        : options.WithMdAndUp(measure: null);
 
     var now = ClockQueries.Now();
 
@@ -80,7 +80,7 @@ public partial class FinancialBarChart : OzdsComponentBase
       options = options.WithLongDate();
     }
 
-    options = options.WithColorMode(ThemeState.IsDarkMode);
+    options = options.WithColorMode(ThemeState);
 
     return options;
   }

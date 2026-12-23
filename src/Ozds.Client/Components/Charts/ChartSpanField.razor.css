@@ -1,0 +1,16 @@
+.ozds-span-field__trigger,
+.ozds-span-field__trigger ::deep .mud-input {
+  cursor: pointer;
+}
+
+.ozds-span-field__trigger ::deep .mud-input-adornment-end .mud-icon-root {
+  transition: transform 0.2s ease;
+}
+
+.ozds-span-field--open
+  .ozds-span-field__trigger
+  ::deep
+  .mud-input-adornment-end
+  .mud-icon-root {
+  transform: rotate(180deg);
+}

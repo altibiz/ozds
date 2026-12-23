@@ -9,6 +9,40 @@ and adheres to [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+### Changed
+
+- Blazor-ApexCharts upgraded from 5.0.1 to 8.0.0 (ApexCharts.js 8.8.1); the
+  chart script URL carries the package version so browsers don't keep the old
+  script
+- Measurement line chart switches to canvas rendering for large time windows,
+  reduces points for measures other than active power and supports zooming along
+  the time axis while live refresh is off
+- Measurement line chart sends chart options only when they change and otherwise
+  updates just the series
+- Charts take their text, grid and font colours from the MudBlazor theme and
+  have a transparent background, so they match the page in dark mode; the grid
+  has dashed lines instead of striped rows
+- Measurement chart tooltips show the measure name before the series name
+- Measurement line chart no longer snaps to the nearest point on hover: a
+  vertical line follows the mouse exactly, and the tooltip shows only when the
+  mouse is on a point, which is now drawn as a dot. On small screens the tooltip
+  still shows the nearest point
+- Charts on the meter and measurement location pages sit in the same box as on
+  the dashboard, and the chart controls line up on one row
+- Charts have numeric dates on the time axis; the measurement line chart draws
+  thinner straight lines and shows a message when the selected period has no
+  data; area charts have a lighter fill
+- Chart controls set the time span with one compact field that expands to a
+  resolution select and a multiplier slider showing the allowed range; the chart
+  reloads once the slider settles instead of on every step
+
+### Fixed
+
+- Measurement line chart showing no series and throwing console errors when a
+  phase was selected
+- Changing the chart resolution no longer keeps a multiplier above the new
+  resolution's maximum (for example 60 minutes turning into 60 years)
+
 ## [2.0.0] - 2026-12-15
 
 ### Added

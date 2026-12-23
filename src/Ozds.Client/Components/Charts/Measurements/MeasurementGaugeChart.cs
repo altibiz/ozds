@@ -96,7 +96,7 @@ public partial class MeasurementGaugeChart : OzdsComponentBase
 
     options = options.WithGauge();
 
-    options = options.WithColorMode(ThemeState.IsDarkMode);
+    options = options.WithColorMode(ThemeState);
 
     return options;
   }
