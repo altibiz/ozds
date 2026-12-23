@@ -15,8 +15,13 @@
     </MudField>
   </div>
 
-  <MudCollapse Expanded="@IsOpen">
-    <div class="d-flex flex-column gap-3 pt-3 px-1">
+  <MudPopover
+    Open="@IsOpen"
+    AnchorOrigin="Origin.BottomLeft"
+    TransformOrigin="Origin.TopLeft"
+    RelativeWidth="DropdownWidth.Relative"
+    Paper="false">
+    <MudPaper Elevation="8" Class="d-flex flex-column gap-3 pa-3">
       <EnumPicker
         T="ResolutionModel"
         Value="@Resolution"
@@ -31,15 +36,23 @@
           ValueChanged="@OnMultiplierChanged"
           Min="1"
           Max="@MaxMultiplier"
-          TickMarks="@(MaxMultiplier <= 12)"
           ValueLabel>
           <MudText Typo="Typo.caption">@Translate("Multiplier")</MudText>
         </MudSlider>
-        <div class="d-flex justify-space-between mud-text-secondary">
-          <MudText Typo="Typo.caption">1</MudText>
-          <MudText Typo="Typo.caption">@MaxMultiplier</MudText>
+        <div class="ozds-span-field__scale" aria-hidden="true">
+          @foreach (var tick in _ticks)
+          {
+            <span class="@TickClass(tick)" style="@tick.Style">
+              @if (tick.Major)
+              {
+                <span class="ozds-span-field__tick-label">@tick.Value</span>
+              }
+            </span>
+          }
         </div>
       </div>
-    </div>
-  </MudCollapse>
+    </MudPaper>
+  </MudPopover>
+
+  <MudOverlay Visible="@IsOpen" OnClick="Close" LockScroll="false"/>
 </div>

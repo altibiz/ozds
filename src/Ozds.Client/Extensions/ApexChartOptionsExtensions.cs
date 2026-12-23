@@ -142,10 +142,7 @@ public static class ApexChartOptionsExtensions
   )
     where T : class
   {
-    options.Chart.Toolbar = new Toolbar
-    {
-      Show = false
-    };
+    options.Chart.Toolbar = new Toolbar { Show = false };
 
     options.Tooltip = CreateTooltip(measure);
 
@@ -278,6 +275,19 @@ public static class ApexChartOptionsExtensions
     options.Stroke ??= new Stroke();
     options.Stroke.Curve = Curve.Straight;
     options.Stroke.LineCap = LineCap.Round;
+    return options;
+  }
+
+  public static ApexChartOptions<T> WithTimeWindow<T>(
+    this ApexChartOptions<T> options,
+    DateTimeOffset from,
+    DateTimeOffset to
+  )
+    where T : class
+  {
+    options.Xaxis ??= new XAxis();
+    options.Xaxis.Min = from.ToUnixTimeMilliseconds();
+    options.Xaxis.Max = to.ToUnixTimeMilliseconds();
     return options;
   }
 

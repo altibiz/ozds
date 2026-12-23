@@ -111,6 +111,8 @@ public partial class MeasurementLineChart : OzdsComponentBase
       Parameters.Resolution,
       Parameters.Multiplier,
       Parameters.Refresh,
+      Parameters.FromDate.ToUnixTimeMilliseconds(),
+      Parameters.ToDate.ToUnixTimeMilliseconds(),
       Breakpoint <= Breakpoint.Sm,
       ThemeState.IsDarkMode,
       GetCultureString(),
@@ -161,6 +163,10 @@ public partial class MeasurementLineChart : OzdsComponentBase
       .WithLargeData(reduce: Parameters.Measure != MeasureModel.ActivePower)
       .WithPointHover(enabled: PointHover)
       .WithStraightLines()
+      .WithTimeWindow(
+        DateTimeApplyOffset(Parameters.FromDate),
+        DateTimeApplyOffset(Parameters.ToDate)
+      )
       .WithNoData(Translate("No data for the selected period"));
 
     if (Area)
