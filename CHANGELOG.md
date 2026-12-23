@@ -9,6 +9,28 @@ and adheres to [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+### Changed
+
+- Blazor-ApexCharts 5.0.1 to 8.0.0; versioned script URL busts the cache
+- Charts follow the MudBlazor theme: transparent background, themed colors and
+  font, dashed grid
+- Line chart: canvas rendering and point reduction (except active power) for
+  large windows; zoom while live refresh is off
+- Line chart sends options only when they change, otherwise just the series
+- Line chart hover: free-moving cursor line, tooltip only on a point; small
+  screens keep the nearest-point tooltip
+- Line chart spans the whole selected window, so data gaps stay visible
+- Chart look: numeric dates, thinner straight lines, lighter area fill, "no
+  data" message, measure name in tooltips
+- Meter and location charts use the dashboard box; controls fit on one row
+- Time span picker: dropdown with resolution select and a multiplier slider with
+  a major/minor scale; reloads once the slider settles
+
+### Fixed
+
+- Line chart showing no series and console errors when a phase was selected
+- Multiplier capped to the new resolution's maximum (no more 60 years)
+
 ## [2.0.0] - 2026-12-15
 
 ### Added

@@ -110,7 +110,7 @@ public partial class MeasurementDonutChart : OzdsComponentBase
       options = options.WithLongDate();
     }
 
-    options = options.WithColorMode(ThemeState.IsDarkMode);
+    options = options.WithColorMode(ThemeState);
 
     return options;
   }

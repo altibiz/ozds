@@ -31,5 +31,8 @@ public class MeasurementChartParameters
     // NOTE: just so something is there
     DateTimeOffset.Parse("2000-01-01T00:00:00Z", CultureInfo.InvariantCulture);
 
+  public DateTimeOffset ToDate { get; set; } =
+    DateTimeOffset.Parse("2000-01-01T00:00:00Z", CultureInfo.InvariantCulture);
+
   public OperatorModel Operator { get; set; } = OperatorModel.Last;
 }

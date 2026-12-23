@@ -60,6 +60,7 @@ public partial class MeasurementChartControls : OzdsComponentBase
       )
     );
     _parameters.FromDate = fromDate;
+    _parameters.ToDate = now;
 
     DataModelsChangedSubscriber.Subscribe(OnDataModelsChanged);
     MeasurementsBufferedSubscriber.Subscribe(OnMeasurementsBuffered);
@@ -173,15 +174,11 @@ public partial class MeasurementChartControls : OzdsComponentBase
     }
   }
 
-  private async Task OnResolutionChanged(ResolutionModel resolution)
+  private async Task OnSpanChanged(
+    (ResolutionModel Resolution, int Multiplier) span
+  )
   {
-    _parameters.Resolution = resolution;
-    await Fetch();
-  }
-
-  private async Task OnMultiplierChanged(int multiplier)
-  {
-    _parameters.Multiplier = multiplier;
+    (_parameters.Resolution, _parameters.Multiplier) = span;
     await Fetch();
   }
 
@@ -242,6 +239,7 @@ public partial class MeasurementChartControls : OzdsComponentBase
         )
       );
     }
+    _parameters.ToDate = toDate;
 
     var fromMeters = await queries.ReadByMeterIds(
       _parameters.Meters.Select(x => x.Id).ToList(),
@@ -290,6 +288,8 @@ public partial class MeasurementChartControls : OzdsComponentBase
       _parameters.Multiplier
     );
     var min = now.Subtract(timeSpan);
+    _parameters.FromDate = min;
+    _parameters.ToDate = now;
     var minNew =
       _parameters.Measurements.Items.LastOrDefault()?.Timestamp ?? min;
     var appropriateInterval = TimeQueries.AppropriateInterval(timeSpan, now);

@@ -4,7 +4,10 @@
 @using Ozds.Business.Models.Enums
 @inherits Ozds.Client.Components.Base.OzdsComponentBase
 
-<div style="height:@(Height)px">
+<div
+  @ref="_chartHost"
+  data-cursor-line="@(PointHover ? "on" : "off")"
+  style="height:@(Height)px; position: relative">
   @if (Parameters.MeasurementLocations.Count == 0
     && Parameters.Meters.Count == 0)
   {
@@ -23,32 +26,33 @@
       {
         if (Parameters.Phases.Count == 0)
         {
-          if (Parameters.Phases.Count == 0)
+          @(
+          Series(
+            PhaseModel.L1.ToColor(i),
+            meter,
+            measurementLocation
+          ))
+        }
+        else
+        {
+          foreach (var phase in Parameters.Phases.OrderBy(x => x))
           {
             @(
             Series(
-              PhaseModel.L1.ToColor(i),
+              phase.ToColor(i),
               meter,
-              measurementLocation
+              measurementLocation,
+              phase
             ))
-          }
-          else
-          {
-            foreach (var phase in Parameters.Phases.OrderBy(x => x))
-            {
-              @(
-              Series(
-                phase.ToColor(i),
-                meter,
-                measurementLocation,
-                phase
-              ))
-            }
           }
         }
       }
     </ApexChart>
   }
+  <div
+    @ref="_cursorLine"
+    style="position: absolute; top: 0; left: 0; width: 1px; display: none; pointer-events: none; background: var(--mud-palette-text-disabled)">
+  </div>
 </div>
 
 @code {
@@ -86,7 +90,7 @@
               SeriesType="@(Area ? SeriesType.Area : SeriesType.Line)"
               XValue="@(x => DateTimeApplyOffset(x.Timestamp))"
               YValue="@(x => Math.Round(x.ChartValue(Parameters.Measure, phase: phase, aggregation: Parameters.Aggregation), 2))"
-              Stroke="@(new SeriesStroke { Color = color, Width = 4 })"
+              Stroke="@(new SeriesStroke { Color = color, Width = 2 })"
               Color="@color"/>;
   }
 

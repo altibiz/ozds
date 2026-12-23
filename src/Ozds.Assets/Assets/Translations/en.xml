@@ -17052,22 +17052,10 @@
         Multiplier
       </Key>
       <Metadata>
-        From file 'Ozds.Client/Components/Charts/Financial/FinancialChartControls.razor' line 64 column 17
-        From file 'Ozds.Client/Components/Charts/Measurements/MeasurementChartControls.razor' line 86 column 19
+        From file 'Ozds.Client/Components/Charts/ChartSpanField.razor' line 36 column 41
       </Metadata>
       <Value>
         Multiplier
-      </Value>
-    </TranslationDictionaryItem>
-    <TranslationDictionaryItem>
-      <Key>
-        Multiply the selected time unit to get wanted span of time
-      </Key>
-      <Metadata>
-        From file 'Ozds.Client/Components/Charts/Measurements/MeasurementChartControls.razor' line 81 column 71
-      </Metadata>
-      <Value>
-        Multiply the selected time unit to get the desired time span
       </Value>
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
@@ -17830,6 +17818,17 @@
       </Metadata>
       <Value>
         No measurement location or meter selected
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
+        No data for the selected period
+      </Key>
+      <Metadata>
+        Used in 'Ozds.Client/Components/Charts/Measurements/MeasurementLineChart.cs'
+      </Metadata>
+      <Value>
+        No data for the selected period
       </Value>
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
@@ -21074,8 +21073,7 @@
         Resolution
       </Key>
       <Metadata>
-        From file 'Ozds.Client/Components/Charts/Financial/FinancialChartControls.razor' line 57 column 17
-        From file 'Ozds.Client/Components/Charts/Measurements/MeasurementChartControls.razor' line 99 column 19
+        From file 'Ozds.Client/Components/Charts/ChartSpanField.razor' line 24 column 17
       </Metadata>
       <Value>
         Resolution
@@ -22983,6 +22981,17 @@
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>
       <Key>
+        Time span
+      </Key>
+      <Metadata>
+        From file 'Ozds.Client/Components/Charts/ChartSpanField.razor' line 10 column 15
+      </Metadata>
+      <Value>
+        Time span
+      </Value>
+    </TranslationDictionaryItem>
+    <TranslationDictionaryItem>
+      <Key>
         Timestamp
       </Key>
       <Metadata>
@@ -24363,17 +24372,6 @@
       </Metadata>
       <Value>
         Unit
-      </Value>
-    </TranslationDictionaryItem>
-    <TranslationDictionaryItem>
-      <Key>
-        Unit of time used in defining the span of time for the display
-      </Key>
-      <Metadata>
-        From file 'Ozds.Client/Components/Charts/Measurements/MeasurementChartControls.razor' line 94 column 51
-      </Metadata>
-      <Value>
-        Time unit for display span
       </Value>
     </TranslationDictionaryItem>
     <TranslationDictionaryItem>

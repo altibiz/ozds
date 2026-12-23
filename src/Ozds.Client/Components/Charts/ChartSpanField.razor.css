@@ -1,0 +1,57 @@
+.ozds-span-field__trigger,
+.ozds-span-field__trigger ::deep .mud-input {
+  cursor: pointer;
+}
+
+.ozds-span-field__trigger ::deep .mud-input-adornment-end .mud-icon-root {
+  transition: transform 0.2s ease;
+}
+
+.ozds-span-field--open
+  .ozds-span-field__trigger
+  ::deep
+  .mud-input-adornment-end
+  .mud-icon-root {
+  transform: rotate(180deg);
+}
+
+.ozds-span-field__scale {
+  position: relative;
+  height: 26px;
+  margin-top: -6px;
+}
+
+.ozds-span-field__tick {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 6px;
+  transform: translateX(-50%);
+  background-color: var(--mud-palette-divider);
+  transition: background-color 0.15s ease;
+}
+
+.ozds-span-field__tick--major {
+  height: 10px;
+  background-color: var(--mud-palette-text-secondary);
+}
+
+.ozds-span-field__tick--active {
+  background-color: var(--mud-palette-primary);
+}
+
+.ozds-span-field__tick-label {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: var(--mud-typography-caption-size);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--mud-palette-text-secondary);
+}
+
+.ozds-span-field__tick--current .ozds-span-field__tick-label {
+  color: var(--mud-palette-primary);
+  font-weight: 600;
+}

@@ -76,8 +76,8 @@
   },
   {
     "pname": "Blazor-ApexCharts",
-    "version": "5.0.1",
-    "hash": "sha256-csZ1vIKD2j+vSM5HawYGr0b4LZ1MyKDDKczFUc/GRDo="
+    "version": "8.0.0",
+    "hash": "sha256-VBcMWJTMFxk0GYGaDDkb4JlveNhdpJSPEcOPhwrPd2k="
   },
   {
     "pname": "Blazored.LocalStorage",
